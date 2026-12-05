@@ -1,0 +1,81 @@
+{
+ "matrix": [
+  [
+   264,
+   54,
+   156,
+   32
+  ],
+  [
+   75,
+   42,
+   78,
+   9
+  ],
+  [
+   13,
+   3,
+   39,
+   5
+  ],
+  [
+   7,
+   1,
+   9,
+   12
+  ]
+ ],
+ "n": 799,
+ "support": [
+  506,
+  204,
+  60,
+  29
+ ],
+ "recall": [
+  0.5217391304347826,
+  0.20588235294117646,
+  0.65,
+  0.41379310344827586
+ ],
+ "Sp": 0.5217391304347826,
+ "Se_strict": 0.3174061433447099,
+ "Se_loose": 0.6757679180887372,
+ "official_strict": 0.4195726368897462,
+ "official_loose": 0.5987535242617599,
+ "macro": 0.6226425650190661,
+ "macro_se": 0.44785364670605876,
+ "macro_sp": 0.7974314833320734,
+ "allnormal_official": 0.5,
+ "accuracy": 0.44680851063829785,
+ "brief_rev2": {
+  "sem6_official": 0.5053,
+  "sem6_macro": 0.6226,
+  "armA_official": [
+   0.4665,
+   0.0707
+  ],
+  "armB_official": [
+   0.5386,
+   0.0034
+  ],
+  "armA_macro": [
+   0.5924,
+   0.0142
+  ],
+  "armB_macro": [
+   0.6326,
+   0.0136
+  ],
+  "armA_official_seeds": [
+   0.5412,
+   0.4867,
+   0.3716
+  ],
+  "armB_normal_recall": 0.64,
+  "armB_wheeze_recall": 0.367,
+  "armA_normal_recall": 0.538,
+  "armA_wheeze_recall": 0.25
+ },
+ "source": "tests/TC-01_to_TC-04_confusion_matrix.png (Sem 6 model, 63 frames, validation, 799 cycles); Brief Rev 2 for the Sem 7 arms (validation, 3 seeds)"
+}

@@ -1,0 +1,13 @@
+**/node_modules
+**/__pycache__
+**/*.pyc
+data/
+failed_experiments_sem7/
+pytorch_models/
+excp_assignments/assets
+excp_assignments/logs
+excp_assignments/*.docx
+excp_assignments/*.pdf
+excp_assignments/system/pcb
+excp_assignments/system/cad
+excp_assignments/system/firmware

@@ -1,0 +1,82 @@
+{
+ "open_nets": [],
+ "min_clearance_mm": 0.141,
+ "tightest_pairs": [
+  {
+   "mm": 0.141,
+   "layer": "F.Cu",
+   "nets": "+3V0_MIC / GND",
+   "at_xy_mm": [
+    7.9,
+    38.7
+   ]
+  },
+  {
+   "mm": 0.141,
+   "layer": "F.Cu",
+   "nets": "BOOT / SD_CS",
+   "at_xy_mm": [
+    51.25,
+    19.25
+   ]
+  },
+  {
+   "mm": 0.141,
+   "layer": "F.Cu",
+   "nets": "BOOT / SD_MOSI",
+   "at_xy_mm": [
+    50.75,
+    18.65
+   ]
+  },
+  {
+   "mm": 0.141,
+   "layer": "F.Cu",
+   "nets": "BTN_MODE / CHG_STAT",
+   "at_xy_mm": [
+    50.45,
+    13.05
+   ]
+  },
+  {
+   "mm": 0.141,
+   "layer": "F.Cu",
+   "nets": "BUZ_PWM / CHG_STAT",
+   "at_xy_mm": [
+    48.55,
+    12.65
+   ]
+  },
+  {
+   "mm": 0.141,
+   "layer": "F.Cu",
+   "nets": "BUZ_PWM / GND",
+   "at_xy_mm": [
+    50.85,
+    14.95
+   ]
+  }
+ ],
+ "shorts": 0,
+ "pairs_below_0.10_mm": 0,
+ "pairs_below_0.07_mm_(raster tolerance)": 0,
+ "min_copper_to_edge_mm": 1.15,
+ "courtyard_overlaps": [],
+ "vias": 172,
+ "via_annular_ring_mm": 0.15,
+ "tracks": 282,
+ "track_length_mm": 1460.4,
+ "track_widths_mm": {
+  "0.15": 126,
+  "0.2": 60,
+  "0.25": 26,
+  "0.3": 22,
+  "0.4": 3,
+  "0.5": 45
+ },
+ "router_unrouted": 0,
+ "parts": 83,
+ "nets": 45,
+ "pads": 290,
+ "generation_seconds": 146
+}

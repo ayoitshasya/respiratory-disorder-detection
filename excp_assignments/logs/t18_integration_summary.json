@@ -1,0 +1,133 @@
+{
+ "device_runs": [
+  {
+   "scenario": "normal",
+   "subject": "SUBJ-017",
+   "rc": 0,
+   "session": "S0001",
+   "status": "VALID",
+   "valid": 3,
+   "failed": 0,
+   "windows": 3
+  },
+  {
+   "scenario": "crackle",
+   "subject": "SUBJ-017",
+   "rc": 0,
+   "session": "S0002",
+   "status": "VALID",
+   "valid": 3,
+   "failed": 0,
+   "windows": 3
+  },
+  {
+   "scenario": "wheeze",
+   "subject": "SUBJ-021",
+   "rc": 0,
+   "session": "S0003",
+   "status": "VALID",
+   "valid": 3,
+   "failed": 0,
+   "windows": 3
+  },
+  {
+   "scenario": "silence",
+   "subject": "SUBJ-021",
+   "rc": 0,
+   "session": "S0004",
+   "status": "INVALID",
+   "valid": 0,
+   "failed": 3,
+   "windows": 3
+  },
+  {
+   "scenario": "noisy",
+   "subject": "SUBJ-022",
+   "rc": 0,
+   "session": "S0005",
+   "status": "INVALID",
+   "valid": 0,
+   "failed": 3,
+   "windows": 3
+  }
+ ],
+ "rows_before": {
+  "device": 0,
+  "model": 0,
+  "session": 0,
+  "recording": 0,
+  "window": 0,
+  "prediction": 0,
+  "diagnosis_pred": 0,
+  "label": 0
+ },
+ "rows_after": {
+  "device": 1,
+  "model": 1,
+  "session": 5,
+  "recording": 5,
+  "window": 15,
+  "prediction": 9,
+  "diagnosis_pred": 63,
+  "label": 0
+ },
+ "imported": 5,
+ "negative_tests": [
+  {
+   "case": "re-upload of S0001 (same recording)",
+   "http": 409,
+   "code": "duplicate_recording",
+   "field": null
+  },
+  {
+   "case": "truncated WAV (half of the samples)",
+   "http": 400,
+   "code": "invalid_upload",
+   "field": "n_samples"
+  },
+  {
+   "case": "tampered meta.json (status = ALMOST)",
+   "http": 400,
+   "code": "invalid_upload",
+   "field": "status"
+  },
+  {
+   "case": "WAV header says 44.1 kHz",
+   "http": 400,
+   "code": "invalid_upload",
+   "field": "file"
+  },
+  {
+   "case": "probabilities that do not sum to 1",
+   "http": 400,
+   "code": "invalid_upload",
+   "field": "windows[0].p"
+  },
+  {
+   "case": "no multipart fields",
+   "http": 400,
+   "code": "invalid_upload",
+   "field": "meta"
+  },
+  {
+   "case": "unknown session id",
+   "http": 404,
+   "code": "not_found"
+  }
+ ],
+ "db_unchanged_by_rejections": true,
+ "offline_keeps_sync_idx": true,
+ "visualize_ok": true,
+ "predict_model_pending": true,
+ "final_rows": {
+  "device": 1,
+  "model": 1,
+  "session": 5,
+  "recording": 5,
+  "window": 15,
+  "prediction": 9,
+  "diagnosis_pred": 63,
+  "label": 1
+ },
+ "passed": true
+}

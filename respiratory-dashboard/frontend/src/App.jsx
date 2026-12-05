@@ -6,6 +6,8 @@ import SpectrogramPanel from "./components/SpectrogramPanel";
 import PredictionPanel from "./components/PredictionPanel";
 import MetadataBar from "./components/MetadataBar";
 import StatusBadge from "./components/StatusBadge";
+import SessionsView from "./components/SessionsView";
+import LiveDevice from "./components/LiveDevice";
 import "./App.css";
 
 const API = "";
@@ -38,6 +40,8 @@ export default function App() {
   const toggleTheme = () => setTheme((current) => (current === "dark" ? "light" : "dark"));
 
   const [showRecorder, setShowRecorder] = useState(false);
+  // "analyse" (upload / record one file) | "live" (ESP32 sensors + capture) | "sessions" (recordings uploaded by the device)
+  const [view, setView] = useState("analyse");
 
   async function handleFile(file) {
     setStatus("processing");
@@ -79,6 +83,11 @@ export default function App() {
 
   const showViz = vizData && (status === "viz_ready" || status === "done");
 
+  function analyseSessionAudio(file) {
+    setView("analyse");
+    handleFile(file);
+  }
+
   return (
     <div className="app">
       <header className="app-header">
@@ -96,6 +105,12 @@ export default function App() {
           </div>
         </div>
 
+        <nav className="nav-tabs" aria-label="Views">
+          <button className={`nav-tab ${view === "analyse" ? "active" : ""}`} onClick={() => setView("analyse")}>Analyse</button>
+          <button className={`nav-tab ${view === "live" ? "active" : ""}`} onClick={() => setView("live")}>Live device</button>
+          <button className={`nav-tab ${view === "sessions" ? "active" : ""}`} onClick={() => setView("sessions")}>Sessions</button>
+        </nav>
+
         <div className="header-right">
           <button className="theme-switcher" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
             <span className="theme-switcher-icon" aria-hidden="true">
@@ -109,7 +124,11 @@ export default function App() {
       </header>
 
       <main className="app-main">
-        <section className="upload-section">
+        {view === "sessions" && <SessionsView onAnalyse={analyseSessionAudio} />}
+        {view === "live" && (
+          <LiveDevice onCapture={handleFile} status={status} error={errorMsg} audioSrc={audioSrc} clipName={currentFile?.name} />
+        )}
+        {view === "analyse" && <section className="upload-section">
           <UploadZone onFile={handleFile} status={status} />
           {audioSrc && (
             <div className="audio-preview-card">
@@ -127,9 +146,9 @@ export default function App() {
               <span>⚠</span> {errorMsg}
             </div>
           )}
-        </section>
+        </section>}
 
-        {showViz && (
+        {(view === "analyse" || view === "live") && showViz && (
           <>
             <MetadataBar meta={vizData.metadata} />
             <WaveformPanel waveforms={vizData.waveforms} />
@@ -139,7 +158,7 @@ export default function App() {
         )}
 
 
-        {status === "idle" && (
+        {view === "analyse" && status === "idle" && (
           <div className="idle-hint">
             Upload a <strong>.wav</strong> lung auscultation recording to begin analysis
           </div>

@@ -1,0 +1,28 @@
+Circuit: * PulmoScan Rev A -- Test 03 -- Microphone-rail LDO supply rejection
+
+Direct Newton iteration for .op point succeeded.
+
+ft_100hz: mag(v(out))=(-59.1076dB,0°) at 100
+ft_217hz: mag(v(out))=(-52.6834dB,0°) at 217
+ft_1khz: mag(v(out))=(-39.9236dB,0°) at 1000
+ft_300khz: mag(v(out))=(-29.9203dB,0°) at 300000
+ft_2p4mhz: mag(v(out))=(-29.9198dB,0°) at 2.4e+06
+
+
+Date: Fri Oct  9 22:30:12 2026
+Total elapsed time: 0.047 seconds.
+
+tnom = 27
+temp = 27
+method = trap
+totiter = 3
+traniter = 0
+tranpoints = 0
+accept = 0
+rejected = 0
+matrix size = 7
+fillins = 0
+solver = Normal
+Avg thread counts: 12.0/0.0/12.0/3.9
+Matrix Compiler1:      12 opcodes
+Matrix Compiler2: 381 bytes object code size

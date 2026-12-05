@@ -10,6 +10,8 @@ Exposes three API endpoints consumed by the React frontend:
   POST /api/visualize — Upload a .wav file, return waveform data and
                         spectrogram images for display in the dashboard
   GET  /api/health    — Returns model load status and class labels
+  *    /api/sessions  — Device sessions (SD-card upload, history, labels): session_api.py
+  *    /api/device    — Live ESP32 proof-of-concept (sensor feed + mic clip capture): device_api.py
 
 Preprocessing pipeline mirrors src/preprocessing.py exactly:
   resample to 16kHz → Butterworth bandpass (100-2000 Hz) →
@@ -32,6 +34,7 @@ Requires:
 
 import os
 import io
+import uuid
 import base64
 import numpy as np
 import librosa
@@ -47,10 +50,21 @@ from scipy.signal import butter, filtfilt
 app = Flask(__name__)
 CORS(app, resources={r"/api/*": {"origins": "*"}}, supports_credentials=False)
 
+# Device-session endpoints (POST/GET /api/sessions, labels, audio, active model) - see session_api.py / session_store.py
+from session_api import sessions_bp
+app.register_blueprint(sessions_bp)
+
+# Live ESP32 bridge (GET /api/device/live, /api/device/clip, /config) - see device_api.py
+from device_api import device_bp
+app.register_blueprint(device_bp)
+
 UPLOAD_FOLDER = "uploads"
 ALLOWED_EXTENSIONS = {"wav"}
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
+# Task 31 fix (found by the Task 21 / SM-9 run): bound the request size and answer in JSON
+MAX_UPLOAD_MB = int(os.environ.get("PULMOSCAN_MAX_UPLOAD_MB", "16"))
+app.config["MAX_CONTENT_LENGTH"] = MAX_UPLOAD_MB * 1024 * 1024
 
 # ── Model config — must match training hyperparameters exactly ────────────────
 _BASE_DIR     = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -389,7 +403,7 @@ def compute_mfcc_image(y, sr):
 
 
 
-def audio_metadata(y, sr, filepath):
+def audio_metadata(y, sr, filepath, display_name=None):
     duration = float(len(y)) / sr
     rms = float(np.sqrt(np.mean(y ** 2)))
     zcr_mean = float(np.mean(librosa.feature.zero_crossing_rate(y)))
@@ -398,7 +412,7 @@ def audio_metadata(y, sr, filepath):
     rolloff = librosa.feature.spectral_rolloff(y=y, sr=sr)
     rolloff_mean = float(np.mean(rolloff))
     return {
-        "filename": os.path.basename(filepath),
+        "filename": display_name or os.path.basename(filepath),
         "duration_s": round(duration, 2),
         "sample_rate": sr,
         "rms_energy": round(rms, 4),
@@ -408,27 +422,56 @@ def audio_metadata(y, sr, filepath):
     }
 
 
+
+class BadAudio(Exception):
+    """the uploaded file is not decodable audio (empty, truncated, not a WAV)"""
+
+
+def _receive_upload():
+    """Validate the request and store the upload under a unique name (two users uploading 'rec.wav' no longer overwrite / delete each other).
+    Returns (filepath, original_name, None) or (None, None, (response, status))."""
+    if "file" not in request.files:
+        return None, None, (jsonify({"error": "No file provided"}), 400)
+    file = request.files["file"]
+    if not file or not file.filename or not allowed_file(file.filename):
+        return None, None, (jsonify({"error": "Invalid file — only .wav files accepted"}), 400)
+    filepath = os.path.join(app.config["UPLOAD_FOLDER"], uuid.uuid4().hex + ".wav")
+    file.save(filepath)
+    return filepath, secure_filename(file.filename) or "upload.wav", None
+
+
+def _decode(filepath):
+    """load_audio with a cheap header check first: soundfile rejects empty / corrupt files at once, whereas librosa would fall back to slower decoders."""
+    import soundfile as _sf
+    try:
+        info = _sf.info(filepath)
+        if info.frames < 1600:                      # < 0.1 s at 16 kHz: nothing to analyse
+            raise BadAudio("recording shorter than 0.1 s")
+        return load_audio(filepath)
+    except BadAudio:
+        raise
+    except Exception as e:
+        raise BadAudio("not a decodable WAV file") from e      # no internal path or library text in the answer
+
+
+@app.errorhandler(413)
+def _too_large(_e):
+    return jsonify({"error": "file_too_large", "limit_mb": MAX_UPLOAD_MB}), 413
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Routes
 # ─────────────────────────────────────────────────────────────────────────────
 
 @app.route("/api/visualize", methods=["POST"])
 def visualize():
-    if "file" not in request.files:
-        return jsonify({"error": "No file provided"}), 400
-    file = request.files["file"]
-    if not file or not allowed_file(file.filename):
-        return jsonify({"error": "Invalid file — only .wav files accepted"}), 400
-
-    filename = secure_filename(file.filename)
-    filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)
-    file.save(filepath)
-
+    filepath, shown, err = _receive_upload()
+    if err:
+        return err
     try:
-        y, sr = load_audio(filepath)
+        y, sr = _decode(filepath)
         return jsonify({
             "success": True,
-            "metadata": audio_metadata(y, sr, filepath),
+            "metadata": audio_metadata(y, sr, filepath, shown),
             "waveforms": {
                 "raw":               compute_raw_waveform(y, sr),
                 "rms_envelope":      compute_rms_envelope(y, sr),
@@ -442,10 +485,12 @@ def visualize():
                 "mfcc":   compute_mfcc_image(y, sr),
             },
         })
-    except Exception as e:
+    except BadAudio as e:
+        return jsonify({"error": "invalid_audio", "detail": str(e)[:200]}), 400
+    except Exception:
         import traceback
-        traceback.print_exc()
-        return jsonify({"error": str(e), "trace": traceback.format_exc()}), 500
+        traceback.print_exc()                       # the traceback stays in the server log, not in the response
+        return jsonify({"error": "internal_error"}), 500
     finally:
         if os.path.exists(filepath):
             os.remove(filepath)
@@ -458,29 +503,23 @@ def predict():
       - sound      → 4 classes (Normal / Crackle / Wheeze / Both)
       - diagnosis  → 7 classes (Healthy / COPD / URTI / Bronchiectasis /
                                 Pneumonia / Bronchiolitis / Other)
+    The upload is validated first, so a bad request is a 400 whether or not the weights are present;
+    model_pending is only answered for a valid recording.
     """
-    if not MODEL_READY:
-        return jsonify({
-            "success": True,
-            "model_pending": True,
-            "message": (
-                f"Model file '{MODEL_PATH}' not found. "
-                "Place the .keras file in the same directory as app.py."
-            ),
-        })
-
-    if "file" not in request.files:
-        return jsonify({"error": "No file provided"}), 400
-    file = request.files["file"]
-    if not file or not allowed_file(file.filename):
-        return jsonify({"error": "Invalid file — only .wav files accepted"}), 400
-
-    filename = secure_filename(file.filename)
-    filepath = os.path.join(app.config["UPLOAD_FOLDER"], filename)
-    file.save(filepath)
-
+    filepath, _shown, err = _receive_upload()
+    if err:
+        return err
     try:
-        y, sr = load_audio(filepath)
+        y, sr = _decode(filepath)
+        if not MODEL_READY:
+            return jsonify({
+                "success": True,
+                "model_pending": True,
+                "message": (
+                    f"Model file '{MODEL_PATH}' not found. "
+                    "Place the .keras file in the same directory as app.py."
+                ),
+            })
         results = run_model(y, sr)
 
         sound = results["sound"]
@@ -499,10 +538,12 @@ def predict():
             "diagnosis_predictions": [{"disease": p["label"], "probability": p["probability"]} for p in diag],
         })
 
-    except Exception as e:
+    except BadAudio as e:
+        return jsonify({"error": "invalid_audio", "detail": str(e)[:200]}), 400
+    except Exception:
         import traceback
         traceback.print_exc()
-        return jsonify({"error": str(e), "trace": traceback.format_exc()}), 500
+        return jsonify({"error": "internal_error"}), 500
     finally:
         if os.path.exists(filepath):
             os.remove(filepath)

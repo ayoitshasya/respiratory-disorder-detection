@@ -1,0 +1,31 @@
+endpoint,case,trial,documented status,observed status,JSON body (1/0),traceback leaked (1/0),latency [s],body (first 120 chars)
+/api/visualize,no file field,1,400,400,1,0,0.003,"{""error"":""No file provided""} "
+/api/visualize,no file field,2,400,400,1,0,0.023,"{""error"":""No file provided""} "
+/api/visualize,no file field,3,400,400,1,0,0.016,"{""error"":""No file provided""} "
+/api/visualize,file named .mp3,1,400,400,1,0,0.016,"{""error"":""Invalid file \u2014 only .wav files accepted""} "
+/api/visualize,file named .mp3,2,400,400,1,0,0.015,"{""error"":""Invalid file \u2014 only .wav files accepted""} "
+/api/visualize,file named .mp3,3,400,400,1,0,0.016,"{""error"":""Invalid file \u2014 only .wav files accepted""} "
+/api/visualize,empty .wav (0 bytes),1,400,500,1,1,0.024,"{""error"":"""",""trace"":""Traceback (most recent call last):\n  File \""C:\\Users\\somin\\AppData\\Roaming\\Python\\Python313\"
+/api/visualize,empty .wav (0 bytes),2,400,500,1,1,0.026,"{""error"":"""",""trace"":""Traceback (most recent call last):\n  File \""C:\\Users\\somin\\AppData\\Roaming\\Python\\Python313\"
+/api/visualize,empty .wav (0 bytes),3,400,500,1,1,0.007,"{""error"":"""",""trace"":""Traceback (most recent call last):\n  File \""C:\\Users\\somin\\AppData\\Roaming\\Python\\Python313\"
+/api/visualize,corrupt .wav (random bytes),1,400,500,1,1,0.007,"{""error"":"""",""trace"":""Traceback (most recent call last):\n  File \""C:\\Users\\somin\\AppData\\Roaming\\Python\\Python313\"
+/api/visualize,corrupt .wav (random bytes),2,400,500,1,1,0.017,"{""error"":"""",""trace"":""Traceback (most recent call last):\n  File \""C:\\Users\\somin\\AppData\\Roaming\\Python\\Python313\"
+/api/visualize,corrupt .wav (random bytes),3,400,500,1,1,0.007,"{""error"":"""",""trace"":""Traceback (most recent call last):\n  File \""C:\\Users\\somin\\AppData\\Roaming\\Python\\Python313\"
+/api/visualize,50 MB .wav,1,413,EXC ConnectionError,0,0,0.062,None
+/api/visualize,50 MB .wav,2,413,EXC ConnectionError,0,0,0.036,None
+/api/visualize,50 MB .wav,3,413,EXC ConnectionError,0,0,0.055,None
+/api/predict,no file field,1,400,200,1,0,0.022,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,no file field,2,400,200,1,0,0.003,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,no file field,3,400,200,1,0,0.028,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,file named .mp3,1,400,200,1,0,0.016,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,file named .mp3,2,400,200,1,0,0.031,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,file named .mp3,3,400,200,1,0,0.004,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,empty .wav (0 bytes),1,400,200,1,0,0.002,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,empty .wav (0 bytes),2,400,200,1,0,0.024,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,empty .wav (0 bytes),3,400,200,1,0,0.002,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,corrupt .wav (random bytes),1,400,200,1,0,0.003,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,corrupt .wav (random bytes),2,400,200,1,0,0.002,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,corrupt .wav (random bytes),3,400,200,1,0,0.002,"{""message"":""Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py."",""model_pe"
+/api/predict,50 MB .wav,1,413,EXC ConnectionError,0,0,0.041,None
+/api/predict,50 MB .wav,2,413,EXC ConnectionError,0,0,0.039,None
+/api/predict,50 MB .wav,3,413,EXC ConnectionError,0,0,0.072,None

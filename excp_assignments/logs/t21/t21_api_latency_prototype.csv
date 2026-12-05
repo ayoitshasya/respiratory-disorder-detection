@@ -1,0 +1,321 @@
+endpoint,case,latency [s],HTTP status
+GET /api/health,health #1,0.0127,200
+GET /api/health,health #2,0.0163,200
+GET /api/health,health #3,0.0149,200
+GET /api/health,health #4,0.0149,200
+GET /api/health,health #5,0.0022,200
+GET /api/health,health #6,0.0021,200
+GET /api/health,health #7,0.0020,200
+GET /api/health,health #8,0.0041,200
+GET /api/health,health #9,0.0023,200
+GET /api/health,health #10,0.0023,200
+GET /api/health,health #11,0.0021,200
+GET /api/health,health #12,0.0019,200
+GET /api/health,health #13,0.0020,200
+GET /api/health,health #14,0.0019,200
+GET /api/health,health #15,0.0026,200
+GET /api/health,health #16,0.0213,200
+GET /api/health,health #17,0.0157,200
+GET /api/health,health #18,0.0023,200
+GET /api/health,health #19,0.0020,200
+GET /api/health,health #20,0.0022,200
+GET /api/health,health #21,0.0020,200
+GET /api/health,health #22,0.0020,200
+GET /api/health,health #23,0.0032,200
+GET /api/health,health #24,0.0026,200
+GET /api/health,health #25,0.0148,200
+GET /api/health,health #26,0.0159,200
+GET /api/health,health #27,0.0025,200
+GET /api/health,health #28,0.0026,200
+GET /api/health,health #29,0.0024,200
+GET /api/health,health #30,0.0024,200
+GET /api/health,health #31,0.0216,200
+GET /api/health,health #32,0.0032,200
+GET /api/health,health #33,0.0024,200
+GET /api/health,health #34,0.0025,200
+GET /api/health,health #35,0.0211,200
+GET /api/health,health #36,0.0158,200
+GET /api/health,health #37,0.0159,200
+GET /api/health,health #38,0.0030,200
+GET /api/health,health #39,0.0045,200
+GET /api/health,health #40,0.0030,200
+GET /api/health,health #41,0.0031,200
+GET /api/health,health #42,0.0168,200
+GET /api/health,health #43,0.0027,200
+GET /api/health,health #44,0.0127,200
+GET /api/health,health #45,0.0026,200
+GET /api/health,health #46,0.0025,200
+GET /api/health,health #47,0.0026,200
+GET /api/health,health #48,0.0034,200
+GET /api/health,health #49,0.0026,200
+GET /api/health,health #50,0.0030,200
+POST /api/visualize,v01 2s 16k rep1,2.4166,200
+POST /api/visualize,v02 2s 22k rep1,0.3807,200
+POST /api/visualize,v03 2s 44k rep1,0.3489,200
+POST /api/visualize,v04 2s 16k rep1,0.5210,200
+POST /api/visualize,v05 2s 22k rep1,0.4255,200
+POST /api/visualize,v06 3s 44k rep1,0.5451,200
+POST /api/visualize,v07 3s 16k rep1,0.6033,200
+POST /api/visualize,v08 3s 22k rep1,0.5374,200
+POST /api/visualize,v09 3s 44k rep1,0.5429,200
+POST /api/visualize,v10 3s 16k rep1,0.5489,200
+POST /api/visualize,v11 4s 22k rep1,0.5161,200
+POST /api/visualize,v12 4s 44k rep1,0.4515,200
+POST /api/visualize,v13 4s 16k rep1,0.5739,200
+POST /api/visualize,v14 4s 22k rep1,0.4375,200
+POST /api/visualize,v15 4s 44k rep1,0.4469,200
+POST /api/visualize,v16 5s 16k rep1,0.4349,200
+POST /api/visualize,v17 5s 22k rep1,0.4623,200
+POST /api/visualize,v18 5s 44k rep1,0.4603,200
+POST /api/visualize,v19 5s 16k rep1,0.4559,200
+POST /api/visualize,v20 5s 22k rep1,0.5032,200
+POST /api/visualize,v21 6s 44k rep1,0.4099,200
+POST /api/visualize,v22 6s 16k rep1,0.4259,200
+POST /api/visualize,v23 6s 22k rep1,0.4432,200
+POST /api/visualize,v24 6s 44k rep1,0.4403,200
+POST /api/visualize,v25 6s 16k rep1,0.4298,200
+POST /api/visualize,v26 7s 22k rep1,0.4583,200
+POST /api/visualize,v27 7s 44k rep1,0.4674,200
+POST /api/visualize,v28 7s 16k rep1,0.4841,200
+POST /api/visualize,v29 7s 22k rep1,0.4501,200
+POST /api/visualize,v30 8s 44k rep1,0.5194,200
+POST /api/visualize,v01 2s 16k rep2,0.3402,200
+POST /api/visualize,v02 2s 22k rep2,0.3680,200
+POST /api/visualize,v03 2s 44k rep2,0.3532,200
+POST /api/visualize,v04 2s 16k rep2,0.4913,200
+POST /api/visualize,v05 2s 22k rep2,0.4521,200
+POST /api/visualize,v06 3s 44k rep2,0.4018,200
+POST /api/visualize,v07 3s 16k rep2,0.3736,200
+POST /api/visualize,v08 3s 22k rep2,0.3901,200
+POST /api/visualize,v09 3s 44k rep2,0.4052,200
+POST /api/visualize,v10 3s 16k rep2,0.4768,200
+POST /api/visualize,v11 4s 22k rep2,0.4434,200
+POST /api/visualize,v12 4s 44k rep2,0.4241,200
+POST /api/visualize,v13 4s 16k rep2,0.4480,200
+POST /api/visualize,v14 4s 22k rep2,0.4247,200
+POST /api/visualize,v15 4s 44k rep2,0.5165,200
+POST /api/visualize,v16 5s 16k rep2,0.5537,200
+POST /api/visualize,v17 5s 22k rep2,0.4617,200
+POST /api/visualize,v18 5s 44k rep2,0.4603,200
+POST /api/visualize,v19 5s 16k rep2,0.4900,200
+POST /api/visualize,v20 5s 22k rep2,0.4958,200
+POST /api/visualize,v21 6s 44k rep2,0.4645,200
+POST /api/visualize,v22 6s 16k rep2,0.4466,200
+POST /api/visualize,v23 6s 22k rep2,0.4465,200
+POST /api/visualize,v24 6s 44k rep2,0.4360,200
+POST /api/visualize,v25 6s 16k rep2,0.5176,200
+POST /api/visualize,v26 7s 22k rep2,0.4771,200
+POST /api/visualize,v27 7s 44k rep2,0.4696,200
+POST /api/visualize,v28 7s 16k rep2,0.4637,200
+POST /api/visualize,v29 7s 22k rep2,0.4757,200
+POST /api/visualize,v30 8s 44k rep2,0.4948,200
+POST /api/visualize,v01 2s 16k rep3,0.3887,200
+POST /api/visualize,v02 2s 22k rep3,0.4072,200
+POST /api/visualize,v03 2s 44k rep3,0.4063,200
+POST /api/visualize,v04 2s 16k rep3,0.4072,200
+POST /api/visualize,v05 2s 22k rep3,0.3848,200
+POST /api/visualize,v06 3s 44k rep3,0.3797,200
+POST /api/visualize,v07 3s 16k rep3,0.3841,200
+POST /api/visualize,v08 3s 22k rep3,0.3961,200
+POST /api/visualize,v09 3s 44k rep3,0.3939,200
+POST /api/visualize,v10 3s 16k rep3,0.3882,200
+POST /api/visualize,v11 4s 22k rep3,0.4850,200
+POST /api/visualize,v12 4s 44k rep3,0.4360,200
+POST /api/visualize,v13 4s 16k rep3,0.4729,200
+POST /api/visualize,v14 4s 22k rep3,0.4575,200
+POST /api/visualize,v15 4s 44k rep3,0.4773,200
+POST /api/visualize,v16 5s 16k rep3,0.5909,200
+POST /api/visualize,v17 5s 22k rep3,0.4548,200
+POST /api/visualize,v18 5s 44k rep3,0.4675,200
+POST /api/visualize,v19 5s 16k rep3,0.4998,200
+POST /api/visualize,v20 5s 22k rep3,0.5076,200
+POST /api/visualize,v21 6s 44k rep3,0.4281,200
+POST /api/visualize,v22 6s 16k rep3,0.4532,200
+POST /api/visualize,v23 6s 22k rep3,0.4591,200
+POST /api/visualize,v24 6s 44k rep3,0.4617,200
+POST /api/visualize,v25 6s 16k rep3,0.4520,200
+POST /api/visualize,v26 7s 22k rep3,0.4696,200
+POST /api/visualize,v27 7s 44k rep3,0.4673,200
+POST /api/visualize,v28 7s 16k rep3,0.4840,200
+POST /api/visualize,v29 7s 22k rep3,0.4655,200
+POST /api/visualize,v30 8s 44k rep3,0.5137,200
+POST /api/visualize,v01 2s 16k rep4,0.3592,200
+POST /api/visualize,v02 2s 22k rep4,0.4040,200
+POST /api/visualize,v03 2s 44k rep4,0.4029,200
+POST /api/visualize,v04 2s 16k rep4,0.3569,200
+POST /api/visualize,v05 2s 22k rep4,0.3878,200
+POST /api/visualize,v06 3s 44k rep4,0.3791,200
+POST /api/visualize,v07 3s 16k rep4,0.4365,200
+POST /api/visualize,v08 3s 22k rep4,0.5543,200
+POST /api/visualize,v09 3s 44k rep4,0.5426,200
+POST /api/visualize,v10 3s 16k rep4,0.4506,200
+POST /api/visualize,v11 4s 22k rep4,0.4714,200
+POST /api/visualize,v12 4s 44k rep4,0.4976,200
+POST /api/visualize,v13 4s 16k rep4,0.4953,200
+POST /api/visualize,v14 4s 22k rep4,0.5345,200
+POST /api/visualize,v15 4s 44k rep4,0.4666,200
+POST /api/visualize,v16 5s 16k rep4,0.4841,200
+POST /api/visualize,v17 5s 22k rep4,0.5568,200
+POST /api/visualize,v18 5s 44k rep4,0.5757,200
+POST /api/visualize,v19 5s 16k rep4,0.5833,200
+POST /api/visualize,v20 5s 22k rep4,0.5839,200
+POST /api/visualize,v21 6s 44k rep4,0.5502,200
+POST /api/visualize,v22 6s 16k rep4,0.5092,200
+POST /api/visualize,v23 6s 22k rep4,0.5021,200
+POST /api/visualize,v24 6s 44k rep4,0.4988,200
+POST /api/visualize,v25 6s 16k rep4,0.5234,200
+POST /api/visualize,v26 7s 22k rep4,0.5725,200
+POST /api/visualize,v27 7s 44k rep4,0.5910,200
+POST /api/visualize,v28 7s 16k rep4,0.5432,200
+POST /api/visualize,v29 7s 22k rep4,0.6865,200
+POST /api/visualize,v30 8s 44k rep4,0.5377,200
+POST /api/visualize,v01 2s 16k rep5,0.4166,200
+POST /api/visualize,v02 2s 22k rep5,0.4031,200
+POST /api/visualize,v03 2s 44k rep5,0.3865,200
+POST /api/visualize,v04 2s 16k rep5,0.4015,200
+POST /api/visualize,v05 2s 22k rep5,0.4421,200
+POST /api/visualize,v06 3s 44k rep5,0.4325,200
+POST /api/visualize,v07 3s 16k rep5,0.4481,200
+POST /api/visualize,v08 3s 22k rep5,0.4346,200
+POST /api/visualize,v09 3s 44k rep5,0.4341,200
+POST /api/visualize,v10 3s 16k rep5,0.4235,200
+POST /api/visualize,v11 4s 22k rep5,0.4518,200
+POST /api/visualize,v12 4s 44k rep5,0.4122,200
+POST /api/visualize,v13 4s 16k rep5,0.4586,200
+POST /api/visualize,v14 4s 22k rep5,0.4473,200
+POST /api/visualize,v15 4s 44k rep5,0.5451,200
+POST /api/visualize,v16 5s 16k rep5,0.4321,200
+POST /api/visualize,v17 5s 22k rep5,0.5482,200
+POST /api/visualize,v18 5s 44k rep5,0.4808,200
+POST /api/visualize,v19 5s 16k rep5,0.5417,200
+POST /api/visualize,v20 5s 22k rep5,0.6447,200
+POST /api/visualize,v21 6s 44k rep5,0.4862,200
+POST /api/visualize,v22 6s 16k rep5,0.4752,200
+POST /api/visualize,v23 6s 22k rep5,0.5046,200
+POST /api/visualize,v24 6s 44k rep5,0.4635,200
+POST /api/visualize,v25 6s 16k rep5,0.5161,200
+POST /api/visualize,v26 7s 22k rep5,0.4407,200
+POST /api/visualize,v27 7s 44k rep5,0.4737,200
+POST /api/visualize,v28 7s 16k rep5,0.4946,200
+POST /api/visualize,v29 7s 22k rep5,0.4868,200
+POST /api/visualize,v30 8s 44k rep5,0.5061,200
+POST /api/predict,v01 2s 16k,0.0140,200
+POST /api/predict,v02 2s 22k,0.0025,200
+POST /api/predict,v03 2s 44k,0.0034,200
+POST /api/predict,v04 2s 16k,0.0030,200
+POST /api/predict,v05 2s 22k,0.0026,200
+POST /api/predict,v06 3s 44k,0.0033,200
+POST /api/predict,v07 3s 16k,0.0025,200
+POST /api/predict,v08 3s 22k,0.0026,200
+POST /api/predict,v09 3s 44k,0.0036,200
+POST /api/predict,v10 3s 16k,0.0027,200
+POST /api/predict,v11 4s 22k,0.0027,200
+POST /api/predict,v12 4s 44k,0.0187,200
+POST /api/predict,v13 4s 16k,0.0143,200
+POST /api/predict,v14 4s 22k,0.0166,200
+POST /api/predict,v15 4s 44k,0.0043,200
+POST /api/predict,v16 5s 16k,0.0265,200
+POST /api/predict,v17 5s 22k,0.0028,200
+POST /api/predict,v18 5s 44k,0.0034,200
+POST /api/predict,v19 5s 16k,0.0027,200
+POST /api/predict,v20 5s 22k,0.0029,200
+POST /api/predict,v21 6s 44k,0.0064,200
+POST /api/predict,v22 6s 16k,0.0028,200
+POST /api/predict,v23 6s 22k,0.0029,200
+POST /api/predict,v24 6s 44k,0.0045,200
+POST /api/predict,v25 6s 16k,0.0035,200
+POST /api/predict,v26 7s 22k,0.0154,200
+POST /api/predict,v27 7s 44k,0.0052,200
+POST /api/predict,v28 7s 16k,0.0034,200
+POST /api/predict,v29 7s 22k,0.0033,200
+POST /api/predict,v30 8s 44k,0.0056,200
+POST /api/sessions,S2000,0.1006,201
+POST /api/sessions,S2001,0.0695,201
+POST /api/sessions,S2002,0.0784,201
+POST /api/sessions,S2003,0.0796,201
+POST /api/sessions,S2004,0.0785,201
+POST /api/sessions,S2005,0.0562,201
+POST /api/sessions,S2006,0.0561,201
+POST /api/sessions,S2007,0.0671,201
+POST /api/sessions,S2008,0.0574,201
+POST /api/sessions,S2009,0.0672,201
+POST /api/sessions,S2010,0.0674,201
+POST /api/sessions,S2011,0.0798,201
+POST /api/sessions,S2012,0.0550,201
+POST /api/sessions,S2013,0.0690,201
+POST /api/sessions,S2014,0.0787,201
+POST /api/sessions,S2015,0.0670,201
+POST /api/sessions,S2016,0.0670,201
+POST /api/sessions,S2017,0.0565,201
+POST /api/sessions,S2018,0.0563,201
+POST /api/sessions,S2019,0.0688,201
+POST /api/sessions,S2020,0.0786,201
+POST /api/sessions,S2021,0.1260,201
+POST /api/sessions,S2022,0.0670,201
+POST /api/sessions,S2023,0.0675,201
+POST /api/sessions,S2024,0.0806,201
+POST /api/sessions,S2025,0.1547,201
+POST /api/sessions,S2026,0.0786,201
+POST /api/sessions,S2027,0.0786,201
+POST /api/sessions,S2028,0.1007,201
+POST /api/sessions,S2029,0.0564,201
+GET /api/sessions (list),list #1,0.0207,200
+GET /api/sessions (list),list #2,0.0164,200
+GET /api/sessions (list),list #3,0.0295,200
+GET /api/sessions (list),list #4,0.0040,200
+GET /api/sessions (list),list #5,0.0050,200
+GET /api/sessions (list),list #6,0.0043,200
+GET /api/sessions (list),list #7,0.0043,200
+GET /api/sessions (list),list #8,0.0042,200
+GET /api/sessions (list),list #9,0.0043,200
+GET /api/sessions (list),list #10,0.0040,200
+GET /api/sessions (list),list #11,0.0158,200
+GET /api/sessions (list),list #12,0.0040,200
+GET /api/sessions (list),list #13,0.0038,200
+GET /api/sessions (list),list #14,0.0049,200
+GET /api/sessions (list),list #15,0.0039,200
+GET /api/sessions (list),list #16,0.0144,200
+GET /api/sessions (list),list #17,0.0039,200
+GET /api/sessions (list),list #18,0.0037,200
+GET /api/sessions (list),list #19,0.0038,200
+GET /api/sessions (list),list #20,0.0198,200
+GET /api/sessions (list),list #21,0.0153,200
+GET /api/sessions (list),list #22,0.0043,200
+GET /api/sessions (list),list #23,0.0267,200
+GET /api/sessions (list),list #24,0.0153,200
+GET /api/sessions (list),list #25,0.0151,200
+GET /api/sessions (list),list #26,0.0050,200
+GET /api/sessions (list),list #27,0.0258,200
+GET /api/sessions (list),list #28,0.0039,200
+GET /api/sessions (list),list #29,0.0272,200
+GET /api/sessions (list),list #30,0.0161,200
+GET /api/sessions/<id>,get #1,0.0154,200
+GET /api/sessions/<id>,get #2,0.0156,200
+GET /api/sessions/<id>,get #3,0.0155,200
+GET /api/sessions/<id>,get #4,0.0160,200
+GET /api/sessions/<id>,get #5,0.0034,200
+GET /api/sessions/<id>,get #6,0.0278,200
+GET /api/sessions/<id>,get #7,0.0037,200
+GET /api/sessions/<id>,get #8,0.0282,200
+GET /api/sessions/<id>,get #9,0.0146,200
+GET /api/sessions/<id>,get #10,0.0047,200
+GET /api/sessions/<id>,get #11,0.0266,200
+GET /api/sessions/<id>,get #12,0.0058,200
+GET /api/sessions/<id>,get #13,0.0065,200
+GET /api/sessions/<id>,get #14,0.0184,200
+GET /api/sessions/<id>,get #15,0.0154,200
+GET /api/sessions/<id>,get #16,0.0148,200
+GET /api/sessions/<id>,get #17,0.0042,200
+GET /api/sessions/<id>,get #18,0.0038,200
+GET /api/sessions/<id>,get #19,0.0040,200
+GET /api/sessions/<id>,get #20,0.0039,200
+GET /api/sessions/<id>,get #21,0.0163,200
+GET /api/sessions/<id>,get #22,0.0037,200
+GET /api/sessions/<id>,get #23,0.0037,200
+GET /api/sessions/<id>,get #24,0.0043,200
+GET /api/sessions/<id>,get #25,0.0039,200
+GET /api/sessions/<id>,get #26,0.0041,200
+GET /api/sessions/<id>,get #27,0.0036,200
+GET /api/sessions/<id>,get #28,0.0225,200
+GET /api/sessions/<id>,get #29,0.0042,200
+GET /api/sessions/<id>,get #30,0.0047,200

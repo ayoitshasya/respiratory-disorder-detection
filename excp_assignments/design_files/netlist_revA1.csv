@@ -1,0 +1,25 @@
+net,nodes
+VBUS,"J1.VBUS, D3.A (TVS to GND), U2.IN, U2.EN2, C15 (10 uF)"
+USB_DP / USB_DN,"J1.D+, J1.D-, D2.ch1/ch2, U1.IO20 / U1.IO19"
+SYS,"U2.OUT, U4.VIN, U4.VINA(via 10 ohm), C16, C3 (22 uF)"
+VBAT,"BT1.+, U2.BAT, U3.CELL, U3.VDD(via 100 nF)"
++3V3,"U4.VOUT, U1.3V3 (pad 2), C1, C2, C4-C6, U5.IN, U6.IN, U7.VLED+(via FB2), U9.VDD/VDDIO, J2.VDD, DS1.VDD, R1, R2, R3, R4, R12, R13, R15-R19"
++3V0_MIC,"U5.OUT -> FB1 -> C17 (10 uF), C18 (1 uF), C7 (100 nF) -> U8.VDD (and U8b.VDD, L/R of U8b)"
++1V8,"U6.OUT, U7.VDD, C19 (1 uF)"
+GND,single plane; analog ground pour under mic joined at one point below U1
+I2S_BCLK / I2S_WS / I2S_DIN,U1.IO4 / IO5 / IO6 <-> U8.SCK / WS / SD (U8b shares the same three nets)
+I2C_SDA / I2C_SCL,"U1.IO8 / IO9, U7.SDA/SCL, U9.SDA/SCL, U3.SDA/SCL, U10.SDA/SCL, R1 / R2 (4.7 k to +3V3)"
+PPG_INT,"U7./INT, R4 (10 k to +3V3), U1.IO7"
+IMU_INT,"U9.INT1, U1.IO15"
+SD_CS / SD_MOSI / SD_SCK / SD_MISO,"U1.IO10 / IO11 / IO12 / IO13 <-> J2.DAT3 / CMD / CLK / DAT0 (R18, R19 pull-ups)"
+BUZ_PWM,U1.IO14 -> R5 (100) -> Q1.G; R6 (100 k) Q1.G to GND
+BUZ_DRAIN,"Q1.D, D1.A, MK1.- ; D1.K and MK1.+ on +3V3 via FB2"
+RGB_DIN,U1.IO48 -> R7 (100) -> DS1.DIN
+BTN_CAP / BTN_MODE,"U1.IO1 / IO2, SW1 / SW2 to GND, R15 / R16, C21"
+CHG_STAT / CHG_PG,U2./CHG -> U1.IO38 (R12); U2./PGOOD -> U1.IO39 (R13)
+ISET / ILIM / TMR / TS,U2.ISET-R8-GND; U2.ILIM-R9-GND; U2.TMR-R10-GND; U2.TS-R11-GND
+U2 control,"U2.EN2 = VBUS (high), U2.EN1 = GND  -> input current limit set by R9 (ILIM mode)"
+TPS63021,U4.L1 - L1 - U4.L2; U4.EN -> R17 -> SYS; U4.PS/SYNC -> GND; U4.FB -> +3V3 (fixed-output version)
+EN (reset),"U1.EN, R3 (10 k to +3V3), C (1 uF to GND), SW4 to GND"
+BOOT,"U1.IO0, SW3 to GND"
+CC1 / CC2,J1.CC1 / CC2 -> R20 / R21 (5.1 k) to GND

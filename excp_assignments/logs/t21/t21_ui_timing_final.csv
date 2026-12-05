@@ -1,0 +1,21 @@
+measurement,trial,value 1 [ms] (DOMContentLoaded | click-to-result),value 2 [ms] (load event),JS transferred [kB]
+page load (cold cache),1,228.2,228.5,178.1
+page load (cold cache),2,126.1,126.3,178.1
+page load (cold cache),3,119.0,120.8,178.1
+page load (cold cache),4,117.5,117.8,178.1
+page load (cold cache),5,166.5,166.7,178.1
+page load (cold cache),6,137.9,138.1,178.1
+page load (cold cache),7,124.2,124.4,178.1
+page load (cold cache),8,119.1,119.3,178.1
+page load (cold cache),9,139.8,141.4,178.1
+page load (cold cache),10,120.7,120.9,178.1
+upload 6 s WAV -> spectrogram visible,1,2936.5,,
+upload 6 s WAV -> spectrogram visible,2,849.2,,
+upload 6 s WAV -> spectrogram visible,3,845.2,,
+upload 6 s WAV -> spectrogram visible,4,851.8,,
+upload 6 s WAV -> spectrogram visible,5,846.4,,
+upload 6 s WAV -> spectrogram visible,6,848.3,,
+upload 6 s WAV -> spectrogram visible,7,855.8,,
+upload 6 s WAV -> spectrogram visible,8,842.9,,
+upload 6 s WAV -> spectrogram visible,9,831.9,,
+upload 6 s WAV -> spectrogram visible,10,839.2,,

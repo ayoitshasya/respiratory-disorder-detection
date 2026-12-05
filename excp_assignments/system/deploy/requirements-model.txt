@@ -1,0 +1,3 @@
+# OPTIONAL - only needed on the day trained weights (highres_best.keras) are placed in backend/ so that /api/predict
+# stops answering model_pending.  Not needed for the device-session endpoints.
+tensorflow==2.20.0

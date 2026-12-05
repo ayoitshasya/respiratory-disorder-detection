@@ -1,0 +1,5 @@
+# PulmoScan Rev A design simulation
+# Core report needs nothing beyond the standard library.
+# These are only for the plots (make_plots / `python pulmoscan_sim.py`).
+numpy>=1.24
+matplotlib>=3.7

@@ -56,6 +56,22 @@ npm install
 npm run dev                       # starts on http://localhost:3000
 ```
 
+## Live ESP32 device (proof of concept)
+
+The **Live device** tab shows the MAX30102 (PPG, HR, SpO2) and ICS-43434 microphone level live, and can record a
+clip from the ESP32 microphone and send it through the same visualise + predict path as an uploaded file.
+The ESP32 only senses and streams over the **USB cable**; the model runs on the laptop. No Wi-Fi is used.
+
+1. Flash `LY_Project_hardware/poc_firmware/pulmoscan_usb/pulmoscan_usb.ino` (Arduino IDE, esp32 core 3.x), 921600 baud.
+2. Close the Arduino Serial Monitor/Plotter (only one program can hold the COM port).
+3. `pip install -r requirements.txt` (adds pyserial), start the backend and frontend as below, open the
+   **Live device** tab, pick the COM port (auto-selected when exactly one USB-serial adapter is present),
+   press **Capture & analyse**.
+
+Backend bridge: `backend/device_api.py` (`/api/device/ports`, `/config`, `/live`, `/clip`). Environment variables:
+`PULMOSCAN_DEVICE_PORT` (e.g. `COM5`) and `PULMOSCAN_BAUD` (default 921600, must match the sketch).
+The wire protocol is documented at the top of the sketch.
+
 ## Plugging in Your Model
 
 Open `backend/app.py` and replace the `run_model()` function:

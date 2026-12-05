@@ -1,0 +1,82 @@
+/* Sessions view - uses the tokens of App.css (works in dark and light theme) */
+.nav-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 999px; background: var(--bg-surface); }
+.nav-tab {
+  border: 0; background: transparent; color: var(--text-2); font: inherit; font-weight: 600; font-size: 13px;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s;
+}
+.nav-tab:hover { color: var(--text-1); }
+.nav-tab.active { background: var(--accent); color: #fff; }
+
+.sessions { display: grid; grid-template-columns: 340px 1fr; gap: 24px; align-items: start; }
+@media (max-width: 960px) { .sessions { grid-template-columns: 1fr; } }
+
+.sess-list { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; gap: 12px; position: sticky; top: 16px; }
+.sl-head { display: flex; justify-content: space-between; align-items: center; }
+.sl-head h2 { font-size: 15px; letter-spacing: .02em; }
+.ghost { border: 1px solid var(--border); background: transparent; color: var(--text-2); padding: 5px 10px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 12px; }
+.ghost:hover { color: var(--text-1); border-color: var(--accent); }
+.sl-filters { display: flex; gap: 8px; }
+.sl-filters input, .sl-filters select, .sd-card select, .sd-card input {
+  background: var(--bg-surface); color: var(--text-1); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font: inherit; font-size: 13px; min-width: 0;
+}
+.sl-filters input { flex: 1; }
+.sl-items { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 70vh; overflow: auto; }
+.sl-item {
+  width: 100%; text-align: left; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; font: inherit; color: var(--text-1);
+  background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: border-color .2s, background .2s;
+}
+.sl-item:hover { border-color: var(--border-hi); }
+.sl-item.active { border-color: var(--accent); background: var(--accent-glow); }
+.sl-top, .sl-mid { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sl-bot { font-size: 11.5px; color: var(--text-3); }
+
+.chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border-hi); color: var(--text-2); white-space: nowrap; }
+.chip em { font-style: normal; font-weight: 500; opacity: .85; }
+.chip-ok { color: var(--green); border-color: color-mix(in srgb, var(--green) 40%, transparent); background: color-mix(in srgb, var(--green) 10%, transparent); }
+.chip-warn { color: var(--amber); border-color: color-mix(in srgb, var(--amber) 40%, transparent); background: color-mix(in srgb, var(--amber) 10%, transparent); }
+.chip-bad { color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, transparent); background: color-mix(in srgb, var(--red) 10%, transparent); }
+.chip-muted { color: var(--text-3); }
+.chip-label { color: var(--teal); border-color: color-mix(in srgb, var(--teal) 40%, transparent); }
+
+.sess-empty { color: var(--text-3); text-align: center; padding: 32px 12px; line-height: 1.7; }
+.sess-empty.small { padding: 8px 0; text-align: left; }
+.sess-empty code { color: var(--text-2); font-size: 12px; }
+
+.sess-detail { display: flex; flex-direction: column; gap: 18px; }
+.sd-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.sd-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; color: var(--text-3); }
+.sd-title { font-size: 26px; letter-spacing: -.5px; }
+.sd-sub { font-size: 12.5px; color: var(--text-3); }
+.sd-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.note-banner { background: color-mix(in srgb, var(--amber) 10%, transparent); border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); color: var(--amber); border-radius: var(--radius); padding: 8px 14px; font-size: 12.5px; }
+.sd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 800px) { .sd-grid { grid-template-columns: 1fr; } }
+.sd-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.sd-card h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); font-weight: 600; }
+.sd-card h3.mt { margin-top: 10px; }
+.sd-card label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--text-2); }
+.sd-audio { width: 100%; margin-top: 4px; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; font-size: 13px; }
+.kv dt { color: var(--text-3); }
+.kv dd { color: var(--text-1); font-variant-numeric: tabular-nums; }
+
+.bars { display: flex; flex-direction: column; gap: 7px; }
+.bar-row { display: grid; grid-template-columns: 92px 1fr 40px; align-items: center; gap: 10px; font-size: 12.5px; }
+.bar-label { color: var(--text-2); }
+.bar-track { height: 8px; background: var(--bg-raised); border-radius: 99px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 99px; transition: width .4s; }
+.bar-val { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.tbl th { text-align: left; color: var(--text-3); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+.tbl td { padding: 7px 8px; border-bottom: 1px solid var(--border); }
+.tbl tr.row-bad td { color: var(--red); }
+.sd-card { overflow-x: auto; }
+
+.form-row { display: flex; align-items: center; gap: 12px; margin-top: 4px; flex-wrap: wrap; }
+.ok-text { color: var(--green); font-size: 12.5px; }
+.bad-text { color: var(--red); font-size: 12.5px; }
+.action-button:disabled { opacity: .55; cursor: default; transform: none; }
+
+/* header gets three groups now (brand, tabs, actions): let it wrap on narrow screens */
+.app-header { flex-wrap: wrap; gap: 14px; }

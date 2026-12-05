@@ -1,0 +1,30 @@
+@startuml
+title PulmoScan - one measurement (editable PlantUML source for Fig. 12-6)
+actor Clinician
+participant "Firmware\n(ESP32-S3)" as FW
+participant "Mic + sensors" as HW
+participant "SD card" as SD
+participant "Dashboard\n(browser)" as UI
+participant "Flask API" as API
+participant "CNN model" as M
+Clinician -> FW : press CAP
+FW -> HW : start I2S DMA, read SpO2/HR/IMU
+HW --> FW : PCM 16 kHz + vitals
+loop for each of 3 windows (3.072 s, 50 % overlap)
+  FW -> FW : Butterworth -> log-mel 128x192 -> int8
+  FW -> FW : TFLM inference -> softmax
+end
+FW -> FW : average x class weights -> class
+FW --> Clinician : RGB colour + buzzer (if abnormal)
+FW -> SD : write session WAV + JSON
+SD --> FW : ok / E-SD
+alt BLE connected or card inserted
+  FW -> UI : result + WAV (BLE / SD, planned)
+  UI -> API : POST /api/predict (multipart .wav)
+  API -> API : validate, load, 5 TTA variants, preprocess
+  API -> M : predict(batch)
+  M --> API : softmax[4], softmax[7]
+  API --> UI : 200 JSON (top_prediction, diagnosis)
+  UI --> Clinician : display class, probabilities, spectrogram
+end
+@enduml

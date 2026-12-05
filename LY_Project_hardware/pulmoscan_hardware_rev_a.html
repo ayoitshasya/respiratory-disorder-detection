@@ -1,0 +1,600 @@
+<title>PulmoScan Hardware Rev A</title>
+<meta name="description" content="A revised ESP32-S3 circuit concept for the PulmoScan respiratory-sound device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#eef1f2; --panel:#ffffff; --panel-2:#f6f8f8; --zone:#eef2f2;
+    --text:#17242b; --muted:#5f747c; --stroke:#c3ced1; --line:#47575e; --rule:#d9e0e1;
+    --accent:#0b8f8f; --accent-soft:#e3f1f0; --warn:#a76a1c; --crit:#b23b2f;
+    --net-3v3:#bd7a20; --net-1v8:#b0507a; --net-mic:#3c8f57; --net-sys:#6f57b0;
+    --net-i2c:#2f6fce; --net-i2s:#0b8f8f; --net-spi:#6b7b86;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme:dark){
+      --bg:#0d1416; --panel:#131d20; --panel-2:#182428; --zone:#101a1d;
+      --text:#e2ebed; --muted:#8ea3ab; --stroke:#33454b; --line:#9fb2b9; --rule:#26343a;
+      --accent:#35d0c4; --accent-soft:#123230; --warn:#d59a4b; --crit:#e0715f;
+      --net-3v3:#e0a256; --net-1v8:#e58bad; --net-mic:#63c489; --net-sys:#a48fe0;
+      --net-i2c:#6fa6ee; --net-i2s:#35d0c4; --net-spi:#9fb0bb;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d1416; --panel:#131d20; --panel-2:#182428; --zone:#101a1d;
+    --text:#e2ebed; --muted:#8ea3ab; --stroke:#33454b; --line:#9fb2b9; --rule:#26343a;
+    --accent:#35d0c4; --accent-soft:#123230; --warn:#d59a4b; --crit:#e0715f;
+    --net-3v3:#e0a256; --net-1v8:#e58bad; --net-mic:#63c489; --net-sys:#a48fe0;
+    --net-i2c:#6fa6ee; --net-i2s:#35d0c4; --net-spi:#9fb0bb;
+  }
+
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans",system-ui,sans-serif;
+    font-size:15px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:920px;margin:0 auto;padding:48px 24px 96px}
+  h1{font-family:"Archivo",sans-serif;font-weight:700;font-size:30px;line-height:1.15;
+    letter-spacing:-.01em;text-wrap:balance;margin:0 0 6px}
+  h2{font-family:"Archivo",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.005em;
+    text-wrap:balance;margin:56px 0 4px;padding-top:18px;border-top:1px solid var(--rule)}
+  h3{font-family:"Archivo",sans-serif;font-weight:600;font-size:15px;margin:28px 0 6px}
+  p{margin:10px 0}
+  a{color:var(--accent)}
+  .lede{font-size:16px;color:var(--muted);max-width:66ch}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:500;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+  code,.mono{font-family:"IBM Plex Mono",monospace;font-size:.92em}
+
+  /* title block */
+  .titleblock{border:1.5px solid var(--stroke);background:var(--panel);margin:22px 0 8px;
+    display:grid;grid-template-columns:repeat(4,1fr)}
+  .titleblock div{padding:10px 14px;border-right:1px solid var(--rule);border-top:1px solid var(--rule)}
+  .titleblock div:nth-child(-n+4){border-top:0}
+  .titleblock div:nth-child(4n){border-right:0}
+  .titleblock dt{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 3px}
+  .titleblock dd{margin:0;font-size:13px;font-weight:500}
+
+  /* diagram */
+  .bleed{margin:20px calc(50% - 50vw);padding:0 max(24px,calc(50vw - 620px))}
+  .figure{margin:0}
+  .figscroll{overflow-x:auto;border:1px solid var(--rule);background:var(--panel);border-radius:2px}
+  .figure svg{display:block;min-width:1180px;width:100%;height:auto;color:var(--line)}
+  figcaption{font-size:12.5px;color:var(--muted);margin-top:8px;font-family:"IBM Plex Mono",monospace}
+
+  .zone{fill:var(--zone);stroke:var(--stroke);stroke-width:1.2}
+  .box{fill:var(--panel-2);stroke:var(--stroke);stroke-width:1.4}
+  .box.opt{stroke-dasharray:5 4}
+  .wire{stroke:var(--line);stroke-width:1.5;fill:none}
+  .wire.i2c{stroke:var(--net-i2c)} .wire.i2s{stroke:var(--net-i2s)} .wire.spi{stroke:var(--net-spi)}
+  .ztitle{fill:var(--muted);font-family:"Archivo",sans-serif;font-weight:700;font-size:11px;letter-spacing:.2em}
+  .name{fill:var(--text);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:12.5px}
+  .role{fill:var(--muted);font-family:"IBM Plex Sans",sans-serif;font-size:10.5px}
+  .pin{fill:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:9.5px}
+  .call{fill:var(--accent);font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:10.5px}
+  .tag{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:9px}
+  .tag.r3v3{fill:var(--net-3v3)} .tag.r1v8{fill:var(--net-1v8)}
+  .tag.rmic{fill:var(--net-mic)} .tag.rsys{fill:var(--net-sys)}
+  .legwrap{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+  .legwrap span{display:inline-flex;align-items:center;gap:7px}
+  .sw{width:22px;height:0;border-top-width:2.4px;border-top-style:solid;display:inline-block}
+
+  /* tables */
+  .tscroll{overflow-x:auto;margin:14px 0;border:1px solid var(--rule);border-radius:2px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+  thead th{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--panel-2)}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:nth-child(even){background:var(--panel-2)}
+  td.m,th.m{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.ref{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600}
+
+  .note{border-left:3px solid var(--accent);background:var(--accent-soft);
+    padding:12px 16px;margin:16px 0;font-size:13.5px;border-radius:0 2px 2px 0}
+  .note strong{font-weight:600}
+  ol.steps{margin:12px 0;padding-left:22px}
+  ol.steps li{margin:7px 0}
+  ul.tight{margin:10px 0;padding-left:20px}
+  ul.tight li{margin:5px 0}
+  .foot{margin-top:60px;padding-top:16px;border-top:1px solid var(--rule);
+    font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+  @media (max-width:640px){
+    .titleblock{grid-template-columns:repeat(2,1fr)}
+    .titleblock div:nth-child(-n+4){border-top:1px solid var(--rule)}
+    .titleblock div:nth-child(-n+2){border-top:0}
+    .titleblock div:nth-child(2n){border-right:0}
+    .titleblock div:nth-child(4n+1){border-right:1px solid var(--rule)}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">Circuit concept &nbsp;/&nbsp; for review</p>
+  <h1>PulmoScan Hardware Rev A</h1>
+  <p class="lede">A re-drawn electronics architecture for the audio-plus-sensors respiratory-disorder
+  device, built to answer the specific problems raised against the first diagram rather than to
+  re-style it. Nothing here is committed &mdash; it is a proposal to mark up.</p>
+
+  <div class="titleblock">
+    <div><dt>Project</dt><dd>PulmoScan &mdash; ICBHI sound-event model on-device</dd></div>
+    <div><dt>Sheet</dt><dd>System architecture, Rev A</dd></div>
+    <div><dt>Date</dt><dd>2026-09-07</dd></div>
+    <div><dt>Status</dt><dd>Draft for team review</dd></div>
+    <div><dt>Compute target</dt><dd>ESP32-S3-WROOM-1-N16R8</dd></div>
+    <div><dt>Front end</dt><dd>Coupled digital stethoscope</dd></div>
+    <div><dt>Model config</dt><dd>192-frame log-mel, int8 (Brief &sect;6/&sect;11)</dd></div>
+    <div><dt>Reviewers</dt><dd>Abburi &middot; Lohiya &middot; Shah &middot; Bhandari</dd></div>
+  </div>
+
+  <h2>What each change is for</h2>
+  <p>Every row is a problem from the review of the first diagram, paired with the decision in Rev A
+  that addresses it. Section references are to <em>Semester 7 Continuation Brief &mdash; Revision 2</em>.</p>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th class="m">#</th><th>Problem in the first diagram / brief</th><th>Rev A decision</th></tr></thead>
+    <tbody>
+      <tr><td class="ref">1</td><td>Model is 510.5 KB int8 against a 520 KB SRAM budget &mdash; &ldquo;does not fit&rdquo; on ESP32 DevKit&nbsp;V1 (&sect;8).</td><td>ESP32-S3-WROOM-1-<b>N16R8</b>: 8&nbsp;MB octal PSRAM carries the model, the TFLM tensor arena and the audio ring buffer; Xtensa&nbsp;LX7 128-bit SIMD with ESP-NN int8 kernels runs the inference.</td></tr>
+      <tr><td class="ref">2</td><td>Free-field MEMS mic vs. contact-stethoscope training audio &mdash; acoustic domain shift, the failure mode the brief repeatedly flags (&sect;4.2, &sect;10, Exp&nbsp;2).</td><td>ICS-43434 sealed into a stethoscope chestpiece through a ~1&nbsp;cm&sup3; acoustic coupler; vibration-isolated mount; its own low-noise LDO. The capture path is a stethoscope, not an open microphone.</td></tr>
+      <tr><td class="ref">3</td><td>No route to ICBHI-comparable or deployment-mic audio for adaptation.</td><td>On-device 16&nbsp;kHz WAV logging to microSD plus BLE offload &mdash; builds a labelled fine-tuning corpus recorded through the actual device.</td></tr>
+      <tr><td class="ref">4</td><td>Wi-Fi/BLE current bursts with no bulk capacitance &mdash; a classic ESP32 brown-out.</td><td>470&nbsp;&micro;F + 2&times;100&nbsp;nF at the module 3V3 pins; 220&nbsp;&micro;F + 22&nbsp;&micro;F on the rail; buck-boost rated 2&nbsp;A.</td></tr>
+      <tr><td class="ref">5</td><td>Buck-boost drawn with no inductor, enable or mode pins.</td><td>TPS63021 (fixed 3.3&nbsp;V) shown with its 1.5&nbsp;&micro;H shielded inductor, EN pull-up and PS/SYNC tie explicitly on the sheet.</td></tr>
+      <tr><td class="ref">6</td><td>TP4056 has no power-path &mdash; running the device while charging disturbs charge termination.</td><td>BQ24074 dynamic power-path: load runs from USB when present, battery charges from the surplus, switchover is seamless.</td></tr>
+      <tr><td class="ref">7</td><td>Feeding 3.3&nbsp;V into a DevKit 3V3 pin while USB is attached &mdash; regulator contention.</td><td>One system rail from the charger output; USB feeds only the charger input; no second regulator in the path.</td></tr>
+      <tr><td class="ref">8</td><td>No battery monitoring, and ADC2 is unusable with Wi-Fi active.</td><td>MAX17048 ModelGauge fuel gauge on I&sup2;C &mdash; state-of-charge and voltage with no ADC pin and no sense resistor.</td></tr>
+      <tr><td class="ref">9</td><td>Added I&sup2;C pull-ups stack with the hidden pull-ups on sensor breakouts.</td><td>One 4.7&nbsp;k&Omega; pair on the bus; breakout pull-ups removed or left unpopulated.</td></tr>
+      <tr><td class="ref">10</td><td>MAX30102 INT needs a pull-up; the bare part needs 1.8&nbsp;V core and a separate LED supply.</td><td>INT pulled to +3V3; MIC5504-1.8 supplies the 1.8&nbsp;V core; VLED from +3V3 through a ferrite.</td></tr>
+      <tr><td class="ref">11</td><td>BC547 buzzer stage: no base pull-down, glitches during boot.</td><td>2N7002 low-side switch, 100&nbsp;&Omega; gate, 100&nbsp;k&Omega; gate-to-ground pull-down, 1N4148W flyback.</td></tr>
+      <tr><td class="ref">12</td><td>GPIO map risked strapping pins.</td><td>S3 map avoids GPIO0/3/45/46, USB 19/20, UART 43/44 and 26&ndash;37 (octal flash + PSRAM).</td></tr>
+      <tr><td class="ref">13</td><td>A single status LED.</td><td>WS2812 RGB on one GPIO &mdash; colour-coded state: idle, capturing, analysing, result, fault.</td></tr>
+      <tr><td class="ref">14</td><td>MAX30102 wired but with no role in the pipeline.</td><td>Defined role: SpO&sub2;, heart rate and PPG-derived respiratory rate, plus IMU motion gating, feeding a context/quality layer and the display &mdash; not the sound model.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>The diagram</h2>
+  <div class="bleed">
+    <figure class="figure">
+      <div class="figscroll">
+      <svg viewBox="0 0 1180 1180" role="img" aria-label="PulmoScan Rev A system architecture: a power zone with USB-C, BQ24074 power-path charger, LiPo battery, MAX17048 fuel gauge, TPS63021 buck-boost and two LDOs; a compute zone with the ESP32-S3-WROOM-1 module and its pin assignments; an acoustic front-end zone with a stethoscope chestpiece coupled to an ICS-43434 I2S microphone; and a sensors and UI zone with the MAX30102 pulse oximeter, optional IMU and OLED, a microSD card for raw audio logging, a MOSFET buzzer stage and a WS2812 status LED.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- ================= POWER ZONE ================= -->
+        <rect class="zone" x="16" y="16" width="1148" height="270" rx="4"/>
+        <text class="ztitle" x="34" y="40">POWER &mdash; SINGLE-CELL LiPo, DYNAMIC POWER-PATH</text>
+
+        <!-- USB-C -->
+        <rect class="box" x="34" y="60" width="108" height="66" rx="4"/>
+        <text class="name" x="88" y="88" text-anchor="middle">USB-C J1</text>
+        <text class="role" x="88" y="104" text-anchor="middle">5 V in + native</text>
+        <text class="role" x="88" y="116" text-anchor="middle">USB (prog/CDC)</text>
+
+        <!-- ESD -->
+        <rect class="box" x="168" y="66" width="86" height="54" rx="4"/>
+        <text class="name" x="211" y="90" text-anchor="middle">ESD+TVS</text>
+        <text class="role" x="211" y="106" text-anchor="middle">D&plusmn;, CC, VBUS</text>
+        <line class="wire" x1="142" y1="93" x2="168" y2="93" marker-end="url(#ar)"/>
+
+        <!-- BQ24074 -->
+        <rect class="box" x="280" y="52" width="168" height="150" rx="4"/>
+        <text class="name" x="364" y="78" text-anchor="middle">BQ24074 U2</text>
+        <text class="role" x="364" y="94" text-anchor="middle">1.5 A power-path</text>
+        <text class="role" x="364" y="106" text-anchor="middle">Li-ion charger</text>
+        <text class="pin" x="292" y="130">IN</text>
+        <text class="pin" x="292" y="150">BAT</text>
+        <text class="pin" x="436" y="130" text-anchor="end">OUT</text>
+        <text class="pin" x="292" y="188">ISET / TMR / TS</text>
+        <line class="wire" x1="254" y1="93" x2="280" y2="93"/>
+        <line class="wire" x1="280" y1="124" x2="266" y2="124" /><line class="wire" x1="266" y1="124" x2="266" y2="93"/>
+
+        <!-- Battery -->
+        <rect class="box" x="280" y="220" width="168" height="52" rx="4"/>
+        <text class="name" x="364" y="242" text-anchor="middle">LiPo BT1</text>
+        <text class="role" x="364" y="258" text-anchor="middle">1S 3.7 V 2000 mAh + PCM</text>
+        <line class="wire" x1="300" y1="220" x2="300" y2="202"/>
+        <text class="pin" x="306" y="214">BAT</text>
+
+        <!-- MAX17048 -->
+        <rect class="box" x="470" y="216" width="128" height="56" rx="4"/>
+        <text class="name" x="534" y="238" text-anchor="middle">MAX17048 U3</text>
+        <text class="role" x="534" y="254" text-anchor="middle">fuel gauge &middot; I&sup2;C</text>
+        <line class="wire" x1="448" y1="246" x2="470" y2="246"/>
+        <line class="wire" x1="448" y1="246" x2="440" y2="246"/><line class="wire" x1="440" y1="246" x2="440" y2="200"/>
+        <text class="pin" x="452" y="240">VBAT sense</text>
+
+        <!-- TPS63021 -->
+        <rect class="box" x="470" y="52" width="180" height="146" rx="4"/>
+        <text class="name" x="560" y="78" text-anchor="middle">TPS63021 U4</text>
+        <text class="role" x="560" y="94" text-anchor="middle">2 A buck-boost, fixed 3.3 V</text>
+        <text class="pin" x="482" y="120">VIN</text>
+        <text class="pin" x="482" y="140">L1 &mdash; 1.5 &micro;H &mdash; L2</text>
+        <text class="pin" x="482" y="160">EN &rarr; 10 k to VIN</text>
+        <text class="pin" x="482" y="178">PS/SYNC &rarr; GND</text>
+        <text class="pin" x="638" y="120" text-anchor="end">VOUT</text>
+        <line class="wire" x1="448" y1="93" x2="470" y2="93" marker-end="url(#ar)"/>
+        <text class="pin" x="452" y="88">SYS</text>
+        <rect x="512" y="130" width="30" height="10" fill="none" stroke="var(--line)" stroke-width="1"/>
+
+        <!-- 3V3 node + bulk -->
+        <line class="wire" x1="650" y1="93" x2="712" y2="93"/>
+        <circle cx="712" cy="93" r="3.5" fill="var(--line)"/>
+        <text class="tag r3v3" x="700" y="82">+3V3</text>
+        <text class="pin" x="668" y="112">470&micro;F&#8741;2&times;22&micro;F&#8741;0.1&micro;F</text>
+
+        <!-- LDO mic -->
+        <rect class="box" x="730" y="120" width="150" height="52" rx="4"/>
+        <text class="name" x="805" y="141" text-anchor="middle">TPS7A2033 U5</text>
+        <text class="role" x="805" y="157" text-anchor="middle">3.0 V LNR &middot; 4 &micro;Vrms</text>
+        <line class="wire" x1="712" y1="93" x2="712" y2="146"/><line class="wire" x1="712" y1="146" x2="730" y2="146" marker-end="url(#ar)"/>
+        <line class="wire" x1="880" y1="146" x2="900" y2="146" marker-end="url(#ar)"/>
+        <text class="tag rmic" x="902" y="142">+3V0_MIC</text>
+
+        <!-- LDO 1v8 -->
+        <rect class="box" x="730" y="196" width="150" height="52" rx="4"/>
+        <text class="name" x="805" y="217" text-anchor="middle">MIC5504-1.8 U6</text>
+        <text class="role" x="805" y="233" text-anchor="middle">1.8 V &middot; MAX30102 core</text>
+        <line class="wire" x1="746" y1="93" x2="746" y2="196"/>
+        <circle cx="746" cy="93" r="3" fill="var(--line)"/>
+        <line class="wire" x1="746" y1="222" x2="730" y2="222" marker-end="url(#ar)"/>
+        <line class="wire" x1="880" y1="222" x2="900" y2="222" marker-end="url(#ar)"/>
+        <text class="tag r1v8" x="902" y="218">+1V8</text>
+
+        <text class="call" x="946" y="120">Power-path fixes the</text>
+        <text class="call" x="946" y="135">&ldquo;charging while in use&rdquo;</text>
+        <text class="call" x="946" y="150">problem of the TP4056.</text>
+        <text class="call" x="946" y="182">Buck-boost holds 3.3 V</text>
+        <text class="call" x="946" y="197">down to the 3.0 V LiPo</text>
+        <text class="call" x="946" y="212">floor; dedicated LDO</text>
+        <text class="call" x="946" y="227">keeps the mic supply quiet.</text>
+
+        <!-- ================= COMPUTE ZONE ================= -->
+        <rect class="zone" x="16" y="302" width="1148" height="300" rx="4"/>
+        <text class="ztitle" x="34" y="326">COMPUTE &mdash; ESP32-S3, PSRAM-BACKED INFERENCE</text>
+
+        <rect class="box" x="40" y="352" width="340" height="212" rx="4"/>
+        <text class="name" x="210" y="380" text-anchor="middle">ESP32-S3-WROOM-1  U1</text>
+        <text class="role" x="210" y="396" text-anchor="middle">N16R8 &middot; 16 MB flash &middot; 8 MB octal PSRAM &middot; BLE 5</text>
+        <line x1="60" y1="410" x2="360" y2="410" stroke="var(--rule)" stroke-width="1"/>
+        <text class="pin" x="60" y="428">PWR  3V3&times;2, GND  &larr; +3V3  (470&micro;F local)</text>
+        <text class="pin" x="60" y="444">EN   10 k pull-up + 1 &micro;F + RESET button</text>
+        <text class="pin" x="60" y="466">IO4/IO5/IO6    I&sup2;S  BCLK / WS / DIN</text>
+        <text class="pin" x="60" y="482">IO8/IO9        I&sup2;C  SDA / SCL   (4.7 k &rarr; +3V3)</text>
+        <text class="pin" x="60" y="498">IO7 / IO15     PPG_INT / IMU_INT</text>
+        <text class="pin" x="60" y="514">IO10-13        SD  CS / MOSI / SCK / MISO</text>
+        <text class="pin" x="60" y="530">IO14 / IO48    BUZ_PWM / RGB_DIN</text>
+        <text class="pin" x="60" y="546">IO1 / IO2      BTN_CAP / BTN_MODE</text>
+        <text class="pin" x="60" y="562">IO38/39/40     CHG_STAT / CHG_PG / RAIL_EN</text>
+
+        <rect class="box" x="410" y="352" width="360" height="96" rx="4"/>
+        <text class="call" x="426" y="376">ESP32-S3-WROOM-1 N16R8</text>
+        <text class="pin" x="426" y="394">8 MB PSRAM = model + TFLM tensor arena +</text>
+        <text class="pin" x="426" y="410">16 kHz audio ring buffer.  LX7 128-bit SIMD /</text>
+        <text class="pin" x="426" y="426">ESP-NN int8 kernels run the conv stack.</text>
+        <text class="pin" x="426" y="442">&rarr; clears the 520 KB SRAM overflow (Brief &sect;8).</text>
+
+        <rect class="box" x="410" y="462" width="360" height="102" rx="4"/>
+        <text class="name" x="426" y="484">GPIO discipline</text>
+        <text class="pin" x="426" y="502">Kept clear: IO0/3/45/46 strap &middot; IO19/20 USB</text>
+        <text class="pin" x="426" y="518">IO43/44 UART0 &middot; IO26-37 octal flash + PSRAM</text>
+        <text class="pin" x="426" y="536">Reserved for expansion: IO16 IO17 IO18 IO21</text>
+        <text class="pin" x="426" y="552">IO41 IO42 IO47</text>
+
+        <!-- buses leaving compute -->
+        <line class="wire i2s" x1="200" y1="564" x2="200" y2="628" marker-end="url(#ar)"/>
+        <text class="pin" x="206" y="596" fill="var(--net-i2s)">I&sup2;S</text>
+        <line class="wire i2c" x1="800" y1="470" x2="900" y2="470"/><line class="wire i2c" x1="900" y1="470" x2="900" y2="628" marker-end="url(#ar)"/>
+        <text class="pin" x="906" y="520" fill="var(--net-i2c)">I&sup2;C</text>
+        <line class="wire spi" x1="800" y1="490" x2="880" y2="490"/><line class="wire spi" x1="880" y1="490" x2="880" y2="628" marker-end="url(#ar)"/>
+        <text class="pin" x="820" y="484" fill="var(--net-spi)">SPI</text>
+        <line class="wire" x1="800" y1="510" x2="860" y2="510"/><line class="wire" x1="860" y1="510" x2="860" y2="628" marker-end="url(#ar)"/>
+        <text class="pin" x="806" y="524">INT / PWM / RGB / BTN</text>
+
+        <!-- ================= ACOUSTIC ZONE ================= -->
+        <rect class="zone" x="16" y="618" width="556" height="546" rx="4"/>
+        <text class="ztitle" x="34" y="642">ACOUSTIC FRONT END &mdash; COUPLED STETHOSCOPE</text>
+
+        <!-- chestpiece -->
+        <path class="box" d="M60 720 L60 690 Q60 672 96 672 Q132 672 132 690 L132 720 L112 760 L80 760 Z"/>
+        <text class="name" x="96" y="704" text-anchor="middle">chest-</text>
+        <text class="name" x="96" y="720" text-anchor="middle">piece</text>
+        <text class="role" x="96" y="784" text-anchor="middle">&Oslash;44 mm diaphragm</text>
+        <text class="role" x="96" y="798" text-anchor="middle">100&ndash;1000 Hz</text>
+
+        <!-- tube -->
+        <path class="wire" d="M132 740 C 170 740 175 720 210 720"/>
+        <text class="pin" x="150" y="712">&asymp;40 mm silicone tube</text>
+
+        <!-- coupler -->
+        <rect class="box" x="210" y="694" width="132" height="86" rx="4"/>
+        <text class="name" x="276" y="726" text-anchor="middle">sealed coupler</text>
+        <text class="role" x="276" y="744" text-anchor="middle">~1 cm&sup3; cavity</text>
+        <text class="role" x="276" y="758" text-anchor="middle">die-cut foam gasket</text>
+
+        <!-- mic -->
+        <rect class="box" x="368" y="694" width="168" height="86" rx="4"/>
+        <text class="name" x="452" y="720" text-anchor="middle">ICS-43434 U8</text>
+        <text class="role" x="452" y="736" text-anchor="middle">24-bit I&sup2;S &middot; 65 dB(A) SNR</text>
+        <text class="pin" x="452" y="756" text-anchor="middle">VDD &larr; +3V0_MIC &middot; L/R &rarr; GND</text>
+        <line class="wire" x1="342" y1="737" x2="368" y2="737" marker-end="url(#ar)"/>
+        <text class="tag rmic" x="372" y="700">+3V0_MIC</text>
+
+        <!-- optional 2nd mic -->
+        <rect class="box opt" x="368" y="800" width="168" height="72" rx="4"/>
+        <text class="name" x="452" y="824" text-anchor="middle">ICS-43434 U8b</text>
+        <text class="role" x="452" y="840" text-anchor="middle">ambient reference &middot; OPT</text>
+        <text class="pin" x="452" y="858" text-anchor="middle">L/R &rarr; +3V0_MIC (right slot)</text>
+
+        <!-- I2S bus in -->
+        <line class="wire i2s" x1="200" y1="628" x2="200" y2="900"/>
+        <line class="wire i2s" x1="200" y1="900" x2="452" y2="900"/>
+        <line class="wire i2s" x1="452" y1="900" x2="452" y2="780" marker-end="url(#ar)"/>
+        <line class="wire i2s" x1="300" y1="900" x2="300" y2="872"/>
+        <text class="pin" x="206" y="892" fill="var(--net-i2s)">BCLK / WS / DIN</text>
+
+        <text class="call" x="34" y="940">Contact coupling reproduces the ICBHI recording</text>
+        <text class="call" x="34" y="956">path (&sect;4.2). An open-air mic was the domain-shift</text>
+        <text class="call" x="34" y="972">failure the brief keeps hitting (Exp 2, &sect;10).</text>
+        <text class="pin" x="34" y="1000">Supply: ferrite + 1/0.1/10 &micro;F from +3V0_MIC.</text>
+        <text class="pin" x="34" y="1016">Mount: silicone grommets; analog ground pour,</text>
+        <text class="pin" x="34" y="1032">single-point tie under the module.</text>
+        <text class="pin" x="34" y="1058">Capture: 16 kHz mono &rarr; 4th-order Butterworth</text>
+        <text class="pin" x="34" y="1074">100&ndash;2000 Hz &rarr; log-mel 128 / hop 256 /</text>
+        <text class="pin" x="34" y="1090">192-frame (3.07 s) window &mdash; the &sect;6/&sect;11 config.</text>
+
+        <!-- ================= SENSORS ZONE ================= -->
+        <rect class="zone" x="588" y="618" width="576" height="546" rx="4"/>
+        <text class="ztitle" x="606" y="642">SENSORS &amp; UI &mdash; CONTEXT LAYER, NOT THE SOUND MODEL</text>
+
+        <!-- MAX30102 -->
+        <rect class="box" x="606" y="662" width="180" height="98" rx="4"/>
+        <text class="name" x="696" y="686" text-anchor="middle">MAX30102 U7</text>
+        <text class="role" x="696" y="702" text-anchor="middle">SpO&sub2; / HR / PPG resp-rate</text>
+        <text class="pin" x="696" y="722" text-anchor="middle">VDD&larr;+1V8  VLED&larr;+3V3(ferrite)</text>
+        <text class="pin" x="696" y="738" text-anchor="middle">SDA SCL &middot; INT&rarr;IO7 (10k pull-up)</text>
+        <text class="pin" x="696" y="752" text-anchor="middle">finger cradle</text>
+
+        <!-- IMU -->
+        <rect class="box opt" x="606" y="778" width="180" height="66" rx="4"/>
+        <text class="name" x="696" y="800" text-anchor="middle">LSM6DSO U9</text>
+        <text class="role" x="696" y="816" text-anchor="middle">I&sup2;C 0x6A &middot; motion gating</text>
+        <text class="role" x="696" y="830" text-anchor="middle">OPT</text>
+
+        <!-- OLED -->
+        <rect class="box opt" x="606" y="860" width="180" height="62" rx="4"/>
+        <text class="name" x="696" y="882" text-anchor="middle">SSD1306 U10</text>
+        <text class="role" x="696" y="898" text-anchor="middle">I&sup2;C 0x3C &middot; 128&times;64 &middot; OPT</text>
+
+        <!-- microSD -->
+        <rect class="box" x="820" y="662" width="180" height="98" rx="4"/>
+        <text class="name" x="910" y="686" text-anchor="middle">microSD J2</text>
+        <text class="role" x="910" y="702" text-anchor="middle">SPI &middot; 1-bit</text>
+        <text class="pin" x="910" y="722" text-anchor="middle">CS / MOSI / SCK / MISO</text>
+        <text class="pin" x="910" y="740" text-anchor="middle">raw 16 kHz WAV</text>
+        <text class="pin" x="910" y="754" text-anchor="middle">&rarr; fine-tuning corpus</text>
+
+        <!-- buzzer -->
+        <rect class="box" x="820" y="778" width="180" height="66" rx="4"/>
+        <text class="name" x="910" y="800" text-anchor="middle">buzzer MK1</text>
+        <text class="role" x="910" y="816" text-anchor="middle">2N7002 low-side &middot; 100 &Omega; gate</text>
+        <text class="role" x="910" y="830" text-anchor="middle">100 k pull-down &middot; 1N4148W</text>
+
+        <!-- RGB -->
+        <rect class="box" x="820" y="860" width="180" height="62" rx="4"/>
+        <text class="name" x="910" y="882" text-anchor="middle">WS2812 DS1</text>
+        <text class="role" x="910" y="898" text-anchor="middle">RGB status &middot; 100 &Omega; &middot; IO48</text>
+
+        <!-- buttons -->
+        <rect class="box" x="1030" y="662" width="112" height="98" rx="4"/>
+        <text class="name" x="1086" y="686" text-anchor="middle">buttons</text>
+        <text class="pin" x="1086" y="706" text-anchor="middle">CAP &rarr; IO1</text>
+        <text class="pin" x="1086" y="722" text-anchor="middle">MODE &rarr; IO2</text>
+        <text class="pin" x="1086" y="742" text-anchor="middle">10k pull-up</text>
+        <text class="pin" x="1086" y="756" text-anchor="middle">100 nF</text>
+
+        <!-- bus routing into sensors -->
+        <line class="wire i2c" x1="900" y1="628" x2="900" y2="648"/>
+        <line class="wire i2c" x1="900" y1="648" x2="640" y2="648"/>
+        <line class="wire i2c" x1="640" y1="648" x2="640" y2="662"/>
+        <circle cx="700" cy="648" r="2.6" fill="var(--net-i2c)"/><line class="wire i2c" x1="700" y1="648" x2="700" y2="778"/>
+        <circle cx="660" cy="648" r="2.6" fill="var(--net-i2c)"/><line class="wire i2c" x1="660" y1="648" x2="660" y2="860"/>
+        <text class="pin" x="906" y="642" fill="var(--net-i2c)">SDA SCL &rarr; U7 / U9 / U10 / U3</text>
+
+        <line class="wire spi" x1="880" y1="628" x2="880" y2="655"/><line class="wire spi" x1="880" y1="655" x2="910" y2="655"/><line class="wire spi" x1="910" y1="655" x2="910" y2="662" marker-end="url(#ar)"/>
+        <line class="wire" x1="860" y1="628" x2="860" y2="650"/>
+        <line class="wire" x1="860" y1="650" x2="944" y2="650"/><line class="wire" x1="944" y1="650" x2="944" y2="778"/>
+        <text class="pin" x="948" y="726">BUZ_PWM</text>
+        <line class="wire" x1="860" y1="650" x2="860" y2="860"/><line class="wire" x1="860" y1="860" x2="820" y2="860"/>
+        <line class="wire" x1="820" y1="737" x2="786" y2="737"/>
+        <text class="pin" x="792" y="732">INT</text>
+
+        <text class="call" x="606" y="962">microSD logging is the mechanism that fixes the</text>
+        <text class="call" x="606" y="978">domain shift: capture &rarr; offload &rarr; fine-tune &rarr; OTA.</text>
+        <text class="pin" x="606" y="1006">I&sup2;C addresses: 0x57 / 0x36 / 0x6A / 0x3C &mdash; no clash.</text>
+        <text class="pin" x="606" y="1022">VLED and buzzer draw from +3V3 through a ferrite,</text>
+        <text class="pin" x="606" y="1038">clear of the mic LDO.</text>
+
+        <!-- ================= LEGEND ================= -->
+        <line x1="16" y1="1120" x2="1164" y2="1120" stroke="var(--rule)" stroke-width="1"/>
+        <text class="pin" x="16" y="1142" fill="var(--net-i2s)">&#9472;&#9472; I&sup2;S bus</text>
+        <text class="pin" x="120" y="1142" fill="var(--net-i2c)">&#9472;&#9472; I&sup2;C bus</text>
+        <text class="pin" x="224" y="1142" fill="var(--net-spi)">&#9472;&#9472; SPI bus</text>
+        <text class="pin" x="330" y="1142">&#9472;&#9472; signal / discrete</text>
+        <text class="pin" x="470" y="1142">&#9633; dashed = optional / DNP footprint</text>
+        <text class="pin" x="700" y="1142" fill="var(--accent)">teal text = decision answering a review point</text>
+        <text class="pin" x="16" y="1162">rail net-labels:</text>
+        <text class="tag rsys" x="118" y="1162">SYS</text>
+        <text class="tag r3v3" x="164" y="1162">+3V3</text>
+        <text class="tag rmic" x="212" y="1162">+3V0_MIC</text>
+        <text class="tag r1v8" x="286" y="1162">+1V8</text>
+        <text class="pin" x="340" y="1162">&mdash; power distributed by label, not drawn wire (schematic convention)</text>
+      </svg>
+      </div>
+      <figcaption>Block / connection diagram. Full passive-level detail is in the tables below; this
+      sheet shows the architecture and the nets that cross between zones.</figcaption>
+    </figure>
+  </div>
+
+  <h2>ESP32-S3 pin map</h2>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>Function</th><th class="m">Net</th><th class="m">GPIO</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>I&sup2;S bit clock</td><td class="m">I2S_BCLK</td><td class="m">IO4</td><td>to ICS-43434 SCK</td></tr>
+      <tr><td>I&sup2;S word select</td><td class="m">I2S_WS</td><td class="m">IO5</td><td>LRCLK</td></tr>
+      <tr><td>I&sup2;S data in</td><td class="m">I2S_DIN</td><td class="m">IO6</td><td>mic SD; RX only</td></tr>
+      <tr><td>I&sup2;C data</td><td class="m">I2C_SDA</td><td class="m">IO8</td><td>4.7 k&Omega; &rarr; +3V3</td></tr>
+      <tr><td>I&sup2;C clock</td><td class="m">I2C_SCL</td><td class="m">IO9</td><td>4.7 k&Omega; &rarr; +3V3</td></tr>
+      <tr><td>Pulse-ox interrupt</td><td class="m">PPG_INT</td><td class="m">IO7</td><td>active-low, 10 k&Omega; &rarr; +3V3</td></tr>
+      <tr><td>IMU interrupt (opt)</td><td class="m">IMU_INT</td><td class="m">IO15</td><td>&mdash;</td></tr>
+      <tr><td>SD chip select</td><td class="m">SD_CS</td><td class="m">IO10</td><td>&mdash;</td></tr>
+      <tr><td>SD MOSI</td><td class="m">SD_MOSI</td><td class="m">IO11</td><td>&mdash;</td></tr>
+      <tr><td>SD SCK</td><td class="m">SD_SCK</td><td class="m">IO12</td><td>&mdash;</td></tr>
+      <tr><td>SD MISO</td><td class="m">SD_MISO</td><td class="m">IO13</td><td>&mdash;</td></tr>
+      <tr><td>Buzzer gate</td><td class="m">BUZ_PWM</td><td class="m">IO14</td><td>LEDC PWM, ~2.7 kHz</td></tr>
+      <tr><td>RGB status</td><td class="m">RGB_DIN</td><td class="m">IO48</td><td>WS2812, 100 &Omega; series</td></tr>
+      <tr><td>Capture button</td><td class="m">BTN_CAP</td><td class="m">IO1</td><td>to GND, 10 k&Omega; pull-up, 100 nF</td></tr>
+      <tr><td>Mode / BLE button</td><td class="m">BTN_MODE</td><td class="m">IO2</td><td>to GND, 10 k&Omega; pull-up</td></tr>
+      <tr><td>Charger status</td><td class="m">CHG_STAT</td><td class="m">IO38</td><td>open-drain in, 100 k&Omega; pull-up</td></tr>
+      <tr><td>Charger power-good</td><td class="m">CHG_PG</td><td class="m">IO39</td><td>open-drain in, 100 k&Omega; pull-up</td></tr>
+      <tr><td>Rail enable (opt)</td><td class="m">RAIL_EN</td><td class="m">IO40</td><td>firmware power-down; 100 k&Omega; pull-down</td></tr>
+      <tr><td>USB D+ / D&minus;</td><td class="m">&mdash;</td><td class="m">IO19/20</td><td>native USB &mdash; CDC + JTAG</td></tr>
+      <tr><td>Debug console</td><td class="m">&mdash;</td><td class="m">IO43/44</td><td>UART0</td></tr>
+      <tr><td>Reserved</td><td class="m">&mdash;</td><td class="m">IO16 17 18 21 41 42 47</td><td>expansion headers</td></tr>
+      <tr><td>Do not use</td><td class="m">&mdash;</td><td class="m">IO0 3 45 46 / IO26&ndash;37</td><td>strapping / octal flash + PSRAM</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Power rails</h2>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th class="m">Rail</th><th>Source</th><th class="m">Voltage</th><th class="m">Limit</th><th>Feeds</th></tr></thead>
+    <tbody>
+      <tr><td class="m">SYS</td><td>BQ24074 OUT (USB or battery)</td><td class="m">3.0&ndash;5.0 V</td><td class="m">1.5 A path</td><td>buck-boost input</td></tr>
+      <tr><td class="m">+3V3</td><td>TPS63021 buck-boost</td><td class="m">3.30 V &plusmn;2%</td><td class="m">2 A</td><td>ESP32-S3, SD, OLED, sensor VLED, logic</td></tr>
+      <tr><td class="m">+3V0_MIC</td><td>TPS7A2033 LDO from +3V3</td><td class="m">3.00 V</td><td class="m">300 mA</td><td>ICS-43434 microphone(s) only</td></tr>
+      <tr><td class="m">+1V8</td><td>MIC5504-1.8 LDO from +3V3</td><td class="m">1.80 V</td><td class="m">300 mA</td><td>MAX30102 digital core</td></tr>
+      <tr><td class="m">VBAT</td><td>1S LiPo + PCM</td><td class="m">3.0&ndash;4.2 V</td><td class="m">2000 mAh</td><td>BQ24074 BAT, MAX17048 sense</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Power budget</h2>
+  <p>Rough figures from the part datasheets, drawn from +3V3 unless noted. Battery life assumes a
+  2000&nbsp;mAh cell and ~88% buck-boost efficiency.</p>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>State</th><th class="m">ESP32-S3</th><th class="m">Sensors</th><th class="m">Audio + SD</th><th class="m">Rail avg</th><th class="m">2000 mAh runtime</th></tr></thead>
+    <tbody>
+      <tr><td>Deep-sleep</td><td class="m">20 &micro;A</td><td class="m">2 &micro;A</td><td class="m">&mdash;</td><td class="m">~40 &micro;A</td><td class="m">months</td></tr>
+      <tr><td>Idle / BLE advertising</td><td class="m">45 mA</td><td class="m">6 mA</td><td class="m">1 mA</td><td class="m">~55 mA</td><td class="m">~30 h</td></tr>
+      <tr><td>Capture + inference</td><td class="m">110 mA</td><td class="m">12 mA</td><td class="m">60 mA burst</td><td class="m">~150 mA</td><td class="m">~10&ndash;11 h</td></tr>
+      <tr><td>Alert (buzzer + RGB)</td><td class="m">&mdash;</td><td class="m">&mdash;</td><td class="m">&mdash;</td><td class="m">~200 mA</td><td class="m">short bursts</td></tr>
+      <tr><td>Charging @ 1 A</td><td class="m">&mdash;</td><td class="m">&mdash;</td><td class="m">&mdash;</td><td class="m">+1.1 A on SYS</td><td class="m">~2.5 h 0&rarr;100%</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Acoustic front end</h2>
+  <ul class="tight">
+    <li><strong>Chestpiece:</strong> single-diaphragm ~44&nbsp;mm, tuned toward 100&ndash;1000&nbsp;Hz breath
+    sounds; ~40&nbsp;mm silicone tube to a 3D-printed sealed coupler (~1&nbsp;cm&sup3; cavity) over the
+    ICS-43434 bottom port with a die-cut foam gasket.</li>
+    <li><strong>ICS-43434:</strong> 24-bit I&sup2;S, 65&nbsp;dB(A) SNR, &minus;26&nbsp;dBFS sensitivity,
+    120&nbsp;dB SPL AOP. L/R&nbsp;&rarr;&nbsp;GND selects the left slot. Optional second unit with
+    L/R&nbsp;&rarr;&nbsp;+3V0_MIC lands in the right slot of the same I&sup2;S peripheral as an ambient
+    reference for software noise gating &mdash; lay the footprint even if unpopulated.</li>
+    <li><strong>Supply:</strong> ferrite bead + 1&nbsp;&micro;F + 100&nbsp;nF + 10&nbsp;&micro;F local from
+    +3V0_MIC; mic PCB on silicone grommets; analog ground pour with a single-point tie to system ground
+    under the module.</li>
+    <li><strong>Capture chain:</strong> 16&nbsp;kHz mono &rarr; 4th-order Butterworth 100&ndash;2000&nbsp;Hz
+    in DSP &rarr; log-mel 128 bins, n_fft 2048, hop 256 &rarr; 192-frame (3.07&nbsp;s) window &mdash; the
+    configuration adopted in Brief &sect;6 and locked for the &sect;11 test protocol.</li>
+  </ul>
+
+  <div class="note">
+    <strong>Domain-shift workflow.</strong> This is the point of the microSD card, not logging for its
+    own sake.
+    <ol class="steps">
+      <li>Every measurement writes the raw 16&nbsp;kHz WAV plus a sensor snapshot to the card, tagged with
+      device ID and a clinician label entered in the companion app.</li>
+      <li>WAVs sync over BLE, or the card is pulled, into the training store.</li>
+      <li>The &sect;11 Arm&nbsp;B checkpoints are fine-tuned on the deployment-mic corpus, keeping the
+      pre-registered held-out protocol.</li>
+      <li>The updated int8 model is pushed back over BLE OTA; the version is pinned in the run ledger.</li>
+    </ol>
+    This attacks the failure the brief documents (Exp&nbsp;2 cross-dataset domain shift; &sect;10
+    patient / acoustic leakage) instead of assuming a free-field mic will generalise.
+  </div>
+
+  <h2>I&sup2;C bus</h2>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th>Device</th><th class="m">Address</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td>MAX30102</td><td class="m">0x57</td><td>SpO&sub2;, heart rate, PPG &rarr; respiratory rate</td></tr>
+      <tr><td>MAX17048</td><td class="m">0x36</td><td>battery state-of-charge / voltage</td></tr>
+      <tr><td>LSM6DSO (opt)</td><td class="m">0x6A</td><td>motion-artifact gating, placement / posture</td></tr>
+      <tr><td>SSD1306 (opt)</td><td class="m">0x3C</td><td>128&times;64 readout</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Bill of materials &mdash; key parts</h2>
+  <div class="tscroll">
+  <table>
+    <thead><tr><th class="m">Ref</th><th>Part</th><th>Function</th></tr></thead>
+    <tbody>
+      <tr><td class="m">U1</td><td>Espressif ESP32-S3-WROOM-1-N16R8</td><td>MCU, 16 MB flash / 8 MB PSRAM, BLE 5</td></tr>
+      <tr><td class="m">U2</td><td>TI BQ24074RGTR</td><td>1.5 A power-path Li-ion charger</td></tr>
+      <tr><td class="m">U3</td><td>ADI / Maxim MAX17048G+</td><td>ModelGauge fuel gauge</td></tr>
+      <tr><td class="m">U4</td><td>TI TPS63021DSJR</td><td>2 A buck-boost, fixed 3.3 V</td></tr>
+      <tr><td class="m">U5</td><td>TI TPS7A2033PDBVR</td><td>3.0 V low-noise LDO (microphone)</td></tr>
+      <tr><td class="m">U6</td><td>Microchip MIC5504-1.8YM5</td><td>1.8 V LDO (MAX30102 core)</td></tr>
+      <tr><td class="m">U7</td><td>ADI / Maxim MAX30102EFD+</td><td>pulse-oximeter / HR analog front end</td></tr>
+      <tr><td class="m">U8</td><td>TDK InvenSense ICS-43434 (&times;1, &times;2 opt)</td><td>I&sup2;S MEMS microphone</td></tr>
+      <tr><td class="m">U9</td><td>ST LSM6DSOTR (opt)</td><td>6-axis IMU</td></tr>
+      <tr><td class="m">U10</td><td>SSD1306 128&times;64 OLED (opt)</td><td>display</td></tr>
+      <tr><td class="m">MK1</td><td>magnetic transducer + 2N7002 + 1N4148W</td><td>alert buzzer stage</td></tr>
+      <tr><td class="m">DS1</td><td>WS2812B-2020</td><td>RGB status LED</td></tr>
+      <tr><td class="m">L1</td><td>Coilcraft XFL4020-152ME</td><td>1.5 &micro;H, 2.4 A buck-boost inductor</td></tr>
+      <tr><td class="m">BT1</td><td>1S LiPo 3.7 V 2000 mAh + PCM</td><td>battery, JST-PH</td></tr>
+      <tr><td class="m">J1</td><td>USB-C 16-pin + TPD4E05U06 + SMAJ5.0A</td><td>charge + programming, ESD / TVS</td></tr>
+      <tr><td class="m">C-bulk</td><td>470 &micro;F/6.3 V polymer + 220 &micro;F + 2&times;22 &micro;F + 10 &micro;F</td><td>rail bulk / buck I-O</td></tr>
+      <tr><td class="m">R-pu</td><td>4.7 k&Omega; &times;2, 10 k&Omega;, 100 k&Omega;</td><td>I&sup2;C / interrupt / gate pull-ups and pull-downs</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Open choices &mdash; your call</h2>
+  <ul class="tight">
+    <li><strong>Form factor.</strong> Assumed a hand-held spot-check unit: chestpiece on a short boom,
+    finger cradle on the side. A wearable chest patch would drop the OLED and shrink the battery.</li>
+    <li><strong>microSD.</strong> Marked optional on the sheet but strongly recommended &mdash; it is the
+    mechanism for fixing the domain shift. The OLED is pure convenience and can be a BLE-app readout only.</li>
+    <li><strong>Second microphone.</strong> Optional; populate the footprint only if clinic noise proves a
+    problem. It costs one I&sup2;S slot and nothing else.</li>
+    <li><strong>Battery.</strong> 2000&nbsp;mAh is a starting point; 1200&nbsp;mAh roughly halves the
+    volume for ~5&nbsp;h of active use.</li>
+    <li><strong>PPG sensor.</strong> MAX30102 is the safe choice; MAX86141 is worth costing if
+    PPG-derived respiratory rate needs to be clinically usable rather than indicative.</li>
+  </ul>
+
+  <h2>What to check before this becomes a PCB</h2>
+  <ol class="steps">
+    <li>The GPIO map against your firmware's peripheral driver assumptions &mdash; I&sup2;S, LEDC and SPI
+    instance conflicts on the S3.</li>
+    <li>Chestpiece acoustic tuning &mdash; do you have a target frequency response from the ICBHI
+    recording devices (AKG&nbsp;C417L, Littmann&nbsp;3200, Meditron) to match against?</li>
+    <li>Whether BLE throughput covers the WAV-offload cadence you expect, or the card is pulled by hand.</li>
+    <li>Enclosure grounding and mic isolation &mdash; the noise floor is what decides whether
+    &sect;5-style crackle transients survive to the model.</li>
+    <li>Whether the context layer (SpO&sub2;, respiratory rate, motion) is genuinely used for
+    quality-gating results, or should be cut to simplify the first build.</li>
+  </ol>
+
+  <p class="foot">PulmoScan Hardware Rev A &middot; concept for review &middot; not released for fabrication</p>
+</div>

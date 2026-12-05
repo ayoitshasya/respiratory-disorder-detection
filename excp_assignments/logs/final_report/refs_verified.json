@@ -1,0 +1,3022 @@
+{
+ "pramono17": {
+  "key": "pramono17",
+  "title": "Automatic adventitious respiratory sound analysis: A systematic review",
+  "author": "Pramono",
+  "year": 2017,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1371/journal.pone.0177926",
+   "title": "Automatic adventitious respiratory sound analysis: A systematic review",
+   "container": "PLOS ONE",
+   "volume": "12",
+   "issue": "5",
+   "page": "e0177926",
+   "year": 2017,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Renard Xaviero Adhi",
+     "Pramono"
+    ],
+    [
+     "Stuart",
+     "Bowyer"
+    ],
+    [
+     "Esther",
+     "Rodriguez-Villegas"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "aykanat17": {
+  "key": "aykanat17",
+  "title": "Classification of lung sounds using convolutional neural networks",
+  "author": "Aykanat",
+  "year": 2017,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1186/s13640-017-0213-2",
+   "title": "Classification of lung sounds using convolutional neural networks",
+   "container": "EURASIP Journal on Image and Video Processing",
+   "volume": "2017",
+   "issue": "1",
+   "page": "65",
+   "year": 2017,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Murat",
+     "Aykanat"
+    ],
+    [
+     "Özkan",
+     "Kılıç"
+    ],
+    [
+     "Bahar",
+     "Kurt"
+    ],
+    [
+     "Sevgi",
+     "Saryal"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "serbes18": {
+  "key": "serbes18",
+  "title": "An automated lung sound preprocessing and classification system based on spectral analysis methods",
+  "author": "Serbes",
+  "year": 2018,
+  "arxiv": null,
+  "crossref": {
+   "score": 0.995,
+   "doi": "10.1007/978-981-10-7419-6_8",
+   "title": "An Automated Lung Sound Preprocessing and Classification System Based OnSpectral Analysis Methods",
+   "container": "IFMBE Proceedings",
+   "volume": null,
+   "issue": null,
+   "page": "45-49",
+   "year": 2017,
+   "type": "book-chapter",
+   "authors": [
+    [
+     "Gorkem",
+     "Serbes"
+    ],
+    [
+     "Sezer",
+     "Ulukaya"
+    ],
+    [
+     "Yasemin P.",
+     "Kahya"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "jakovljevic18": {
+  "key": "jakovljevic18",
+  "title": "Hidden Markov model based respiratory sound classification",
+  "author": "Jakovljevic",
+  "year": 2018,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1007/978-981-10-7419-6_7",
+   "title": "Hidden Markov Model Based Respiratory Sound Classification",
+   "container": "IFMBE Proceedings",
+   "volume": null,
+   "issue": null,
+   "page": "39-43",
+   "year": 2017,
+   "type": "book-chapter",
+   "authors": [
+    [
+     "N.",
+     "Jakovljević"
+    ],
+    [
+     "T.",
+     "Lončar-Turukalo"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "chambres18": {
+  "key": "chambres18",
+  "title": "Automatic detection of patient with respiratory diseases using lung sound analysis",
+  "author": "Chambres",
+  "year": 2018,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/cbmi.2018.8516489",
+   "title": "Automatic Detection of Patient with Respiratory Diseases Using Lung Sound Analysis",
+   "container": "2018 International Conference on Content-Based Multimedia Indexing (CBMI)",
+   "volume": null,
+   "issue": null,
+   "page": "1-6",
+   "year": 2018,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Gaetan",
+     "Chambres"
+    ],
+    [
+     "Pierre",
+     "Hanna"
+    ],
+    [
+     "Myriam",
+     "Desainte-Catherine"
+    ]
+   ],
+   "event": "2018 International Conference on Content-Based Multimedia Indexing (CBMI)"
+  }
+ },
+ "bardou18": {
+  "key": "bardou18",
+  "title": "Lung sounds classification using convolutional neural networks",
+  "author": "Bardou",
+  "year": 2018,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1016/j.artmed.2018.04.008",
+   "title": "Lung sounds classification using convolutional neural networks",
+   "container": "Artificial Intelligence in Medicine",
+   "volume": "88",
+   "issue": null,
+   "page": "58-69",
+   "year": 2018,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Dalal",
+     "Bardou"
+    ],
+    [
+     "Kun",
+     "Zhang"
+    ],
+    [
+     "Sayed Mohammad",
+     "Ahmad"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "kochetov18": {
+  "key": "kochetov18",
+  "title": "Noise masking recurrent neural network for respiratory sound classification",
+  "author": "Kochetov",
+  "year": 2018,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1007/978-3-030-01424-7_21",
+   "title": "Noise Masking Recurrent Neural Network for Respiratory Sound Classification",
+   "container": "Lecture Notes in Computer Science",
+   "volume": null,
+   "issue": null,
+   "page": "208-217",
+   "year": 2018,
+   "type": "book-chapter",
+   "authors": [
+    [
+     "Kirill",
+     "Kochetov"
+    ],
+    [
+     "Eugene",
+     "Lane"
+    ],
+    [
+     "Maksim",
+     "Balashov"
+    ],
+    [
+     "Andrey",
+     "Filchenkov"
+    ],
+    [
+     "Anatoly",
+     "Shalyto"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "messner18": {
+  "key": "messner18",
+  "title": "Crackle and breathing phase detection in lung sounds with deep bidirectional gated recurrent neural networks",
+  "author": "Messner",
+  "year": 2018,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/embc.2018.8512237",
+   "title": "Crackle and Breathing Phase Detection in Lung Sounds with Deep Bidirectional Gated Recurrent Neural Networks",
+   "container": "2018 40th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)",
+   "volume": null,
+   "issue": null,
+   "page": "356-359",
+   "year": 2018,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Elmar",
+     "Messner"
+    ],
+    [
+     "Melanie",
+     "Fediuk"
+    ],
+    [
+     "Paul",
+     "Swatek"
+    ],
+    [
+     "Stefan",
+     "Scheidl"
+    ],
+    [
+     "Freyja-Maria",
+     "Smolle-Juttner"
+    ],
+    [
+     "Horst",
+     "Olschewski"
+    ],
+    [
+     "Franz",
+     "Pernkopf"
+    ]
+   ],
+   "event": "2018 40th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)"
+  }
+ },
+ "rocha19": {
+  "key": "rocha19",
+  "title": "An open access database for the evaluation of respiratory sound classification algorithms",
+  "author": "Rocha",
+  "year": 2019,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1088/1361-6579/ab03ea",
+   "title": "An open access database for the evaluation of respiratory sound classification algorithms",
+   "container": "Physiological Measurement",
+   "volume": "40",
+   "issue": "3",
+   "page": "035001",
+   "year": 2019,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Bruno M",
+     "Rocha"
+    ],
+    [
+     "Dimitris",
+     "Filos"
+    ],
+    [
+     "Luís",
+     "Mendes"
+    ],
+    [
+     "Gorkem",
+     "Serbes"
+    ],
+    [
+     "Sezer",
+     "Ulukaya"
+    ],
+    [
+     "Yasemin P",
+     "Kahya"
+    ],
+    [
+     "Nikša",
+     "Jakovljevic"
+    ],
+    [
+     "Tatjana L",
+     "Turukalo"
+    ],
+    [
+     "Ioannis M",
+     "Vogiatzis"
+    ],
+    [
+     "Eleni",
+     "Perantoni"
+    ],
+    [
+     "Evangelos",
+     "Kaimakamis"
+    ],
+    [
+     "Pantelis",
+     "Natsiavas"
+    ],
+    [
+     "Ana",
+     "Oliveira"
+    ],
+    [
+     "Cristina",
+     "Jácome"
+    ],
+    [
+     "Alda",
+     "Marques"
+    ],
+    [
+     "Nicos",
+     "Maglaveras"
+    ],
+    [
+     "Rui",
+     "Pedro Paiva"
+    ],
+    [
+     "Ioanna",
+     "Chouvarda"
+    ],
+    [
+     "Paulo",
+     "de Carvalho"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "ma19": {
+  "key": "ma19",
+  "title": "LungBRN: A smart digital stethoscope for detecting respiratory disease using bi-ResNet deep learning algorithm",
+  "author": "Ma",
+  "year": 2019,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/biocas.2019.8919021",
+   "title": "LungBRN: A Smart Digital Stethoscope for Detecting Respiratory Disease Using bi-ResNet Deep Learning Algorithm",
+   "container": "2019 IEEE Biomedical Circuits and Systems Conference (BioCAS)",
+   "volume": null,
+   "issue": null,
+   "page": "1-4",
+   "year": 2019,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Yi",
+     "Ma"
+    ],
+    [
+     "Xinzi",
+     "Xu"
+    ],
+    [
+     "Qing",
+     "Yu"
+    ],
+    [
+     "Yuhang",
+     "Zhang"
+    ],
+    [
+     "Yongfu",
+     "Li"
+    ],
+    [
+     "Jian",
+     "Zhao"
+    ],
+    [
+     "Guoxing",
+     "Wang"
+    ]
+   ],
+   "event": "2019 IEEE Biomedical Circuits and Systems Conference (BioCAS)"
+  }
+ },
+ "perna19": {
+  "key": "perna19",
+  "title": "Deep auscultation: Predicting respiratory anomalies and diseases via recurrent neural networks",
+  "author": "Perna",
+  "year": 2019,
+  "arxiv": "1907.05708",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/cbms.2019.00020",
+   "title": "Deep Auscultation: Predicting Respiratory Anomalies and Diseases via Recurrent Neural Networks",
+   "container": "2019 IEEE 32nd International Symposium on Computer-Based Medical Systems (CBMS)",
+   "volume": null,
+   "issue": null,
+   "page": "50-55",
+   "year": 2019,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Diego",
+     "Perna"
+    ],
+    [
+     "Andrea",
+     "Tagarelli"
+    ]
+   ],
+   "event": "2019 IEEE 32nd International Symposium on Computer-Based Medical Systems (CBMS)"
+  },
+  "arxiv_meta": {
+   "title": "Deep auscultation: Predicting respiratory anomalies and diseases via recurrent neural networks",
+   "authors": [
+    "Diego Perna",
+    "Andrea Tagarelli"
+   ],
+   "year": 2019
+  }
+ },
+ "demir20": {
+  "key": "demir20",
+  "title": "Convolutional neural networks based efficient approach for classification of lung diseases",
+  "author": "Demir",
+  "year": 2020,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1007/s13755-019-0091-3",
+   "title": "Convolutional neural networks based efficient approach for classification of lung diseases",
+   "container": "Health Information Science and Systems",
+   "volume": "8",
+   "issue": "1",
+   "page": "4",
+   "year": 2019,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Fatih",
+     "Demir"
+    ],
+    [
+     "Abdulkadir",
+     "Sengur"
+    ],
+    [
+     "Varun",
+     "Bajaj"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "acharya20": {
+  "key": "acharya20",
+  "title": "Deep neural network for respiratory sound classification in wearable devices enabled by patient specific model tuning",
+  "author": "Acharya",
+  "year": 2020,
+  "arxiv": "2004.08287",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/tbcas.2020.2981172",
+   "title": "Deep Neural Network for Respiratory Sound Classification in Wearable Devices Enabled by Patient Specific Model Tuning",
+   "container": "IEEE Transactions on Biomedical Circuits and Systems",
+   "volume": null,
+   "issue": null,
+   "page": "1-1",
+   "year": 2020,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Jyotibdha",
+     "Acharya"
+    ],
+    [
+     "Arindam",
+     "Basu"
+    ]
+   ],
+   "event": null
+  },
+  "arxiv_meta": {
+   "title": "Deep Neural Network for Respiratory Sound Classification in Wearable Devices Enabled by Patient Specific Model Tuning",
+   "authors": [
+    "Jyotibdha Acharya",
+    "Arindam Basu"
+   ],
+   "year": 2020
+  }
+ },
+ "yang20": {
+  "key": "yang20",
+  "title": "Adventitious respiratory classification using attentive residual neural networks",
+  "author": "Yang",
+  "year": 2020,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.21437/interspeech.2020-2790",
+   "title": "Adventitious Respiratory Classification Using Attentive Residual Neural Networks",
+   "container": "Interspeech 2020",
+   "volume": null,
+   "issue": null,
+   "page": "2912-2916",
+   "year": 2020,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Zijiang",
+     "Yang"
+    ],
+    [
+     "Shuo",
+     "Liu"
+    ],
+    [
+     "Meishu",
+     "Song"
+    ],
+    [
+     "Emilia",
+     "Parada-Cabaleiro"
+    ],
+    [
+     "Björn W.",
+     "Schuller"
+    ]
+   ],
+   "event": "Interspeech 2020"
+  }
+ },
+ "ma20": {
+  "key": "ma20",
+  "title": "LungRN+NL: An improved adventitious lung sound classification using non-local block ResNet neural network with mixup data augmentation",
+  "author": "Ma",
+  "year": 2020,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.21437/interspeech.2020-2487",
+   "title": "LungRN+NL: An Improved Adventitious Lung Sound Classification Using Non-Local Block ResNet Neural Network with Mixup Data Augmentation",
+   "container": "Interspeech 2020",
+   "volume": null,
+   "issue": null,
+   "page": "2902-2906",
+   "year": 2020,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Yi",
+     "Ma"
+    ],
+    [
+     "Xinzi",
+     "Xu"
+    ],
+    [
+     "Yongfu",
+     "Li"
+    ]
+   ],
+   "event": "Interspeech 2020"
+  }
+ },
+ "shuvo20": {
+  "key": "shuvo20",
+  "title": "A lightweight CNN model for detecting respiratory diseases from lung auscultation sounds using EMD-CWT-based hybrid scalogram",
+  "author": "Shuvo",
+  "year": 2020,
+  "arxiv": "2009.04402",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/jbhi.2020.3048006",
+   "title": "A Lightweight CNN Model for Detecting Respiratory Diseases From Lung Auscultation Sounds Using EMD-CWT-Based Hybrid Scalogram",
+   "container": "IEEE Journal of Biomedical and Health Informatics",
+   "volume": "25",
+   "issue": "7",
+   "page": "2595-2603",
+   "year": 2021,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Samiul Based",
+     "Shuvo"
+    ],
+    [
+     "Shams Nafisa",
+     "Ali"
+    ],
+    [
+     "Soham Irtiza",
+     "Swapnil"
+    ],
+    [
+     "Taufiq",
+     "Hasan"
+    ],
+    [
+     "Mohammed Imamul Hassan",
+     "Bhuiyan"
+    ]
+   ],
+   "event": null
+  },
+  "arxiv_meta": {
+   "title": "A Lightweight CNN Model for Detecting Respiratory Diseases from Lung Auscultation Sounds using EMD-CWT-based Hybrid Scalogram",
+   "authors": [
+    "Samiul Based Shuvo",
+    "Shams Nafisa Ali",
+    "Soham Irtiza Swapnil",
+    "Taufiq Hasan",
+    "Mohammed Imamul Hassan Bhuiyan"
+   ],
+   "year": 2020
+  }
+ },
+ "ngo20": {
+  "key": "ngo20",
+  "title": "Deep learning framework applied for predicting anomaly of respiratory sounds",
+  "author": "Ngo",
+  "year": 2020,
+  "arxiv": "2012.13668",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/isee51682.2021.9418742",
+   "title": "Deep Learning Framework Applied For Predicting Anomaly of Respiratory Sounds",
+   "container": "2021 International Symposium on Electrical and Electronics Engineering (ISEE)",
+   "volume": null,
+   "issue": null,
+   "page": "42-47",
+   "year": 2021,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Dat",
+     "Ngo"
+    ],
+    [
+     "Lam",
+     "Pham"
+    ],
+    [
+     "Anh",
+     "Nguyen"
+    ],
+    [
+     "Ben",
+     "Phan"
+    ],
+    [
+     "Khoa",
+     "Tran"
+    ],
+    [
+     "Truong",
+     "Nguyen"
+    ]
+   ],
+   "event": "2021 International Symposium on Electrical and Electronics Engineering (ISEE)"
+  },
+  "arxiv_meta": {
+   "title": "Deep Learning Framework Applied for Predicting Anomaly of Respiratory Sounds",
+   "authors": [
+    "Dat Ngo",
+    "Lam Pham",
+    "Anh Nguyen",
+    "Ben Phan",
+    "Khoa Tran",
+    "Truong Nguyen"
+   ],
+   "year": 2020
+  }
+ },
+ "pham20": {
+  "key": "pham20",
+  "title": "Inception-based network and multi-spectrogram ensemble applied for predicting respiratory anomalies and lung diseases",
+  "author": "Pham",
+  "year": 2020,
+  "arxiv": "2012.13699",
+  "crossref": {
+   "score": 0.973,
+   "doi": "10.1109/embc46164.2021.9629857",
+   "title": "Inception-Based Network and Multi-Spectrogram Ensemble Applied To Predict Respiratory Anomalies and Lung Diseases",
+   "container": "2021 43rd Annual International Conference of the IEEE Engineering in Medicine &amp; Biology Society (EMBC)",
+   "volume": null,
+   "issue": null,
+   "page": "253-256",
+   "year": 2021,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Lam",
+     "Pham"
+    ],
+    [
+     "Huy",
+     "Phan"
+    ],
+    [
+     "Alexander",
+     "Schindler"
+    ],
+    [
+     "Ross",
+     "King"
+    ],
+    [
+     "Alfred",
+     "Mertins"
+    ],
+    [
+     "Ian",
+     "McLoughlin"
+    ]
+   ],
+   "event": "2021 43rd Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)"
+  },
+  "arxiv_meta": {
+   "title": "Inception-Based Network and Multi-Spectrogram Ensemble Applied For Predicting Respiratory Anomalies and Lung Diseases",
+   "authors": [
+    "Lam Pham",
+    "Huy Phan",
+    "Ross King",
+    "Alfred Mertins",
+    "Ian McLoughlin"
+   ],
+   "year": 2020
+  }
+ },
+ "kong20": {
+  "key": "kong20",
+  "title": "PANNs: Large-scale pretrained audio neural networks for audio pattern recognition",
+  "author": "Kong",
+  "year": 2020,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/taslp.2020.3030497",
+   "title": "PANNs: Large-Scale Pretrained Audio Neural Networks for Audio Pattern Recognition",
+   "container": "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+   "volume": "28",
+   "issue": null,
+   "page": "2880-2894",
+   "year": 2020,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Qiuqiang",
+     "Kong"
+    ],
+    [
+     "Yin",
+     "Cao"
+    ],
+    [
+     "Turab",
+     "Iqbal"
+    ],
+    [
+     "Yuxuan",
+     "Wang"
+    ],
+    [
+     "Wenwu",
+     "Wang"
+    ],
+    [
+     "Mark D.",
+     "Plumbley"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "pham21": {
+  "key": "pham21",
+  "title": "CNN-MoE based framework for classification of respiratory anomalies and lung disease detection",
+  "author": "Pham",
+  "year": 2021,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/jbhi.2021.3064237",
+   "title": "CNN-MoE Based Framework for Classification of Respiratory Anomalies and Lung Disease Detection",
+   "container": "IEEE Journal of Biomedical and Health Informatics",
+   "volume": "25",
+   "issue": "8",
+   "page": "2938-2947",
+   "year": 2021,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Lam",
+     "Pham"
+    ],
+    [
+     "Huy",
+     "Phan"
+    ],
+    [
+     "Ramaswamy",
+     "Palaniappan"
+    ],
+    [
+     "Alfred",
+     "Mertins"
+    ],
+    [
+     "Ian",
+     "McLoughlin"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "gairola21": {
+  "key": "gairola21",
+  "title": "RespireNet: A deep neural network for accurately detecting abnormal lung sounds in limited data setting",
+  "author": "Gairola",
+  "year": 2021,
+  "arxiv": "2011.00196",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/embc46164.2021.9630091",
+   "title": "RespireNet: A Deep Neural Network for Accurately Detecting Abnormal Lung Sounds in Limited Data Setting",
+   "container": "2021 43rd Annual International Conference of the IEEE Engineering in Medicine &amp; Biology Society (EMBC)",
+   "volume": null,
+   "issue": null,
+   "page": "527-530",
+   "year": 2021,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Siddhartha",
+     "Gairola"
+    ],
+    [
+     "Francis",
+     "Tom"
+    ],
+    [
+     "Nipun",
+     "Kwatra"
+    ],
+    [
+     "Mohit",
+     "Jain"
+    ]
+   ],
+   "event": "2021 43rd Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)"
+  },
+  "arxiv_meta": {
+   "title": "RespireNet: A Deep Neural Network for Accurately Detecting Abnormal Lung Sounds in Limited Data Setting",
+   "authors": [
+    "Siddhartha Gairola",
+    "Francis Tom",
+    "Nipun Kwatra",
+    "Mohit Jain"
+   ],
+   "year": 2020
+  }
+ },
+ "li21": {
+  "key": "li21",
+  "title": "LungAttn: Advanced lung sound classification using attention mechanism with dual TQWT and triple STFT spectrogram",
+  "author": "Li",
+  "year": 2021,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1088/1361-6579/ac27b9",
+   "title": "LungAttn: advanced lung sound classification using attention mechanism with dual TQWT and triple STFT spectrogram",
+   "container": "Physiological Measurement",
+   "volume": "42",
+   "issue": "10",
+   "page": "105006",
+   "year": 2021,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Jizuo",
+     "Li"
+    ],
+    [
+     "Jiajun",
+     "Yuan"
+    ],
+    [
+     "Hansong",
+     "Wang"
+    ],
+    [
+     "Shijian",
+     "Liu"
+    ],
+    [
+     "Qianyu",
+     "Guo"
+    ],
+    [
+     "Yi",
+     "Ma"
+    ],
+    [
+     "Yongfu",
+     "Li"
+    ],
+    [
+     "Liebin",
+     "Zhao"
+    ],
+    [
+     "Guoxing",
+     "Wang"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "xu21": {
+  "key": "xu21",
+  "title": "ARSC-Net: Adventitious respiratory sound classification network using parallel paths with channel-spatial attention",
+  "author": "Xu",
+  "year": 2021,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/bibm52615.2021.9669787",
+   "title": "ARSC-Net: Adventitious Respiratory Sound Classification Network Using Parallel Paths with Channel-Spatial Attention",
+   "container": "2021 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)",
+   "volume": null,
+   "issue": null,
+   "page": "1125-1130",
+   "year": 2021,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Lei",
+     "Xu"
+    ],
+    [
+     "Jianhong",
+     "Cheng"
+    ],
+    [
+     "Jin",
+     "Liu"
+    ],
+    [
+     "Hulin",
+     "Kuang"
+    ],
+    [
+     "Fan",
+     "Wu"
+    ],
+    [
+     "Jianxin",
+     "Wang"
+    ]
+   ],
+   "event": "2021 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)"
+  }
+ },
+ "hsu21": {
+  "key": "hsu21",
+  "title": "Benchmarking of eight recurrent neural network variants for breath phase and adventitious sound detection on a self-developed open-access lung sound database HF_Lung_V1",
+  "author": "Hsu",
+  "year": 2021,
+  "arxiv": null,
+  "crossref": {
+   "score": 0.997,
+   "doi": "10.1371/journal.pone.0254134",
+   "title": "Benchmarking of eight recurrent neural network variants for breath phase and adventitious sound detection on a self-developed open-access lung sound database—HF_Lung_V1",
+   "container": "PLOS ONE",
+   "volume": "16",
+   "issue": "7",
+   "page": "e0254134",
+   "year": 2021,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Fu-Shun",
+     "Hsu"
+    ],
+    [
+     "Shang-Ran",
+     "Huang"
+    ],
+    [
+     "Chien-Wen",
+     "Huang"
+    ],
+    [
+     "Chao-Jung",
+     "Huang"
+    ],
+    [
+     "Yuan-Ren",
+     "Cheng"
+    ],
+    [
+     "Chun-Chieh",
+     "Chen"
+    ],
+    [
+     "Jack",
+     "Hsiao"
+    ],
+    [
+     "Chung-Wei",
+     "Chen"
+    ],
+    [
+     "Li-Chin",
+     "Chen"
+    ],
+    [
+     "Yen-Chun",
+     "Lai"
+    ],
+    [
+     "Bi-Fang",
+     "Hsu"
+    ],
+    [
+     "Nian-Jhen",
+     "Lin"
+    ],
+    [
+     "Wan-Ling",
+     "Tsai"
+    ],
+    [
+     "Yi-Lin",
+     "Wu"
+    ],
+    [
+     "Tzu-Ling",
+     "Tseng"
+    ],
+    [
+     "Ching-Ting",
+     "Tseng"
+    ],
+    [
+     "Yi-Tsun",
+     "Chen"
+    ],
+    [
+     "Feipei",
+     "Lai"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "gong21": {
+  "key": "gong21",
+  "title": "AST: Audio spectrogram transformer",
+  "author": "Gong",
+  "year": 2021,
+  "arxiv": "2104.01778",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.21437/interspeech.2021-698",
+   "title": "AST: Audio Spectrogram Transformer",
+   "container": "Interspeech 2021",
+   "volume": null,
+   "issue": null,
+   "page": "571-575",
+   "year": 2021,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Yuan",
+     "Gong"
+    ],
+    [
+     "Yu-An",
+     "Chung"
+    ],
+    [
+     "James",
+     "Glass"
+    ]
+   ],
+   "event": "Interspeech 2021"
+  },
+  "arxiv_meta": {
+   "title": "AST: Audio Spectrogram Transformer",
+   "authors": [
+    "Yuan Gong",
+    "Yu-An Chung",
+    "James Glass"
+   ],
+   "year": 2021
+  }
+ },
+ "ren22": {
+  "key": "ren22",
+  "title": "Prototype learning for interpretable respiratory sound analysis",
+  "author": "Ren",
+  "year": 2022,
+  "arxiv": "2110.03536",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/icassp43922.2022.9747014",
+   "title": "Prototype Learning for Interpretable Respiratory Sound Analysis",
+   "container": "ICASSP 2022 - 2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+   "volume": null,
+   "issue": null,
+   "page": "9087-9091",
+   "year": 2022,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Zhao",
+     "Ren"
+    ],
+    [
+     "Thanh Tam",
+     "Nguyen"
+    ],
+    [
+     "Wolfgang",
+     "Nejdl"
+    ]
+   ],
+   "event": "ICASSP 2022 - 2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  },
+  "arxiv_meta": {
+   "title": "Prototype Learning for Interpretable Respiratory Sound Analysis",
+   "authors": [
+    "Zhao Ren",
+    "Thanh Tam Nguyen",
+    "Wolfgang Nejdl"
+   ],
+   "year": 2021
+  }
+ },
+ "chang22": {
+  "key": "chang22",
+  "title": "Example-based explanations with adversarial attacks for respiratory sound analysis",
+  "author": "Chang",
+  "year": 2022,
+  "arxiv": "2203.16141",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.21437/interspeech.2022-11355",
+   "title": "Example-based Explanations with Adversarial Attacks for Respiratory Sound Analysis",
+   "container": "Interspeech 2022",
+   "volume": null,
+   "issue": null,
+   "page": "4003-4007",
+   "year": 2022,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Yi",
+     "Chang"
+    ],
+    [
+     "Zhao",
+     "Ren"
+    ],
+    [
+     "Thanh Tam",
+     "Nguyen"
+    ],
+    [
+     "Wolfgang",
+     "Nejdl"
+    ],
+    [
+     "Björn W.",
+     "Schuller"
+    ]
+   ],
+   "event": "Interspeech 2022"
+  },
+  "arxiv_meta": {
+   "title": "Example-based Explanations with Adversarial Attacks for Respiratory Sound Analysis",
+   "authors": [
+    "Yi Chang",
+    "Zhao Ren",
+    "Thanh Tam Nguyen",
+    "Wolfgang Nejdl",
+    "Björn W. Schuller"
+   ],
+   "year": 2022
+  }
+ },
+ "wang22": {
+  "key": "wang22",
+  "title": "A domain transfer based data augmentation method for automated respiratory classification",
+  "author": "Wang",
+  "year": 2022,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/icassp43922.2022.9746941",
+   "title": "A Domain Transfer Based Data Augmentation Method for Automated Respiratory Classification",
+   "container": "ICASSP 2022 - 2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+   "volume": null,
+   "issue": null,
+   "page": "9017-9021",
+   "year": 2022,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Zijie",
+     "Wang"
+    ],
+    [
+     "Zhao",
+     "Wang"
+    ]
+   ],
+   "event": "ICASSP 2022 - 2022 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  }
+ },
+ "pham22": {
+  "key": "pham22",
+  "title": "An ensemble of deep learning frameworks for predicting respiratory anomalies",
+  "author": "Pham",
+  "year": 2022,
+  "arxiv": "2201.03054",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/embc48229.2022.9871440",
+   "title": "An Ensemble of Deep Learning Frameworks for Predicting Respiratory Anomalies",
+   "container": "2022 44th Annual International Conference of the IEEE Engineering in Medicine &amp; Biology Society (EMBC)",
+   "volume": null,
+   "issue": null,
+   "page": "4595-4598",
+   "year": 2022,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Lam",
+     "Pham"
+    ],
+    [
+     "Dat",
+     "Ngo"
+    ],
+    [
+     "Khoa",
+     "Tran"
+    ],
+    [
+     "Truong",
+     "Hoang"
+    ],
+    [
+     "Alexander",
+     "Schindler"
+    ],
+    [
+     "Ian",
+     "McLoughlin"
+    ]
+   ],
+   "event": "2022 44th Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)"
+  },
+  "arxiv_meta": {
+   "title": "An Ensemble of Deep Learning Frameworks Applied For Predicting Respiratory Anomalies",
+   "authors": [
+    "Lam Pham",
+    "Dat Ngo",
+    "Truong Hoang",
+    "Alexander Schindler",
+    "Ian McLoughlin"
+   ],
+   "year": 2022
+  }
+ },
+ "nguyen22": {
+  "key": "nguyen22",
+  "title": "Lung sound classification using co-tuning and stochastic normalization",
+  "author": "Nguyen",
+  "year": 2022,
+  "arxiv": "2108.01991",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/tbme.2022.3156293",
+   "title": "Lung Sound Classification Using Co-Tuning and Stochastic Normalization",
+   "container": "IEEE Transactions on Biomedical Engineering",
+   "volume": "69",
+   "issue": "9",
+   "page": "2872-2882",
+   "year": 2022,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Truc",
+     "Nguyen"
+    ],
+    [
+     "Franz",
+     "Pernkopf"
+    ]
+   ],
+   "event": null
+  },
+  "arxiv_meta": {
+   "title": "Lung Sound Classification Using Co-tuning and Stochastic Normalization",
+   "authors": [
+    "Truc Nguyen",
+    "Franz Pernkopf"
+   ],
+   "year": 2021
+  }
+ },
+ "moummad23": {
+  "key": "moummad23",
+  "title": "Pretraining respiratory sound representations using metadata and contrastive learning",
+  "author": "Moummad",
+  "year": 2023,
+  "arxiv": "2210.16192",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/waspaa58266.2023.10248130",
+   "title": "Pretraining Respiratory Sound Representations using Metadata and Contrastive Learning",
+   "container": "2023 IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA)",
+   "volume": null,
+   "issue": null,
+   "page": "1-5",
+   "year": 2023,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Ilyass",
+     "Moummad"
+    ],
+    [
+     "Nicolas",
+     "Farrugia"
+    ]
+   ],
+   "event": "2023 IEEE Workshop on Applications of Signal Processing to Audio and Acoustics (WASPAA)"
+  },
+  "arxiv_meta": {
+   "title": "Pretraining Respiratory Sound Representations using Metadata and Contrastive Learning",
+   "authors": [
+    "Ilyass Moummad",
+    "Nicolas Farrugia"
+   ],
+   "year": 2022
+  }
+ },
+ "bae23": {
+  "key": "bae23",
+  "title": "Patch-Mix contrastive learning with audio spectrogram transformer on respiratory sound classification",
+  "author": "Bae",
+  "year": 2023,
+  "arxiv": "2305.14032",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.21437/interspeech.2023-1426",
+   "title": "Patch-Mix Contrastive Learning with Audio Spectrogram Transformer on Respiratory Sound Classification",
+   "container": "INTERSPEECH 2023",
+   "volume": null,
+   "issue": null,
+   "page": "5436-5440",
+   "year": 2023,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Sangmin",
+     "Bae"
+    ],
+    [
+     "June-Woo",
+     "Kim"
+    ],
+    [
+     "Won-Yang",
+     "Cho"
+    ],
+    [
+     "Hyerim",
+     "Baek"
+    ],
+    [
+     "Soyoun",
+     "Son"
+    ],
+    [
+     "Byungjo",
+     "Lee"
+    ],
+    [
+     "Changwan",
+     "Ha"
+    ],
+    [
+     "Kyongpil",
+     "Tae"
+    ],
+    [
+     "Sungnyun",
+     "Kim"
+    ],
+    [
+     "Se-Young",
+     "Yun"
+    ]
+   ],
+   "event": "INTERSPEECH 2023"
+  },
+  "arxiv_meta": {
+   "title": "Patch-Mix Contrastive Learning with Audio Spectrogram Transformer on Respiratory Sound Classification",
+   "authors": [
+    "Sangmin Bae",
+    "June-Woo Kim",
+    "Won-Yang Cho",
+    "Hyerim Baek",
+    "Soyoun Son",
+    "Byungjo Lee",
+    "Changwan Ha",
+    "Kyongpil Tae",
+    "Sungnyun Kim",
+    "Se-Young Yun"
+   ],
+   "year": 2023
+  }
+ },
+ "kim23aft": {
+  "key": "kim23aft",
+  "title": "Adversarial fine-tuning using generated respiratory sound to address class imbalance",
+  "author": "Kim",
+  "year": 2023,
+  "arxiv": "2311.06480",
+  "arxiv_meta": {
+   "title": "Adversarial Fine-tuning using Generated Respiratory Sound to Address Class Imbalance",
+   "authors": [
+    "June-Woo Kim",
+    "Chihyeon Yoon",
+    "Miika Toikkanen",
+    "Sangmin Bae",
+    "Ho-Young Jung"
+   ],
+   "year": 2023
+  }
+ },
+ "kim24sg": {
+  "key": "kim24sg",
+  "title": "Stethoscope-guided supervised contrastive learning for cross-domain adaptation on respiratory sound classification",
+  "author": "Kim",
+  "year": 2024,
+  "arxiv": "2312.09603",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/icassp48485.2024.10447734",
+   "title": "Stethoscope-Guided Supervised Contrastive Learning for Cross-Domain Adaptation on Respiratory Sound Classification",
+   "container": "ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+   "volume": null,
+   "issue": null,
+   "page": "1431-1435",
+   "year": 2024,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "June-Woo",
+     "Kim"
+    ],
+    [
+     "Sangmin",
+     "Bae"
+    ],
+    [
+     "Won-Yang",
+     "Cho"
+    ],
+    [
+     "Byungjo",
+     "Lee"
+    ],
+    [
+     "Ho-Young",
+     "Jung"
+    ]
+   ],
+   "event": "ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  },
+  "arxiv_meta": {
+   "title": "Stethoscope-guided Supervised Contrastive Learning for Cross-domain Adaptation on Respiratory Sound Classification",
+   "authors": [
+    "June-Woo Kim",
+    "Sangmin Bae",
+    "Won-Yang Cho",
+    "Byungjo Lee",
+    "Ho-Young Jung"
+   ],
+   "year": 2023
+  }
+ },
+ "kim24rep": {
+  "key": "kim24rep",
+  "title": "RepAugment: Input-agnostic representation-level augmentation for respiratory sound classification",
+  "author": "Kim",
+  "year": 2024,
+  "arxiv": "2405.02996",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/embc53108.2024.10782363",
+   "title": "RepAugment: Input-Agnostic Representation-Level Augmentation for Respiratory Sound Classification",
+   "container": "2024 46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)",
+   "volume": null,
+   "issue": null,
+   "page": "1-6",
+   "year": 2024,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "June-Woo",
+     "Kim"
+    ],
+    [
+     "Miika",
+     "Toikkanen"
+    ],
+    [
+     "Sangmin",
+     "Bae"
+    ],
+    [
+     "Minseok",
+     "Kim"
+    ],
+    [
+     "Ho-Young",
+     "Jung"
+    ]
+   ],
+   "event": "2024 46th Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)"
+  },
+  "arxiv_meta": {
+   "title": "RepAugment: Input-Agnostic Representation-Level Augmentation for Respiratory Sound Classification",
+   "authors": [
+    "June-Woo Kim",
+    "Miika Toikkanen",
+    "Sangmin Bae",
+    "Minseok Kim",
+    "Ho-Young Jung"
+   ],
+   "year": 2024
+  }
+ },
+ "kim24bts": {
+  "key": "kim24bts",
+  "title": "BTS: Bridging text and sound modalities for metadata-aided respiratory sound classification",
+  "author": "Kim",
+  "year": 2024,
+  "arxiv": "2406.06786",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.21437/interspeech.2024-492",
+   "title": "BTS: Bridging Text and Sound Modalities for Metadata-Aided Respiratory Sound Classification",
+   "container": "Interspeech 2024",
+   "volume": null,
+   "issue": null,
+   "page": "1690-1694",
+   "year": 2024,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "June-Woo",
+     "Kim"
+    ],
+    [
+     "Miika",
+     "Toikkanen"
+    ],
+    [
+     "Yera",
+     "Choi"
+    ],
+    [
+     "Seoung-Eun",
+     "Moon"
+    ],
+    [
+     "Ho-Young",
+     "Jung"
+    ]
+   ],
+   "event": "Interspeech 2024"
+  },
+  "arxiv_meta": {
+   "title": "BTS: Bridging Text and Sound Modalities for Metadata-Aided Respiratory Sound Classification",
+   "authors": [
+    "June-Woo Kim",
+    "Miika Toikkanen",
+    "Yera Choi",
+    "Seoung-Eun Moon",
+    "Ho-Young Jung"
+   ],
+   "year": 2024
+  }
+ },
+ "he24": {
+  "key": "he24",
+  "title": "Multi-view spectrogram transformer for respiratory sound classification",
+  "author": "He",
+  "year": 2024,
+  "arxiv": "2311.09655",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/icassp48485.2024.10445825",
+   "title": "Multi-View Spectrogram Transformer for Respiratory Sound Classification",
+   "container": "ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+   "volume": null,
+   "issue": null,
+   "page": "8626-8630",
+   "year": 2024,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Wentao",
+     "He"
+    ],
+    [
+     "Yuchen",
+     "Yan"
+    ],
+    [
+     "Jianfeng",
+     "Ren"
+    ],
+    [
+     "Ruibin",
+     "Bai"
+    ],
+    [
+     "Xudong",
+     "Jiang"
+    ]
+   ],
+   "event": "ICASSP 2024 - 2024 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  },
+  "arxiv_meta": {
+   "title": "Multi-View Spectrogram Transformer for Respiratory Sound Classification",
+   "authors": [
+    "Wentao He",
+    "Yuchen Yan",
+    "Jianfeng Ren",
+    "Ruibin Bai",
+    "Xudong Jiang"
+   ],
+   "year": 2023
+  }
+ },
+ "zhang24": {
+  "key": "zhang24",
+  "title": "Towards open respiratory acoustic foundation models: Pretraining and benchmarking",
+  "author": "Zhang",
+  "year": 2024,
+  "arxiv": "2406.16148",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.52202/079017-0849",
+   "title": "Towards Open Respiratory Acoustic Foundation Models: Pretraining and Benchmarking",
+   "container": "Advances in Neural Information Processing Systems 37",
+   "volume": null,
+   "issue": null,
+   "page": "27024-27055",
+   "year": 2024,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Yuwei",
+     "Zhang"
+    ],
+    [
+     "Tong",
+     "Xia"
+    ],
+    [
+     "Jing",
+     "Han"
+    ],
+    [
+     "Yu",
+     "Wu"
+    ],
+    [
+     "Georgios",
+     "Rizos"
+    ],
+    [
+     "Yang",
+     "Liu"
+    ],
+    [
+     "Mohammed",
+     "Mosuily"
+    ],
+    [
+     "Jagmohan",
+     "Chauhan"
+    ],
+    [
+     "Cecilia",
+     "Mascolo"
+    ]
+   ],
+   "event": "Advances in Neural Information Processing Systems 37"
+  },
+  "arxiv_meta": {
+   "title": "Towards Open Respiratory Acoustic Foundation Models: Pretraining and Benchmarking",
+   "authors": [
+    "Yuwei Zhang",
+    "Tong Xia",
+    "Jing Han",
+    "Yu Wu",
+    "Georgios Rizos",
+    "Yang Liu",
+    "Mohammed Mosuily",
+    "Jagmohan Chauhan",
+    "Cecilia Mascolo"
+   ],
+   "year": 2024
+  }
+ },
+ "abadade24": {
+  "key": "abadade24",
+  "title": "Empowering healthcare: TinyML for precise lung disease classification",
+  "author": "Abadade",
+  "year": 2024,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.3390/fi16110391",
+   "title": "Empowering Healthcare: TinyML for Precise Lung Disease Classification",
+   "container": "Future Internet",
+   "volume": "16",
+   "issue": "11",
+   "page": "391",
+   "year": 2024,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Youssef",
+     "Abadade"
+    ],
+    [
+     "Nabil",
+     "Benamar"
+    ],
+    [
+     "Miloud",
+     "Bagaa"
+    ],
+    [
+     "Habiba",
+     "Chaoui"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "isik25": {
+  "key": "isik25",
+  "title": "Geometry-aware optimization for respiratory sound classification",
+  "author": "Isik",
+  "year": 2025,
+  "arxiv": "2512.22564",
+  "arxiv_meta": {
+   "title": "Geometry-Aware Optimization for Respiratory Sound Classification: Enhancing Sensitivity with SAM-Optimized Audio Spectrogram Transformers",
+   "authors": [
+    "Atakan Işık",
+    "Selin Vulga Işık",
+    "Ahmet Feridun Işık",
+    "Mahşuk Taylan"
+   ],
+   "year": 2025
+  }
+ },
+ "sarkar15": {
+  "key": "sarkar15",
+  "title": "Auscultation of the respiratory system",
+  "author": "Sarkar",
+  "year": 2015,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.4103/1817-1737.160831",
+   "title": "Auscultation of the respiratory system",
+   "container": "Annals of Thoracic Medicine",
+   "volume": "10",
+   "issue": "3",
+   "page": "158-168",
+   "year": 2015,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Malay",
+     "Sarkar"
+    ],
+    [
+     "Irappa",
+     "Madabhavi"
+    ],
+    [
+     "Narasimhalu",
+     "Niranjan"
+    ],
+    [
+     "Megha",
+     "Dogra"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "bohadana14": {
+  "key": "bohadana14",
+  "title": "Fundamentals of lung auscultation",
+  "author": "Bohadana",
+  "year": 2014,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1056/nejmra1302901",
+   "title": "Fundamentals of Lung Auscultation",
+   "container": "New England Journal of Medicine",
+   "volume": "370",
+   "issue": "8",
+   "page": "744-751",
+   "year": 2014,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Abraham",
+     "Bohadana"
+    ],
+    [
+     "Gabriel",
+     "Izbicki"
+    ],
+    [
+     "Steve S.",
+     "Kraman"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "pasterkamp97": {
+  "key": "pasterkamp97",
+  "title": "Respiratory sounds: advances beyond the stethoscope",
+  "author": "Pasterkamp",
+  "year": 1997,
+  "arxiv": null
+ },
+ "sovijarvi00": {
+  "key": "sovijarvi00",
+  "title": "Characteristics of breath sounds and adventitious respiratory sounds",
+  "author": "Sovijarvi",
+  "year": 2000,
+  "arxiv": null
+ },
+ "gurung11": {
+  "key": "gurung11",
+  "title": "Computerized lung sound analysis as diagnostic aid for the detection of abnormal lung sounds: a systematic review and meta-analysis",
+  "author": "Gurung",
+  "year": 2011,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1016/j.rmed.2011.05.007",
+   "title": "Computerized lung sound analysis as diagnostic aid for the detection of abnormal lung sounds: A systematic review and meta-analysis",
+   "container": "Respiratory Medicine",
+   "volume": "105",
+   "issue": "9",
+   "page": "1396-1403",
+   "year": 2011,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Arati",
+     "Gurung"
+    ],
+    [
+     "Carolyn G.",
+     "Scrafford"
+    ],
+    [
+     "James M.",
+     "Tielsch"
+    ],
+    [
+     "Orin S.",
+     "Levine"
+    ],
+    [
+     "William",
+     "Checkley"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "palaniappan13": {
+  "key": "palaniappan13",
+  "title": "Machine learning in lung sound analysis: a systematic review",
+  "author": "Palaniappan",
+  "year": 2013,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1016/j.bbe.2013.07.001",
+   "title": "Machine learning in lung sound analysis: A systematic review",
+   "container": "Biocybernetics and Biomedical Engineering",
+   "volume": "33",
+   "issue": "3",
+   "page": "129-135",
+   "year": 2013,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Rajkumar",
+     "Palaniappan"
+    ],
+    [
+     "Kenneth",
+     "Sundaraj"
+    ],
+    [
+     "Nizam Uddin",
+     "Ahamed"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "rao19": {
+  "key": "rao19",
+  "title": "Acoustic methods for pulmonary diagnosis",
+  "author": "Rao",
+  "year": 2019,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/rbme.2018.2874353",
+   "title": "Acoustic Methods for Pulmonary Diagnosis",
+   "container": "IEEE Reviews in Biomedical Engineering",
+   "volume": "12",
+   "issue": null,
+   "page": "221-239",
+   "year": 2019,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Adam",
+     "Rao"
+    ],
+    [
+     "Emily",
+     "Huynh"
+    ],
+    [
+     "Thomas J.",
+     "Royston"
+    ],
+    [
+     "Aaron",
+     "Kornblith"
+    ],
+    [
+     "Shuvo",
+     "Roy"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "gbd23": {
+  "key": "gbd23",
+  "title": "Global burden of chronic respiratory diseases and risk factors, 1990-2019: an update from the Global Burden of Disease Study 2019",
+  "author": "GBD 2019 Chronic Respiratory Diseases Collaborators",
+  "year": 2023,
+  "arxiv": null,
+  "crossref": {
+   "score": 0.834,
+   "doi": "10.3389/fmed.2023.1066804",
+   "title": "Global, regional, and national burden of chronic respiratory diseases and associated risk factors, 1990–2019: Results from the Global Burden of Disease Study 2019",
+   "container": "Frontiers in Medicine",
+   "volume": "10",
+   "issue": null,
+   "page": "1066804",
+   "year": 2023,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Xiang",
+     "Chen"
+    ],
+    [
+     "Cheng-Wei",
+     "Zhou"
+    ],
+    [
+     "Yang-Yang",
+     "Fu"
+    ],
+    [
+     "Yao-Zhe",
+     "Li"
+    ],
+    [
+     "Lei",
+     "Chen"
+    ],
+    [
+     "Qing-Wei",
+     "Zhang"
+    ],
+    [
+     "Yan-Fan",
+     "Chen"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "davis80": {
+  "key": "davis80",
+  "title": "Comparison of parametric representations for monosyllabic word recognition in continuously spoken sentences",
+  "author": "Davis",
+  "year": 1980,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1016/b978-0-08-051584-7.50010-3",
+   "title": "Comparison of Parametric Representations for Monosyllabic Word Recognition in Continuously Spoken Sentences",
+   "container": "Readings in Speech Recognition",
+   "volume": null,
+   "issue": null,
+   "page": "65-74",
+   "year": 1990,
+   "type": "book-chapter",
+   "authors": [
+    [
+     "STEVEN B.",
+     "DAVIS"
+    ],
+    [
+     "PAUL",
+     "MERMELSTEIN"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "butterworth30": {
+  "key": "butterworth30",
+  "title": "On the theory of filter amplifiers",
+  "author": "Butterworth",
+  "year": 1930,
+  "arxiv": null
+ },
+ "kingma15": {
+  "key": "kingma15",
+  "title": "Adam: A method for stochastic optimization",
+  "author": "Kingma",
+  "year": 2015,
+  "arxiv": "1412.6980",
+  "crossref": {
+   "score": 0.879,
+   "doi": "10.32614/cran.package.madgrad",
+   "title": "madgrad: 'MADGRAD' Method for Stochastic Optimization",
+   "container": "CRAN: Contributed Packages",
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "year": 2021,
+   "type": "dataset",
+   "authors": [
+    [
+     "Daniel",
+     "Falbel"
+    ]
+   ],
+   "event": null
+  },
+  "arxiv_meta": {
+   "title": "Adam: A Method for Stochastic Optimization",
+   "authors": [
+    "Diederik P. Kingma",
+    "Jimmy Ba"
+   ],
+   "year": 2014
+  }
+ },
+ "lin20": {
+  "key": "lin20",
+  "title": "Focal loss for dense object detection",
+  "author": "Lin",
+  "year": 2020,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/iccv.2017.324",
+   "title": "Focal Loss for Dense Object Detection",
+   "container": "2017 IEEE International Conference on Computer Vision (ICCV)",
+   "volume": null,
+   "issue": null,
+   "page": "2999-3007",
+   "year": 2017,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Tsung-Yi",
+     "Lin"
+    ],
+    [
+     "Priya",
+     "Goyal"
+    ],
+    [
+     "Ross",
+     "Girshick"
+    ],
+    [
+     "Kaiming",
+     "He"
+    ],
+    [
+     "Piotr",
+     "Dollar"
+    ]
+   ],
+   "event": "2017 IEEE International Conference on Computer Vision (ICCV)"
+  }
+ },
+ "ioffe15": {
+  "key": "ioffe15",
+  "title": "Batch normalization: Accelerating deep network training by reducing internal covariate shift",
+  "author": "Ioffe",
+  "year": 2015,
+  "arxiv": "1502.03167",
+  "arxiv_meta": {
+   "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+   "authors": [
+    "Sergey Ioffe",
+    "Christian Szegedy"
+   ],
+   "year": 2015
+  }
+ },
+ "he16": {
+  "key": "he16",
+  "title": "Deep residual learning for image recognition",
+  "author": "He",
+  "year": 2016,
+  "arxiv": "1512.03385",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/cvpr.2016.90",
+   "title": "Deep Residual Learning for Image Recognition",
+   "container": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+   "volume": null,
+   "issue": null,
+   "page": "770-778",
+   "year": 2016,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Kaiming",
+     "He"
+    ],
+    [
+     "Xiangyu",
+     "Zhang"
+    ],
+    [
+     "Shaoqing",
+     "Ren"
+    ],
+    [
+     "Jian",
+     "Sun"
+    ]
+   ],
+   "event": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  "arxiv_meta": {
+   "title": "Deep Residual Learning for Image Recognition",
+   "authors": [
+    "Kaiming He",
+    "Xiangyu Zhang",
+    "Shaoqing Ren",
+    "Jian Sun"
+   ],
+   "year": 2015
+  }
+ },
+ "hu18": {
+  "key": "hu18",
+  "title": "Squeeze-and-excitation networks",
+  "author": "Hu",
+  "year": 2018,
+  "arxiv": "1709.01507",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/cvpr.2018.00745",
+   "title": "Squeeze-and-Excitation Networks",
+   "container": "2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+   "volume": null,
+   "issue": null,
+   "page": "7132-7141",
+   "year": 2018,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Jie",
+     "Hu"
+    ],
+    [
+     "Li",
+     "Shen"
+    ],
+    [
+     "Gang",
+     "Sun"
+    ]
+   ],
+   "event": "2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  "arxiv_meta": {
+   "title": "Squeeze-and-Excitation Networks",
+   "authors": [
+    "Jie Hu",
+    "Li Shen",
+    "Samuel Albanie",
+    "Gang Sun",
+    "Enhua Wu"
+   ],
+   "year": 2017
+  }
+ },
+ "park19": {
+  "key": "park19",
+  "title": "SpecAugment: A simple data augmentation method for automatic speech recognition",
+  "author": "Park",
+  "year": 2019,
+  "arxiv": "1904.08779",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.21437/interspeech.2019-2680",
+   "title": "SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition",
+   "container": "Interspeech 2019",
+   "volume": null,
+   "issue": null,
+   "page": "2613-2617",
+   "year": 2019,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Daniel S.",
+     "Park"
+    ],
+    [
+     "William",
+     "Chan"
+    ],
+    [
+     "Yu",
+     "Zhang"
+    ],
+    [
+     "Chung-Cheng",
+     "Chiu"
+    ],
+    [
+     "Barret",
+     "Zoph"
+    ],
+    [
+     "Ekin D.",
+     "Cubuk"
+    ],
+    [
+     "Quoc V.",
+     "Le"
+    ]
+   ],
+   "event": "Interspeech 2019"
+  },
+  "arxiv_meta": {
+   "title": "SpecAugment: A Simple Data Augmentation Method for Automatic Speech Recognition",
+   "authors": [
+    "Daniel S. Park",
+    "William Chan",
+    "Yu Zhang",
+    "Chung-Cheng Chiu",
+    "Barret Zoph",
+    "Ekin D. Cubuk",
+    "Quoc V. Le"
+   ],
+   "year": 2019
+  }
+ },
+ "caruana97": {
+  "key": "caruana97",
+  "title": "Multitask learning",
+  "author": "Caruana",
+  "year": 1997,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1007/978-1-4615-5529-2_5",
+   "title": "Multitask Learning",
+   "container": "Learning to Learn",
+   "volume": null,
+   "issue": null,
+   "page": "95-133",
+   "year": 1998,
+   "type": "book-chapter",
+   "authors": [
+    [
+     "Rich",
+     "Caruana"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "hinton15": {
+  "key": "hinton15",
+  "title": "Distilling the knowledge in a neural network",
+  "author": "Hinton",
+  "year": 2015,
+  "arxiv": "1503.02531",
+  "arxiv_meta": {
+   "title": "Distilling the Knowledge in a Neural Network",
+   "authors": [
+    "Geoffrey Hinton",
+    "Oriol Vinyals",
+    "Jeff Dean"
+   ],
+   "year": 2015
+  }
+ },
+ "jacob18": {
+  "key": "jacob18",
+  "title": "Quantization and training of neural networks for efficient integer-arithmetic-only inference",
+  "author": "Jacob",
+  "year": 2018,
+  "arxiv": "1712.05877",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/cvpr.2018.00286",
+   "title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
+   "container": "2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+   "volume": null,
+   "issue": null,
+   "page": "2704-2713",
+   "year": 2018,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Benoit",
+     "Jacob"
+    ],
+    [
+     "Skirmantas",
+     "Kligys"
+    ],
+    [
+     "Bo",
+     "Chen"
+    ],
+    [
+     "Menglong",
+     "Zhu"
+    ],
+    [
+     "Matthew",
+     "Tang"
+    ],
+    [
+     "Andrew",
+     "Howard"
+    ],
+    [
+     "Hartwig",
+     "Adam"
+    ],
+    [
+     "Dmitry",
+     "Kalenichenko"
+    ]
+   ],
+   "event": "2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
+  },
+  "arxiv_meta": {
+   "title": "Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference",
+   "authors": [
+    "Benoit Jacob",
+    "Skirmantas Kligys",
+    "Bo Chen",
+    "Menglong Zhu",
+    "Matthew Tang",
+    "Andrew Howard",
+    "Hartwig Adam",
+    "Dmitry Kalenichenko"
+   ],
+   "year": 2017
+  }
+ },
+ "david21": {
+  "key": "david21",
+  "title": "TensorFlow Lite Micro: Embedded machine learning for TinyML systems",
+  "author": "David",
+  "year": 2021,
+  "arxiv": "2010.08678",
+  "arxiv_meta": {
+   "title": "TensorFlow Lite Micro: Embedded Machine Learning on TinyML Systems",
+   "authors": [
+    "Robert David",
+    "Jared Duke",
+    "Advait Jain",
+    "Vijay Janapa Reddi",
+    "Nat Jeffries",
+    "Jian Li",
+    "Nick Kreeger",
+    "Ian Nappier",
+    "Meghna Natraj",
+    "Shlomi Regev",
+    "Rocky Rhodes",
+    "Tiezhen Wang",
+    "Pete Warden"
+   ],
+   "year": 2020
+  }
+ },
+ "zhang17hello": {
+  "key": "zhang17hello",
+  "title": "Hello Edge: Keyword spotting on microcontrollers",
+  "author": "Zhang",
+  "year": 2017,
+  "arxiv": "1711.07128",
+  "arxiv_meta": {
+   "title": "Hello Edge: Keyword Spotting on Microcontrollers",
+   "authors": [
+    "Yundong Zhang",
+    "Naveen Suda",
+    "Liangzhen Lai",
+    "Vikas Chandra"
+   ],
+   "year": 2017
+  }
+ },
+ "lin20mcunet": {
+  "key": "lin20mcunet",
+  "title": "MCUNet: Tiny deep learning on IoT devices",
+  "author": "Lin",
+  "year": 2020,
+  "arxiv": "2007.10319",
+  "arxiv_meta": {
+   "title": "MCUNet: Tiny Deep Learning on IoT Devices",
+   "authors": [
+    "Ji Lin",
+    "Wei-Ming Chen",
+    "Yujun Lin",
+    "John Cohn",
+    "Chuang Gan",
+    "Song Han"
+   ],
+   "year": 2020
+  }
+ },
+ "banbury21": {
+  "key": "banbury21",
+  "title": "MLPerf Tiny benchmark",
+  "author": "Banbury",
+  "year": 2021,
+  "arxiv": "2106.07597",
+  "arxiv_meta": {
+   "title": "MLPerf Tiny Benchmark",
+   "authors": [
+    "Colby Banbury",
+    "Vijay Janapa Reddi",
+    "Peter Torelli",
+    "Jeremy Holleman",
+    "Nat Jeffries",
+    "Csaba Kiraly",
+    "Pietro Montino",
+    "David Kanter",
+    "Sebastian Ahmed",
+    "Danilo Pau",
+    "Urmish Thakker",
+    "Antonio Torrini",
+    "Peter Warden",
+    "Jay Cordaro",
+    "Giuseppe Di Guglielmo",
+    "Javier Duarte",
+    "Stephen Gibellini",
+    "Videet Parekh",
+    "Honson Tran",
+    "Nhan Tran",
+    "Niu Wenxu",
+    "Xu Xuesong"
+   ],
+   "year": 2021
+  }
+ },
+ "howard17": {
+  "key": "howard17",
+  "title": "MobileNets: Efficient convolutional neural networks for mobile vision applications",
+  "author": "Howard",
+  "year": 2017,
+  "arxiv": "1704.04861",
+  "arxiv_meta": {
+   "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+   "authors": [
+    "Andrew G. Howard",
+    "Menglong Zhu",
+    "Bo Chen",
+    "Dmitry Kalenichenko",
+    "Weijun Wang",
+    "Tobias Weyand",
+    "Marco Andreetto",
+    "Hartwig Adam"
+   ],
+   "year": 2017
+  }
+ },
+ "allen07": {
+  "key": "allen07",
+  "title": "Photoplethysmography and its application in clinical physiological measurement",
+  "author": "Allen",
+  "year": 2007,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1088/0967-3334/28/3/r01",
+   "title": "Photoplethysmography and its application in clinical physiological measurement",
+   "container": "Physiological Measurement",
+   "volume": "28",
+   "issue": "3",
+   "page": "R1-R39",
+   "year": 2007,
+   "type": "journal-article",
+   "authors": [
+    [
+     "John",
+     "Allen"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "tamura14": {
+  "key": "tamura14",
+  "title": "Wearable photoplethysmographic sensors - past and present",
+  "author": "Tamura",
+  "year": 2014,
+  "arxiv": null,
+  "crossref": {
+   "score": 0.982,
+   "doi": "10.3390/electronics3020282",
+   "title": "Wearable Photoplethysmographic Sensors—Past and Present",
+   "container": "Electronics",
+   "volume": "3",
+   "issue": "2",
+   "page": "282-302",
+   "year": 2014,
+   "type": "journal-article",
+   "authors": [
+    [
+     "Toshiyo",
+     "Tamura"
+    ],
+    [
+     "Yuka",
+     "Maeda"
+    ],
+    [
+     "Masaki",
+     "Sekine"
+    ],
+    [
+     "Masaki",
+     "Yoshida"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "mcfee15": {
+  "key": "mcfee15",
+  "title": "librosa: Audio and music signal analysis in Python",
+  "author": "McFee",
+  "year": 2015,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.25080/majora-7b98e3ed-003",
+   "title": "librosa: Audio and Music Signal Analysis in Python",
+   "container": "Proceedings of the Python in Science Conference",
+   "volume": null,
+   "issue": null,
+   "page": "18-24",
+   "year": 2015,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Brian",
+     "McFee"
+    ],
+    [
+     "Colin",
+     "Raffel"
+    ],
+    [
+     "Dawen",
+     "Liang"
+    ],
+    [
+     "Daniel",
+     "Ellis"
+    ],
+    [
+     "Matt",
+     "McVicar"
+    ],
+    [
+     "Eric",
+     "Battenberg"
+    ],
+    [
+     "Oriol",
+     "Nieto"
+    ]
+   ],
+   "event": "Python in Science Conference"
+  }
+ },
+ "virtanen20": {
+  "key": "virtanen20",
+  "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+  "author": "Virtanen",
+  "year": 2020,
+  "arxiv": null,
+  "crossref": {
+   "score": 0.93,
+   "doi": "10.14293/s2199-1006.1.sor-life.a7056644.v1.rysreg",
+   "title": "Review of \"SciPy 1.0: fundamental algorithms for scientific computing in Python\"",
+   "container": "",
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "year": 2021,
+   "type": "peer-review",
+   "authors": [
+    [
+     "Ajit",
+     "Singh"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "harris20": {
+  "key": "harris20",
+  "title": "Array programming with NumPy",
+  "author": "Harris",
+  "year": 2020,
+  "arxiv": null,
+  "crossref": {
+   "score": 0.848,
+   "doi": "10.14293/s2199-1006.1.sor-uncat.a7759461.v1.raugfi",
+   "title": "Review of \"Array programming with NumPy\"",
+   "container": "",
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "year": 2021,
+   "type": "peer-review",
+   "authors": [
+    [
+     "Ajit",
+     "Singh"
+    ]
+   ],
+   "event": null
+  }
+ },
+ "abadi16": {
+  "key": "abadi16",
+  "title": "TensorFlow: Large-scale machine learning on heterogeneous distributed systems",
+  "author": "Abadi",
+  "year": 2016,
+  "arxiv": "1603.04467",
+  "crossref": {
+   "score": 0.84,
+   "doi": "10.1201/9781003277224-4",
+   "title": "TensorFlow: Machine Learning Using Heterogeneous Edge on Distributed Systems",
+   "container": "Deep Learning in Visual Computing and Signal Processing",
+   "volume": null,
+   "issue": null,
+   "page": "71-90",
+   "year": 2022,
+   "type": "book-chapter",
+   "authors": [
+    [
+     "R. Ganesh",
+     "Babu"
+    ],
+    [
+     "A.",
+     "Nedumaran"
+    ],
+    [
+     "G.",
+     "Manikandan"
+    ],
+    [
+     "R.",
+     "Selvameena"
+    ]
+   ],
+   "event": null
+  },
+  "arxiv_meta": {
+   "title": "TensorFlow: Large-Scale Machine Learning on Heterogeneous Distributed Systems",
+   "authors": [
+    "Martín Abadi",
+    "Ashish Agarwal",
+    "Paul Barham",
+    "Eugene Brevdo",
+    "Zhifeng Chen",
+    "Craig Citro",
+    "Greg S. Corrado",
+    "Andy Davis",
+    "Jeffrey Dean",
+    "Matthieu Devin",
+    "Sanjay Ghemawat",
+    "Ian Goodfellow",
+    "Andrew Harp",
+    "Geoffrey Irving",
+    "Michael Isard",
+    "Yangqing Jia",
+    "Rafal Jozefowicz",
+    "Lukasz Kaiser",
+    "Manjunath Kudlur",
+    "Josh Levenberg",
+    "Dan Mane",
+    "Rajat Monga",
+    "Sherry Moore",
+    "Derek Murray",
+    "Chris Olah",
+    "Mike Schuster",
+    "Jonathon Shlens",
+    "Benoit Steiner",
+    "Ilya Sutskever",
+    "Kunal Talwar",
+    "Paul Tucker",
+    "Vincent Vanhoucke",
+    "Vijay Vasudevan",
+    "Fernanda Viegas",
+    "Oriol Vinyals",
+    "Pete Warden",
+    "Martin Wattenberg",
+    "Martin Wicke",
+    "Yuan Yu",
+    "Xiaoqiang Zheng"
+   ],
+   "year": 2016
+  }
+ },
+ "chen16": {
+  "key": "chen16",
+  "title": "XGBoost: A scalable tree boosting system",
+  "author": "Chen",
+  "year": 2016,
+  "arxiv": "1603.02754",
+  "arxiv_meta": {
+   "title": "XGBoost: A Scalable Tree Boosting System",
+   "authors": [
+    "Tianqi Chen",
+    "Carlos Guestrin"
+   ],
+   "year": 2016
+  }
+ },
+ "hershey17": {
+  "key": "hershey17",
+  "title": "CNN architectures for large-scale audio classification",
+  "author": "Hershey",
+  "year": 2017,
+  "arxiv": "1609.09430",
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/icassp.2017.7952132",
+   "title": "CNN architectures for large-scale audio classification",
+   "container": "2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+   "volume": null,
+   "issue": null,
+   "page": "131-135",
+   "year": 2017,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Shawn",
+     "Hershey"
+    ],
+    [
+     "Sourish",
+     "Chaudhuri"
+    ],
+    [
+     "Daniel P. W.",
+     "Ellis"
+    ],
+    [
+     "Jort F.",
+     "Gemmeke"
+    ],
+    [
+     "Aren",
+     "Jansen"
+    ],
+    [
+     "R. Channing",
+     "Moore"
+    ],
+    [
+     "Manoj",
+     "Plakal"
+    ],
+    [
+     "Devin",
+     "Platt"
+    ],
+    [
+     "Rif A.",
+     "Saurous"
+    ],
+    [
+     "Bryan",
+     "Seybold"
+    ],
+    [
+     "Malcolm",
+     "Slaney"
+    ],
+    [
+     "Ron J.",
+     "Weiss"
+    ],
+    [
+     "Kevin",
+     "Wilson"
+    ]
+   ],
+   "event": "2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  },
+  "arxiv_meta": {
+   "title": "CNN Architectures for Large-Scale Audio Classification",
+   "authors": [
+    "Shawn Hershey",
+    "Sourish Chaudhuri",
+    "Daniel P. W. Ellis",
+    "Jort F. Gemmeke",
+    "Aren Jansen",
+    "R. Channing Moore",
+    "Manoj Plakal",
+    "Devin Platt",
+    "Rif A. Saurous",
+    "Bryan Seybold",
+    "Malcolm Slaney",
+    "Ron J. Weiss",
+    "Kevin Wilson"
+   ],
+   "year": 2016
+  }
+ },
+ "gemmeke17": {
+  "key": "gemmeke17",
+  "title": "Audio Set: An ontology and human-labeled dataset for audio events",
+  "author": "Gemmeke",
+  "year": 2017,
+  "arxiv": null,
+  "crossref": {
+   "score": 1.0,
+   "doi": "10.1109/icassp.2017.7952261",
+   "title": "Audio Set: An ontology and human-labeled dataset for audio events",
+   "container": "2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)",
+   "volume": null,
+   "issue": null,
+   "page": "776-780",
+   "year": 2017,
+   "type": "proceedings-article",
+   "authors": [
+    [
+     "Jort F.",
+     "Gemmeke"
+    ],
+    [
+     "Daniel P. W.",
+     "Ellis"
+    ],
+    [
+     "Dylan",
+     "Freedman"
+    ],
+    [
+     "Aren",
+     "Jansen"
+    ],
+    [
+     "Wade",
+     "Lawrence"
+    ],
+    [
+     "R. Channing",
+     "Moore"
+    ],
+    [
+     "Manoj",
+     "Plakal"
+    ],
+    [
+     "Marvin",
+     "Ritter"
+    ]
+   ],
+   "event": "2017 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP)"
+  }
+ },
+ "han16": {
+  "key": "han16",
+  "title": "Deep compression: Compressing deep neural networks with pruning, trained quantization and Huffman coding",
+  "author": "Han",
+  "year": 2016,
+  "arxiv": "1510.00149",
+  "arxiv_meta": {
+   "title": "Deep Compression: Compressing Deep Neural Networks with Pruning, Trained Quantization and Huffman Coding",
+   "authors": [
+    "Song Han",
+    "Huizi Mao",
+    "William J. Dally"
+   ],
+   "year": 2015
+  }
+ },
+ "lai18": {
+  "key": "lai18",
+  "title": "CMSIS-NN: Efficient neural network kernels for Arm Cortex-M CPUs",
+  "author": "Lai",
+  "year": 2018,
+  "arxiv": "1801.06601",
+  "arxiv_meta": {
+   "title": "CMSIS-NN: Efficient Neural Network Kernels for Arm Cortex-M CPUs",
+   "authors": [
+    "Liangzhen Lai",
+    "Naveen Suda",
+    "Vikas Chandra"
+   ],
+   "year": 2018
+  }
+ }
+}

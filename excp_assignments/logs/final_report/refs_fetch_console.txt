@@ -1,0 +1,75 @@
+pramono17      crossref=1.00 10.1371/journal.pone.0177926             arxiv=-
+aykanat17      crossref=1.00 10.1186/s13640-017-0213-2                arxiv=-
+serbes18       crossref=0.99 10.1007/978-981-10-7419-6_8              arxiv=-
+jakovljevic18  crossref=1.00 10.1007/978-981-10-7419-6_7              arxiv=-
+chambres18     crossref=1.00 10.1109/cbmi.2018.8516489                arxiv=-
+bardou18       crossref=1.00 10.1016/j.artmed.2018.04.008             arxiv=-
+kochetov18     crossref=1.00 10.1007/978-3-030-01424-7_21             arxiv=-
+messner18      crossref=1.00 10.1109/embc.2018.8512237                arxiv=-
+rocha19        crossref=1.00 10.1088/1361-6579/ab03ea                 arxiv=-
+ma19           crossref=1.00 10.1109/biocas.2019.8919021              arxiv=-
+perna19        crossref=1.00 10.1109/cbms.2019.00020                  arxiv=ok t_arxiv_sim=1.00
+demir20        crossref=1.00 10.1007/s13755-019-0091-3                arxiv=-
+acharya20      crossref=1.00 10.1109/tbcas.2020.2981172               arxiv=ok t_arxiv_sim=1.00
+yang20         crossref=1.00 10.21437/interspeech.2020-2790           arxiv=-
+ma20           crossref=1.00 10.21437/interspeech.2020-2487           arxiv=-
+shuvo20        crossref=1.00 10.1109/jbhi.2020.3048006                arxiv=ok t_arxiv_sim=1.00
+ngo20          crossref=1.00 10.1109/isee51682.2021.9418742           arxiv=ok t_arxiv_sim=1.00
+pham20         crossref=0.97 10.1109/embc46164.2021.9629857           arxiv=ok t_arxiv_sim=1.00
+kong20         crossref=1.00 10.1109/taslp.2020.3030497               arxiv=-
+pham21         crossref=1.00 10.1109/jbhi.2021.3064237                arxiv=-
+gairola21      crossref=1.00 10.1109/embc46164.2021.9630091           arxiv=ok t_arxiv_sim=1.00
+li21           crossref=1.00 10.1088/1361-6579/ac27b9                 arxiv=-
+xu21           crossref=1.00 10.1109/bibm52615.2021.9669787           arxiv=-
+hsu21          crossref=1.00 10.1371/journal.pone.0254134             arxiv=-
+gong21         crossref=1.00 10.21437/interspeech.2021-698            arxiv=ok t_arxiv_sim=1.00
+ren22          crossref=1.00 10.1109/icassp43922.2022.9747014         arxiv=ok t_arxiv_sim=1.00
+chang22        crossref=1.00 10.21437/interspeech.2022-11355          arxiv=ok t_arxiv_sim=1.00
+wang22         crossref=1.00 10.1109/icassp43922.2022.9746941         arxiv=-
+pham22         crossref=1.00 10.1109/embc48229.2022.9871440           arxiv=ok t_arxiv_sim=0.95
+nguyen22       crossref=1.00 10.1109/tbme.2022.3156293                arxiv=ok t_arxiv_sim=1.00
+moummad23      crossref=1.00 10.1109/waspaa58266.2023.10248130        arxiv=ok t_arxiv_sim=1.00
+bae23          crossref=1.00 10.21437/interspeech.2023-1426           arxiv=ok t_arxiv_sim=1.00
+kim23aft       crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+kim24sg        crossref=1.00 10.1109/icassp48485.2024.10447734        arxiv=ok t_arxiv_sim=1.00
+kim24rep       crossref=1.00 10.1109/embc53108.2024.10782363          arxiv=ok t_arxiv_sim=1.00
+kim24bts       crossref=1.00 10.21437/interspeech.2024-492            arxiv=ok t_arxiv_sim=1.00
+he24           crossref=1.00 10.1109/icassp48485.2024.10445825        arxiv=ok t_arxiv_sim=1.00
+zhang24        crossref=1.00 10.52202/079017-0849                     arxiv=ok t_arxiv_sim=1.00
+abadade24      crossref=1.00 10.3390/fi16110391                       arxiv=-
+isik25         crossref=-                                             arxiv=ok t_arxiv_sim=0.64
+sarkar15       crossref=1.00 10.4103/1817-1737.160831                 arxiv=-
+bohadana14     crossref=1.00 10.1056/nejmra1302901                    arxiv=-
+pasterkamp97   crossref=-                                             arxiv=-
+sovijarvi00    crossref=-                                             arxiv=-
+gurung11       crossref=1.00 10.1016/j.rmed.2011.05.007               arxiv=-
+palaniappan13  crossref=1.00 10.1016/j.bbe.2013.07.001                arxiv=-
+rao19          crossref=1.00 10.1109/rbme.2018.2874353                arxiv=-
+gbd23          crossref=0.83 10.3389/fmed.2023.1066804                arxiv=-
+davis80        crossref=1.00 10.1016/b978-0-08-051584-7.50010-3       arxiv=-
+butterworth30  crossref=-                                             arxiv=-
+kingma15       crossref=0.88 10.32614/cran.package.madgrad            arxiv=ok t_arxiv_sim=1.00
+lin20          crossref=1.00 10.1109/iccv.2017.324                    arxiv=-
+ioffe15        crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+he16           crossref=1.00 10.1109/cvpr.2016.90                     arxiv=ok t_arxiv_sim=1.00
+hu18           crossref=1.00 10.1109/cvpr.2018.00745                  arxiv=ok t_arxiv_sim=1.00
+park19         crossref=1.00 10.21437/interspeech.2019-2680           arxiv=ok t_arxiv_sim=1.00
+caruana97      crossref=1.00 10.1007/978-1-4615-5529-2_5              arxiv=-
+hinton15       crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+jacob18        crossref=1.00 10.1109/cvpr.2018.00286                  arxiv=ok t_arxiv_sim=1.00
+david21        crossref=-                                             arxiv=ok t_arxiv_sim=0.98
+zhang17hello   crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+lin20mcunet    crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+banbury21      crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+howard17       crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+allen07        crossref=1.00 10.1088/0967-3334/28/3/r01               arxiv=-
+tamura14       crossref=0.98 10.3390/electronics3020282               arxiv=-
+mcfee15        crossref=1.00 10.25080/majora-7b98e3ed-003             arxiv=-
+virtanen20     crossref=0.93 10.14293/s2199-1006.1.sor-life.a7056644.v1.rysreg arxiv=-
+harris20       crossref=0.85 10.14293/s2199-1006.1.sor-uncat.a7759461.v1.raugfi arxiv=-
+abadi16        crossref=0.84 10.1201/9781003277224-4                  arxiv=ok t_arxiv_sim=1.00
+chen16         crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+hershey17      crossref=1.00 10.1109/icassp.2017.7952132              arxiv=ok t_arxiv_sim=1.00
+gemmeke17      crossref=1.00 10.1109/icassp.2017.7952261              arxiv=-
+han16          crossref=-                                             arxiv=ok t_arxiv_sim=1.00
+lai18          crossref=-                                             arxiv=ok t_arxiv_sim=1.00

@@ -1,0 +1,18 @@
+$ python device_sim.py --scenario wheeze --subject SUBJ-021
+[button] CAP pressed (30 ms debounce) - session S0003, subject SUBJ-021
+[state]  CAPTURE  RGB cyan (recording)
+[sensor] MAX30102 -> SpO2 97 %  HR 72 bpm (rc 0);  LSM6DSO motion_ok=True;  battery 76 %
+[audio]  I2S capture started (16 kHz, 100 ms warm-up discarded)
+[state]  ANALYSE  RGB magenta (computing)
+[infer]  TFLite int8 model: 3.5 ms on the host (ESP32-S3 time is unknown until measured, Task 10 HM-12)
+[state]  CAPTURE  RGB cyan (recording)
+[state]  ANALYSE  RGB magenta (computing)
+[infer]  TFLite int8 model: 3.7 ms on the host (ESP32-S3 time is unknown until measured, Task 10 HM-12)
+[state]  CAPTURE  RGB cyan (recording)
+[state]  ANALYSE  RGB magenta (computing)
+[infer]  TFLite int8 model: 3.3 ms on the host (ESP32-S3 time is unknown until measured, Task 10 HM-12)
+[state]  CAPTURE  RGB cyan (recording)
+[audio]  I2S capture stopped after 6.144 s
+[sd]     wrote D:\pulmoscan_tools\tmp\t20_run\sd_card\S0003\rec.wav (196652 bytes) and meta.json (883 bytes); sync.idx updated
+[result] S0003  Both (conf 0.28)  RGB red + buzzer 3 x 0.2 s
+[core]   pulmo_run_session returned 0 in 0.03 s: status VALID, windows valid/failed/total 3/0/3

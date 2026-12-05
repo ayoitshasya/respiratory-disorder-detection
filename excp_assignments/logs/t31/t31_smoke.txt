@@ -1,0 +1,17 @@
+smoke test 2026-10-24 14:15:00   python 3.13.5   data dir D:\pulmoscan_tools\tmp\pulmoscan_smoke_8o9uoffk
+  PASS  server starts and answers /api/health   [2.6 s]
+  PASS  GET /  serves the dashboard (index.html)   [200, 610 bytes]
+  PASS  JS bundle is served   [/assets/index-BpSEGzmC.js 182124 bytes]
+  PASS  unknown front-end path falls back to index.html
+  PASS  unknown /api path is a 404, not the dashboard
+  PASS  /api/health reports status ok and model_ready false (no weights shipped)
+  PASS  database was created in PULMOSCAN_DATA_DIR   [0 sessions]
+  PASS  POST /api/sessions stores a device session   [{"n_predictions":3,"n_windows":3,"recording_id":1,"session_id":1,"sha256":"d666c0aa7f51b26]
+  PASS  the same upload again is rejected (409)
+  PASS  stored WAV is served back   [196652 bytes]
+  PASS  /api/predict answers model_pending for a valid WAV when no weights are shipped
+  PASS  /api/predict rejects a request without a file (400, JSON, no traceback)
+  PASS  /api/visualize rejects a corrupt WAV with 400 invalid_audio (was 500 + traceback)
+  PASS  server stops cleanly
+  PASS  data persists across a restart
+RESULT: ALL CHECKS PASSED

@@ -1,0 +1,13 @@
+$ send invalid uploads to the server (same 4 cases on both endpoints)
+
+POST /api/predict
+  corrupt .wav (random bytes)    -> HTTP 400  {"detail":"not a decodable WAV file","error":"invalid_audio"} 
+  empty .wav                     -> HTTP 400  {"detail":"not a decodable WAV file","error":"invalid_audio"} 
+  no file field                  -> HTTP 400  {"error":"No file provided"} 
+  valid 6 s WAV                  -> HTTP 200  {"message":"Model file 'highres_best.keras' not found. Place the .keras fil...
+
+POST /api/visualize
+  corrupt .wav (random bytes)    -> HTTP 400  {"detail":"not a decodable WAV file","error":"invalid_audio"} 
+  empty .wav                     -> HTTP 400  {"detail":"not a decodable WAV file","error":"invalid_audio"} 
+  no file field                  -> HTTP 400  {"error":"No file provided"} 
+  valid 6 s WAV                  -> HTTP 200  {"metadata":{"duration_s":6.14,"filename":"breath.wav","rms_energy":0.0171,...

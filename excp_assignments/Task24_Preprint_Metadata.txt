@@ -1,0 +1,21 @@
+TITLE
+PulmoScan: Window-Corrected Respiratory Sound Classification and a Compute Budget for an ESP32-S3 Auscultation Device
+
+AUTHORS (order as in the manuscript)
+Hasya Abburi - Dept. of Information Technology, K. J. Somaiya College of Engineering
+Tanisha Lohiya - Dept. of Information Technology, K. J. Somaiya College of Engineering
+Somin Shah - Dept. of Electronics and Computer Engineering, K. J. Somaiya College of Engineering
+Preksha Bhandari - Dept. of Electronics and Computer Engineering, K. J. Somaiya College of Engineering
+(check department names and add e-mail / ORCID if the server asks)
+
+ABSTRACT
+Automatic lung-sound classification could support low-cost screening, but the best published systems rely on large pre-trained networks that cannot run on a battery-powered device. We describe PulmoScan, a from-scratch CNN for four-class classification on ICBHI 2017, a C firmware core that reproduces its pre-processing for an ESP32-S3, and a backend and dashboard for session storage. Measured results: extending the analysis window from 63 to 192 frames, which recovers 92.9 % of each respiratory cycle, raised the official validation score from 46.65 ± 7.07 % to 53.86 ± 0.34 % (three seeds each) at no extra parameters; the firmware features match the training pipeline within one int8 step on 50 test vectors (largest element error 0.027 z-score units); and the adopted 0.52 M-parameter model needs 346.9 MMAC per window, which at an assumed 150 MMAC/s overruns the 1.536 s cadence (160 % duty), whereas a half-width variant (88.5 MMAC, 48 %) fits but is untrained. The score lies inside the range of from-scratch systems (47.0–56.8 %) and 1.4–9.7 points below pre-trained ones. The device has not been built: no hardware measurement is reported, and all classification results are validation results.
+
+KEYWORDS
+respiratory sound classification, ICBHI, edge AI, ESP32-S3, TinyML, patient-independent evaluation
+
+SUGGESTED SUBJECT / CATEGORY
+Zenodo: resource type = Publication > Preprint; TechRxiv: Signal Processing and Analysis / Biomedical Engineering
+LICENSE (suggested): CC BY 4.0
+FILE TO UPLOAD: Task24_IEEE_Manuscript.pdf
+NOTE FOR "COMMENTS": Preprint, not peer reviewed. Validation results only; no hardware measurements.

@@ -1,0 +1,51 @@
+* PulmoScan Rev A  --  Test 01  --  +3V3 rail transient / bulk-capacitor sizing
+* -----------------------------------------------------------------------------
+* Purpose : the +3V3 rail must stay above ~3.00 V while the ESP32-S3 draws
+*           bursty BLE / Wi-Fi transmit current. This bench sweeps the bulk
+*           capacitor value and reports the worst-case dip.
+*
+* Model   : the TPS63021 buck-boost is represented by its CLOSED-LOOP OUTPUT
+*           IMPEDANCE only - a stiff 3.3 V node behind Rout + Lz. Lz is chosen
+*           so |Zout| = 0.15 ohm at the assumed loop bandwidth Fbw. This is a
+*           passive proxy, NOT a switching model. For sign-off, drop in TI's
+*           TPS63021 PSpice model and repeat.
+*
+* Tie-in  : review point 4 (no bulk cap -> brown-out) and point 5.
+* -----------------------------------------------------------------------------
+
+.param Vbat   = 3.7        ; battery voltage (not used by the proxy, for notes)
+.param Fbw    = 80k        ; assumed regulator closed-loop bandwidth [Hz]
+.param Lz     = {0.15/(2*3.14159*Fbw)}   ; ~0.30 uH  -> |Zout|=0.15 ohm at Fbw
+.param Cbulk  = 470u       ; SWEPT below
+.param ESRb   = 10m        ; bulk polymer cap ESR
+.param Iidle  = 0.12       ; baseline load current [A]
+.param Iburst = 0.52       ; peak load during an RF transmit burst [A]
+
+* ---- regulated internal node + output impedance ----
+Vint  int 0 3.3
+Rout  int a  5m
+Lout  a  rail {Lz}
+
+* ---- output capacitor bank on the rail ----
+Cb    rail nb  {Cbulk}
+Rb    nb  0    {ESRb}
+Cc1   rail nc1 22u
+Rc1   nc1 0    2m
+Cc2   rail nc2 22u
+Rc2   nc2 0    2m
+Chf   rail 0   100n
+
+* ---- load profile: idle current with periodic 4 us transmit bursts ----
+* PULSE(I1 I2 Tdelay Trise Tfall Ton Tperiod)
+Iload rail 0 PULSE({Iidle} {Iburst} 20u 500n 500n 4u 12u)
+
+.tran 0 300u 0 20n
+
+.meas tran Vmin    MIN V(rail)
+.meas tran Vdroop  PARAM 3.3-Vmin
+.meas tran Vripple PP  V(rail) FROM 60u TO 300u
+
+* Sweep the bulk cap. 10u = the value on the ORIGINAL diagram; 470u = Rev A.
+.step param Cbulk list 10u 100u 220u 470u 1000u
+
+.end

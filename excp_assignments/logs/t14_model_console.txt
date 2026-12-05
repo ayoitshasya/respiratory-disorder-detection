@@ -1,0 +1,5 @@
+A  63f  (Sem6 reference)               params= 522,763  MMAC= 107.4  int8= 534.4 kB  arena~  314 kB  host=  4.1 ms
+B 192f  (Rev A, adopted)               params= 522,763  MMAC= 346.9  int8= 534.5 kB  arena~  960 kB  host= 16.0 ms
+L1 192f width x0.5                     params= 131,851  MMAC=  88.5  int8= 144.4 kB  arena~  480 kB  host=  4.8 ms
+L2 192f width x0.5, separable conv     params=  46,843  MMAC=  14.6  int8=  65.5 kB  arena~  480 kB  host=  2.8 ms
+L3 192f width x0.25                    params=  33,547  MMAC=  23.0  int8=  44.2 kB  arena~  240 kB  host=  2.1 ms

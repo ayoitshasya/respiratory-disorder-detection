@@ -1,0 +1,51 @@
+vector,kind,MAE [z-score units],max error [z-score units],int8 identical [%],max int8 error [LSB],same top-1 (1/0),logit gap top1-top2 (C path)
+normal-like #1,breath noise,0.000010,0.00329,99.976,1,1,6.0000
+normal-like #2,breath noise,0.000009,0.00263,99.992,1,1,6.0000
+normal-like #3,breath noise,0.000008,0.00239,99.988,1,1,5.0000
+normal-like #4,breath noise,0.000009,0.00285,99.992,1,1,6.0000
+normal-like #5,breath noise,0.000010,0.00882,99.996,1,1,6.0000
+normal-like #6,breath noise,0.000007,0.00279,99.980,1,1,6.0000
+normal-like #7,breath noise,0.000010,0.00596,99.992,1,1,6.0000
+normal-like #8,breath noise,0.000009,0.00533,100.000,0,1,6.0000
+normal-like #9,breath noise,0.000009,0.00489,99.976,1,1,6.0000
+normal-like #10,breath noise,0.000010,0.00343,99.976,1,1,6.0000
+crackle-like #1,breath noise + 6-19 bursts,0.000010,0.00565,99.988,1,1,6.0000
+crackle-like #2,breath noise + 6-19 bursts,0.000008,0.00343,99.996,1,1,6.0000
+crackle-like #3,breath noise + 6-19 bursts,0.000013,0.01595,99.967,1,1,7.0000
+crackle-like #4,breath noise + 6-19 bursts,0.000009,0.00475,99.988,1,1,6.0000
+crackle-like #5,breath noise + 6-19 bursts,0.000013,0.00594,99.963,1,1,8.0000
+crackle-like #6,breath noise + 6-19 bursts,0.000009,0.00301,99.972,1,1,6.0000
+crackle-like #7,breath noise + 6-19 bursts,0.000008,0.00298,99.992,1,1,6.0000
+crackle-like #8,breath noise + 6-19 bursts,0.000015,0.00346,99.967,1,1,7.0000
+crackle-like #9,breath noise + 6-19 bursts,0.000010,0.00333,99.988,1,1,7.0000
+crackle-like #10,breath noise + 6-19 bursts,0.000014,0.00864,99.976,1,1,7.0000
+wheeze-like #1,breath noise + 300-900 Hz tone,0.000042,0.01566,99.919,1,1,6.0000
+wheeze-like #2,breath noise + 300-900 Hz tone,0.000042,0.01136,99.943,1,1,6.0000
+wheeze-like #3,breath noise + 300-900 Hz tone,0.000047,0.01186,99.927,1,1,6.0000
+wheeze-like #4,breath noise + 300-900 Hz tone,0.000053,0.01539,99.910,1,1,6.0000
+wheeze-like #5,breath noise + 300-900 Hz tone,0.000059,0.02517,99.919,1,1,7.0000
+wheeze-like #6,breath noise + 300-900 Hz tone,0.000075,0.01724,99.874,1,1,7.0000
+wheeze-like #7,breath noise + 300-900 Hz tone,0.000062,0.02404,99.890,1,1,7.0000
+wheeze-like #8,breath noise + 300-900 Hz tone,0.000057,0.01315,99.927,1,1,7.0000
+wheeze-like #9,breath noise + 300-900 Hz tone,0.000060,0.01748,99.906,1,1,7.0000
+wheeze-like #10,breath noise + 300-900 Hz tone,0.000064,0.01601,99.906,1,1,7.0000
+both-like #1,tone + bursts,0.000040,0.01314,99.927,1,1,7.0000
+both-like #2,tone + bursts,0.000041,0.01065,99.927,1,1,7.0000
+both-like #3,tone + bursts,0.000040,0.01853,99.927,1,1,7.0000
+both-like #4,tone + bursts,0.000047,0.01641,99.915,1,1,6.0000
+both-like #5,tone + bursts,0.000046,0.01413,99.919,1,1,6.0000
+both-like #6,tone + bursts,0.000039,0.01203,99.931,1,1,7.0000
+both-like #7,tone + bursts,0.000047,0.02140,99.919,1,1,7.0000
+both-like #8,tone + bursts,0.000041,0.01037,99.935,1,1,7.0000
+both-like #9,tone + bursts,0.000044,0.01721,99.931,1,1,7.0000
+both-like #10,tone + bursts,0.000049,0.01366,99.943,1,1,7.0000
+1 kHz tone,stress,0.000004,0.01207,99.992,1,1,4.0000
+near silence,stress,0.000016,0.00374,99.984,1,1,13.0000
+DC offset 0.2,stress,0.000325,0.02697,99.447,1,1,13.0000
+hard clipping,stress,0.000010,0.00540,99.976,1,1,6.0000
+50 Hz hum + noise,stress,0.000021,0.00199,99.951,1,1,15.0000
+white noise,stress,0.000032,0.01571,99.963,1,1,13.0000
+impulse train,stress,0.000005,0.00083,99.996,1,1,9.0000
+2 kHz+ tone (stop band),stress,0.000032,0.00465,100.000,0,1,2.0000
+Task 10 dry-run dev.wav,stress (recorded synthetic),0.000033,0.01267,99.915,1,1,3.0000
+Task 10 dry-run ref.wav,stress (recorded synthetic),0.000033,0.01052,99.951,1,1,3.0000
