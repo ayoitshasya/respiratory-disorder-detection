@@ -1,0 +1,671 @@
+<title>PulmoScan Design Calculator</title>
+<meta name="description" content="Interactive design calculator for the PulmoScan Rev A hardware.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#eef1f2; --panel:#ffffff; --panel-2:#f6f8f8; --zone:#eef2f2;
+    --text:#17242b; --muted:#5f747c; --stroke:#c3ced1; --line:#47575e; --rule:#d9e0e1;
+    --accent:#0b8f8f; --accent-soft:#e3f1f0;
+    --pass:#2f7d4f; --pass-soft:#e2f0e6; --fail:#b23b2f; --fail-soft:#f6e2df;
+    --note:#a76a1c; --note-soft:#f4ebdd;
+    --c1:#0b8f8f; --c2:#6f57b0; --c3:#bd7a20; --c4:#2f6fce;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme:dark){
+      --bg:#0d1416; --panel:#131d20; --panel-2:#182428; --zone:#101a1d;
+      --text:#e2ebed; --muted:#8ea3ab; --stroke:#33454b; --line:#9fb2b9; --rule:#26343a;
+      --accent:#35d0c4; --accent-soft:#123230;
+      --pass:#5fc98a; --pass-soft:#12291d; --fail:#e0715f; --fail-soft:#2c1a17;
+      --note:#d59a4b; --note-soft:#2a2113;
+      --c1:#35d0c4; --c2:#a48fe0; --c3:#e0a256; --c4:#6fa6ee;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0d1416; --panel:#131d20; --panel-2:#182428; --zone:#101a1d;
+    --text:#e2ebed; --muted:#8ea3ab; --stroke:#33454b; --line:#9fb2b9; --rule:#26343a;
+    --accent:#35d0c4; --accent-soft:#123230;
+    --pass:#5fc98a; --pass-soft:#12291d; --fail:#e0715f; --fail-soft:#2c1a17;
+    --note:#d59a4b; --note-soft:#2a2113;
+    --c1:#35d0c4; --c2:#a48fe0; --c3:#e0a256; --c4:#6fa6ee;
+  }
+
+  *{box-sizing:border-box}
+  body{background:var(--bg);color:var(--text);margin:0;
+    font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:14px;line-height:1.55;
+    -webkit-font-smoothing:antialiased}
+  .page{max-width:1320px;margin:0 auto;padding:28px 22px 80px}
+  h1{font-family:"Archivo",sans-serif;font-weight:700;font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:13.5px;max-width:70ch;margin:0 0 18px}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  a{color:var(--accent)}
+
+  .verdict{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+    background:var(--panel);border:1px solid var(--stroke);border-radius:8px;
+    padding:12px 16px;margin-bottom:20px}
+  .verdict .big{font-family:"Archivo",sans-serif;font-weight:700;font-size:15px}
+  .verdict .item{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted)}
+  .verdict .item b{color:var(--text);font-weight:600}
+
+  .layout{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start}
+  @media (max-width:940px){.layout{grid-template-columns:1fr}}
+
+  form{margin:0}
+  details{border:1px solid var(--rule);border-radius:6px;margin-bottom:8px;background:var(--panel)}
+  details[open]{background:var(--panel)}
+  summary{cursor:pointer;padding:9px 12px;font-family:"Archivo",sans-serif;font-weight:600;font-size:12.5px;
+    letter-spacing:.02em;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--muted);font-family:"IBM Plex Mono",monospace}
+  details[open] summary::after{content:"\2212"}
+  .ctrls{padding:4px 12px 12px}
+  .ctl{margin:10px 0}
+  .ctl label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:3px}
+  .ctl label .val{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600}
+  .ctl input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+  .ctl select,.ctl input[type=number]{width:100%;background:var(--panel-2);color:var(--text);
+    border:1px solid var(--stroke);border-radius:4px;padding:4px 6px;font-family:"IBM Plex Mono",monospace;font-size:12px}
+  .ctl.check label{cursor:pointer}
+  .ctl.check input{accent-color:var(--accent)}
+  .rowflip{display:flex;gap:8px;align-items:center;justify-content:space-between}
+
+  .panel{border:1px solid var(--stroke);border-radius:8px;background:var(--panel);margin-bottom:14px;overflow:hidden}
+  .panel > h2{font-family:"Archivo",sans-serif;font-size:13px;font-weight:700;margin:0;
+    padding:10px 14px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+  .pill{font-family:"IBM Plex Mono",monospace;font-size:10px;font-weight:600;letter-spacing:.06em;
+    padding:2px 8px;border-radius:999px;text-transform:uppercase}
+  .pill.pass{background:var(--pass-soft);color:var(--pass)}
+  .pill.fail{background:var(--fail-soft);color:var(--fail)}
+  .pill.note{background:var(--note-soft);color:var(--note)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule)}
+  .cell{background:var(--panel);padding:9px 14px}
+  .cell .k{font-size:10.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace;letter-spacing:.03em}
+  .cell .v{font-family:"IBM Plex Mono",monospace;font-size:15px;font-variant-numeric:tabular-nums;margin-top:2px}
+  .cell .v.small{font-size:12.5px}
+  .cell.bad .v{color:var(--fail)}
+  .cell.good .v{color:var(--pass)}
+  .msg{padding:9px 14px;font-size:12px;color:var(--muted);border-top:1px solid var(--rule)}
+  .msg.warn{color:var(--note)}
+  .panel.validated{border-color:var(--pass)}
+  .panel.validated > h2{border-bottom-color:var(--pass)}
+  table.xcheck{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:11.5px}
+  table.xcheck th,table.xcheck td{text-align:left;padding:5px 12px;border-bottom:1px solid var(--rule)}
+  table.xcheck th{color:var(--muted);font-weight:600;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+  table.xcheck td:nth-child(2),table.xcheck td:nth-child(3){font-variant-numeric:tabular-nums}
+  table.xcheck td:last-child{color:var(--pass)}
+  table.xcheck tr:last-child td{border-bottom:0}
+
+  .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:6px}
+  .chart{border:1px solid var(--stroke);border-radius:8px;background:var(--panel);padding:10px 12px}
+  .chart h3{font-family:"Archivo",sans-serif;font-size:12px;margin:0 0 6px}
+  canvas{width:100%;height:170px;display:block}
+  .foot{margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+  .btn{font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--panel-2);color:var(--text);
+    border:1px solid var(--stroke);border-radius:5px;padding:5px 10px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="page">
+  <h1>PulmoScan Design Calculator</h1>
+  <p class="sub">The <span class="mono">pulmoscan_sim.py</span> model, live. Move any slider and every
+  margin, verdict and chart recomputes. Same formulas and constants as the Python file; references are
+  to the Semester&nbsp;7 Brief Rev&nbsp;2 and the Rev&nbsp;A component list. Approximations (buck-boost
+  efficiency, LDO PSRR) are tuned to datasheet points, not vendor models &mdash; size with them, sign
+  off with SPICE. <b>The analog blocks were cross-checked against five LTspice benches</b> (2026-09-07);
+  the panel below the verdict bar shows predicted vs measured.</p>
+
+  <div class="verdict" id="verdict">
+    <span class="big" id="v-overall">&mdash;</span>
+    <span class="item">runtime <b id="v-runtime">&mdash;</b></span>
+    <span class="item">rail V<sub>min</sub> <b id="v-rail">&mdash;</b></span>
+    <span class="item">mic margin <b id="v-mic">&mdash;</b></span>
+    <span class="item">int SRAM <b id="v-sram">&mdash;</b></span>
+    <span class="item">infer <b id="v-infer">&mdash;</b></span>
+    <button class="btn" id="reset" type="button" style="margin-left:auto">reset</button>
+  </div>
+
+  <div class="layout">
+    <form id="controls"></form>
+    <div id="results"></div>
+  </div>
+
+  <p class="foot">PulmoScan Rev A &middot; interactive companion to pulmoscan_sim.py &middot; not released for fabrication</p>
+</div>
+
+<script>
+"use strict";
+/* ===================================================================
+   MODEL  -  1:1 port of pulmoscan_sim.py
+   =================================================================== */
+const K = {
+  V_RAIL:3.30, V_BROWNOUT_TARGET:3.00,
+  SRAM_KB:512, PSRAM_KB:8192,
+  BB_IQ:45e-6, BB_R_EQ:0.30, BB_SW_LOSS:0.030, BB_LIGHT:0.050,
+  LDO_DROPOUT_200MA:0.17, LDO_THETA_JA:90.0, LDO_IQ:50e-6,
+  MIC_SENS_DBFS:-26.0, MIC_SNR_DBA:65.0, MIC_PSR_DBFS_100MVPP:-86.0, SPL_REF:94.0,
+  DIODE_VF:0.90, FET_RDSON_3V3:6.0, FET_PD_MAX:0.20, FET_BVDSS:60.0,
+  TR_SM:1000, TR_FM:300, TR_FMP:120, VOL_MAX:0.40, IOL_SM:3e-3, IOL_FMP:20e-3,
+  TR_K:Math.log(0.70/0.30),
+  BQ_KSET:890.0, BQ_KILIM:1600.0, BQ_THETA_JA:45.0, BQ_TJ_LIMIT:125.0,
+  RINT:0.12, CYCLE_MEAN:2.71, RET_192F:0.929,
+};
+const LIPO_SOC=[0,.05,.1,.2,.3,.4,.5,.6,.7,.8,.9,1];
+const LIPO_OCV=[3.20,3.55,3.68,3.73,3.77,3.79,3.82,3.87,3.92,3.98,4.06,4.20];
+
+const interp=(x,xs,ys)=>{
+  if(x<=xs[0])return ys[0]; if(x>=xs[xs.length-1])return ys[ys.length-1];
+  for(let i=1;i<xs.length;i++){if(x<=xs[i]){const t=(x-xs[i-1])/(xs[i]-xs[i-1]);return ys[i-1]+t*(ys[i]-ys[i-1]);}}
+  return ys[ys.length-1];
+};
+const lipoOCV=s=>interp(Math.min(1,Math.max(0,s)),LIPO_SOC,LIPO_OCV);
+const lipoTerm=(s,i,r=K.RINT)=>lipoOCV(s)-i*r;
+
+function bbEff(iOut,vin,vout=K.V_RAIL){
+  if(iOut<=0)return 0;
+  const pOut=vout*iOut;
+  const boost=Math.max(vout/vin,1);
+  const pCond=iOut*iOut*K.BB_R_EQ*boost*boost;
+  const pSw=K.BB_SW_LOSS*Math.min(1,iOut/K.BB_LIGHT);
+  const pQ=vin*K.BB_IQ;
+  return pOut/(pOut+pCond+pSw+pQ);
+}
+const battCurrent=(iRail,vbat,vout=K.V_RAIL)=>{
+  if(iRail<=0)return K.BB_IQ;
+  return (vout*iRail)/(bbEff(iRail,vbat,vout)*vbat);
+};
+
+function powerBudget(p){
+  const vbat=lipoOCV(p.batt_soc);
+  const fracSleep=p.frac_sleep, fracCap=p.frac_capture;
+  const fracIdle=Math.max(0,1-fracSleep-fracCap);
+  const states=[[p.i_sleep_ma,fracSleep],[p.i_idle_ma,fracIdle],[p.i_capture_ma,fracCap]];
+  const fsum=states.reduce((a,[,f])=>a+f,0)||1;
+  const railAvg=states.reduce((a,[i,f])=>a+i*f,0)/fsum;
+  const battAvg=states.reduce((a,[i,f])=>a+battCurrent(i/1000,vbat)*1000*f,0)/fsum;
+  return {
+    vbat, railAvg, battAvg,
+    runtime:p.batt_capacity_mah*p.batt_dod/battAvg,
+    runtimeCapture:p.batt_capacity_mah*p.batt_dod/(battCurrent(p.i_capture_ma/1000,vbat)*1000),
+    effCapture:bbEff(p.i_capture_ma/1000,vbat), fracIdle,
+  };
+}
+function railTransient(p){
+  const c=p.c_bulk_uf*1e-6, esr=p.esr_total_mohm*1e-3, t=p.loop_response_us*1e-6;
+  const dv=p.load_step_a*(esr+t/c), vmin=K.V_RAIL-dv;
+  return {droop_mv:dv*1000, vmin, margin_mv:(vmin-K.V_BROWNOUT_TARGET)*1000, pass:vmin>K.V_BROWNOUT_TARGET};
+}
+function micSupply(p){
+  const vin=K.V_RAIL, headroom=vin-p.mic_ldo_vout, iload=p.mic_ldo_iload_ma/1000;
+  const dropout=K.LDO_DROPOUT_200MA*(iload/0.2);
+  const pd=(vin-p.mic_ldo_vout)*iload+vin*K.LDO_IQ;
+  const tj=p.ambient_c+pd*K.LDO_THETA_JA;
+  const hf=p.rail_ripple_mvpp/Math.pow(10,p.ldo_psrr_hf_db/20);
+  const lf=p.rail_lf_envelope_mvpp/Math.pow(10,p.ldo_psrr_lf_db/20);
+  const vpp=Math.sqrt(hf*hf+lf*lf)/1000;
+  const outDbfs=K.MIC_PSR_DBFS_100MVPP+20*Math.log10(Math.max(vpp,1e-12)/0.1);
+  const floorDbfs=K.MIC_SENS_DBFS+((K.SPL_REF-K.MIC_SNR_DBA)-K.SPL_REF);
+  return {headroom_mv:headroom*1000, dropout_mv:dropout*1000, headroom_ok:headroom>dropout,
+    pd_mw:pd*1000, tj, tj_ok:tj<125, ripple_uvpp:vpp*1e6,
+    outDbfs, floorDbfs, margin_db:floorDbfs-outDbfs, pass:(floorDbfs-outDbfs)>10};
+}
+function audioPipeline(p){
+  const framePeriod=p.hop/p.fs_hz;
+  const windowS=p.n_frames*p.hop/p.fs_hz;
+  const coverage=Math.min(1,windowS/p.cycle_len_s);
+  const stftWinMs=p.n_fft/p.fs_hz*1000;
+  return {frame_ms:framePeriod*1000, windowS, coverage,
+    coverage_pct:coverage*100, stftWinMs, stftFreqHz:p.fs_hz/p.n_fft,
+    crackleOK:stftWinMs<100,
+    cov63:Math.min(1,63*p.hop/p.fs_hz/K.CYCLE_MEAN)*100,
+    cov192:Math.min(1,192*p.hop/p.fs_hz/K.CYCLE_MEAN)*100};
+}
+function memoryBudget(p){
+  const ap=audioPipeline(p);
+  const ringKb=p.audio_ring_s*p.fs_hz*p.audio_sample_bytes/1024;
+  const melKb=p.n_mels*p.n_frames*p.feat_bytes/1024;
+  const internalKb=p.dma_buffers_kb+p.rtos_app_kb+p.ble_stack_kb+(p.wifi_enabled?p.wifi_stack_kb:0);
+  const largeKb=p.model_int8_kb+p.tflm_arena_kb+ringKb+melKb+p.app_scratch_kb;
+  const internalUsed=p.use_psram?internalKb:internalKb+largeKb;
+  const psramUsed=p.use_psram?largeKb:0;
+  const withoutPsram=internalKb+largeKb;
+  return {ringKb, melKb, internalUsed, internalFree:K.SRAM_KB-internalUsed,
+    internal_ok:internalUsed<K.SRAM_KB*0.85, psramUsed, psram_ok:psramUsed<K.PSRAM_KB*0.85,
+    withoutPsram, fitsWithoutPsram:withoutPsram<K.SRAM_KB};
+}
+function inferenceTiming(p){
+  const t=p.model_mmac/p.eff_mmac_per_s;
+  const ap=audioPipeline(p);
+  const wp=ap.windowS*(1-p.window_overlap);
+  const duty=wp>0?t/wp:Infinity;
+  const di=Math.max(p.i_capture_ma-p.i_idle_ma,0);
+  return {t_ms:t*1000, windowPeriod:wp, duty, ok:duty<1, energy_mj:t*(di/1000)*K.V_RAIL*1000};
+}
+function i2cBus(p){
+  const cb=p.i2c_bus_pf*1e-12, rp=p.i2c_rpu_ohm;
+  const tr=K.TR_K*rp*cb*1e9;
+  const trMax={standard:K.TR_SM,fast:K.TR_FM,fast_plus:K.TR_FMP}[p.i2c_target_mode];
+  const iol=p.i2c_target_mode==="fast_plus"?K.IOL_FMP:K.IOL_SM;
+  const rpMin=(p.i2c_vdd-K.VOL_MAX)/iol;
+  const rpMax=trMax*1e-9/(K.TR_K*cb);
+  return {tr, trMax, iSink:p.i2c_vdd/rp*1000, rpMin, rpMax,
+    inWindow:rp>=rpMin&&rp<=rpMax, pass:(tr<=trMax)&&(rp>=rpMin)};
+}
+function buzzerDriver(p){
+  const rT=p.buz_coil_ohm+p.buz_fet_rdson_ohm;
+  const i=p.buz_vsupply/rT;
+  const vOn=i*p.buz_fet_rdson_ohm;
+  const pd=i*i*p.buz_fet_rdson_ohm*p.buz_duty;
+  const flyback=p.buz_vsupply+p.buz_diode_vf;
+  return {i_ma:i*1000, vOn, vBuzzer:i*p.buz_coil_ohm, pd_mw:pd*1000,
+    pd_ok:pd<K.FET_PD_MAX*0.75, flyback, clamp_ok:flyback<K.FET_BVDSS*0.8,
+    lEnergy_uj:0.5*(p.buz_coil_mh*1e-3)*i*i*1e6,
+    recLogic:(pd>0.05)||(vOn>0.10*p.buz_vsupply)};
+}
+function charging(p){
+  const iSet=K.BQ_KSET/p.chg_r_iset_ohm;
+  const iIlim=K.BQ_KILIM/p.chg_r_ilim_ohm;
+  const iSys=p.chg_sys_load_ma/1000;
+  const iEff=Math.max(0,Math.min(iSet,iIlim-iSys));
+  const vbat=lipoTerm(p.batt_soc,iEff);
+  const pd=(p.chg_vin_usb-vbat)*iEff;
+  const tj=p.ambient_c+pd*K.BQ_THETA_JA;
+  return {iSet, iIlim, iEff, shared:iEff<iSet-1e-6,
+    time_h:iEff>0?1.5*p.batt_capacity_mah/1000/iEff:Infinity,
+    pd, tj, thermal:tj>K.BQ_TJ_LIMIT, input_ok:(iSys+iEff)<=iIlim+1e-6};
+}
+const simulate=p=>({power:powerBudget(p),rail:railTransient(p),mic:micSupply(p),
+  audio:audioPipeline(p),memory:memoryBudget(p),inference:inferenceTiming(p),
+  i2c:i2cBus(p),buzzer:buzzerDriver(p),charging:charging(p)});
+
+/* ===================================================================
+   CONTROL SPEC
+   =================================================================== */
+const CONTROLS=[
+ {g:"Power & run-time",items:[
+  {k:"batt_capacity_mah",l:"Battery capacity",min:500,max:4000,step:50,u:"mAh",d:2000},
+  {k:"batt_dod",l:"Usable depth of discharge",min:0.6,max:0.95,step:0.01,u:"",d:0.90},
+  {k:"batt_soc",l:"State of charge (snapshot)",min:0.05,max:1,step:0.01,u:"",d:0.60},
+  {k:"i_idle_ma",l:"Idle / advertising current",min:10,max:120,step:1,u:"mA",d:55},
+  {k:"i_capture_ma",l:"Capture + inference current",min:60,max:350,step:5,u:"mA",d:150},
+  {k:"frac_capture",l:"Fraction of time capturing",min:0,max:1,step:0.01,u:"",d:0.10},
+  {k:"frac_sleep",l:"Fraction of time in deep sleep",min:0,max:0.9,step:0.01,u:"",d:0.20},
+  {k:"i_sleep_ma",l:"Deep-sleep current",min:0.01,max:2,step:0.01,u:"mA",d:0.04},
+ ]},
+ {g:"+3V3 rail transient",items:[
+  {k:"load_step_a",l:"RF transmit load step",min:0.1,max:1.0,step:0.01,u:"A",d:0.45},
+  {k:"c_bulk_uf",l:"Bulk capacitance",min:10,max:1500,step:10,u:"uF",d:470},
+  {k:"esr_total_mohm",l:"Total bulk ESR",min:2,max:200,step:1,u:"mOhm",d:12},
+  {k:"loop_response_us",l:"Regulator loop response",min:0.5,max:15,step:0.1,u:"us",d:2.0},
+ ]},
+ {g:"Microphone supply (LDO)",items:[
+  {k:"mic_ldo_vout",l:"Mic rail voltage",min:2.7,max:3.3,step:0.05,u:"V",d:3.00},
+  {k:"mic_ldo_iload_ma",l:"Mic load current",min:0.5,max:30,step:0.5,u:"mA",d:2.0},
+  {k:"rail_ripple_mvpp",l:"HF ripple on +3V3",min:2,max:100,step:1,u:"mVpp",d:10},
+  {k:"rail_lf_envelope_mvpp",l:"LF load-step envelope",min:0,max:100,step:1,u:"mVpp",d:30},
+  {k:"ldo_psrr_hf_db",l:"LDO PSRR at Fsw",min:15,max:60,step:1,u:"dB",d:30},
+  {k:"ldo_psrr_lf_db",l:"LDO PSRR in audio band",min:30,max:90,step:1,u:"dB",d:65},
+  {k:"ambient_c",l:"Ambient temperature",min:0,max:55,step:1,u:"C",d:25},
+ ]},
+ {g:"Audio / DSP pipeline",items:[
+  {k:"fs_hz",l:"Sample rate",min:8000,max:32000,step:1000,u:"Hz",d:16000},
+  {k:"hop",l:"STFT hop",min:64,max:512,step:32,u:"",d:256},
+  {k:"n_fft",l:"FFT size",type:"select",opts:[512,1024,2048,4096],d:2048},
+  {k:"n_frames",l:"Analysis window",min:32,max:320,step:1,u:"frames",d:192},
+  {k:"n_mels",l:"Mel bins",min:32,max:160,step:8,u:"",d:128},
+  {k:"cycle_len_s",l:"Respiratory cycle length",min:1.0,max:6.0,step:0.05,u:"s",d:2.71},
+  {k:"feat_bytes",l:"Feature dtype",type:"select",opts:[[1,"int8"],[4,"float32"]],d:1},
+ ]},
+ {g:"Memory (ESP32-S3)",items:[
+  {k:"use_psram",l:"Use octal PSRAM (N16R8)",type:"check",d:true},
+  {k:"model_int8_kb",l:"Model size (int8)",min:100,max:1200,step:5,u:"kB",d:510.5},
+  {k:"tflm_arena_kb",l:"TFLM tensor arena",min:100,max:800,step:10,u:"kB",d:300},
+  {k:"audio_ring_s",l:"Audio ring buffer",min:1,max:10,step:0.5,u:"s",d:4},
+  {k:"audio_sample_bytes",l:"Bytes per audio sample",type:"select",opts:[[2,"16-bit"],[4,"32-bit slot"]],d:4},
+  {k:"rtos_app_kb",l:"RTOS heap + stacks + bss",min:40,max:180,step:5,u:"kB",d:90},
+  {k:"ble_stack_kb",l:"BLE stack",min:20,max:80,step:2,u:"kB",d:40},
+  {k:"wifi_enabled",l:"Wi-Fi enabled too",type:"check",d:false},
+  {k:"wifi_stack_kb",l:"Wi-Fi stack",min:30,max:80,step:2,u:"kB",d:50},
+  {k:"dma_buffers_kb",l:"DMA buffers (internal-only)",min:8,max:64,step:2,u:"kB",d:24},
+  {k:"app_scratch_kb",l:"App scratch",min:16,max:160,step:8,u:"kB",d:64},
+ ]},
+ {g:"Inference timing",items:[
+  {k:"model_mmac",l:"MACs per classification",min:5,max:200,step:1,u:"MMAC",d:60},
+  {k:"eff_mmac_per_s",l:"ESP-NN int8 throughput",min:30,max:500,step:5,u:"MMAC/s",d:150},
+  {k:"window_overlap",l:"Window overlap",min:0,max:0.9,step:0.05,u:"",d:0.50},
+ ]},
+ {g:"I2C bus",items:[
+  {k:"i2c_vdd",l:"Bus voltage",min:1.8,max:3.6,step:0.1,u:"V",d:3.3},
+  {k:"i2c_bus_pf",l:"Total bus capacitance",min:30,max:400,step:5,u:"pF",d:150},
+  {k:"i2c_rpu_ohm",l:"Pull-up resistor",min:500,max:12000,step:100,u:"Ohm",d:4700},
+  {k:"i2c_target_mode",l:"Target mode",type:"select",opts:[["standard","Standard 100k"],["fast","Fast 400k"],["fast_plus","Fast+ 1M"]],d:"standard"},
+ ]},
+ {g:"Buzzer driver",items:[
+  {k:"buz_vsupply",l:"Buzzer supply",min:3.0,max:5.0,step:0.1,u:"V",d:3.3},
+  {k:"buz_coil_ohm",l:"Transducer coil resistance",min:6,max:120,step:1,u:"Ohm",d:42},
+  {k:"buz_coil_mh",l:"Coil inductance",min:0.1,max:5,step:0.1,u:"mH",d:1.0},
+  {k:"buz_fet_rdson_ohm",l:"FET Rds(on) @ Vgs=3.3",min:0.03,max:8,step:0.01,u:"Ohm",d:6.0},
+  {k:"buz_duty",l:"PWM duty",min:0.1,max:0.9,step:0.05,u:"",d:0.50},
+ ]},
+ {g:"Charging (BQ24074)",items:[
+  {k:"chg_r_iset_ohm",l:"R_ISET",min:600,max:3000,step:10,u:"Ohm",d:1130},
+  {k:"chg_r_ilim_ohm",l:"R_ILIM",min:600,max:3000,step:10,u:"Ohm",d:1130},
+  {k:"chg_vin_usb",l:"USB input voltage",min:4.5,max:5.25,step:0.05,u:"V",d:5.0},
+  {k:"chg_sys_load_ma",l:"System load while charging",min:0,max:400,step:10,u:"mA",d:150},
+ ]},
+];
+const HIDDEN={buz_diode_vf:K.DIODE_VF};   // fixed extras the model expects
+
+/* ===================================================================
+   BUILD UI
+   =================================================================== */
+const $=s=>document.querySelector(s);
+const form=$("#controls"), results=$("#results");
+const state={};
+const LS="pulmoscan_dash_v1";
+
+function loadSaved(){try{return JSON.parse(localStorage.getItem(LS))||{};}catch(e){return{};}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+
+const saved=loadSaved();
+CONTROLS.forEach((grp,gi)=>{
+  const det=document.createElement("details"); if(gi<2)det.open=true;
+  const sum=document.createElement("summary"); sum.textContent=grp.g; det.appendChild(sum);
+  const box=document.createElement("div"); box.className="ctrls";
+  grp.items.forEach(it=>{
+    const init=(saved[it.k]!==undefined)?saved[it.k]:it.d;
+    state[it.k]=init;
+    const ctl=document.createElement("div"); ctl.className="ctl"+(it.type==="check"?" check":"");
+    if(it.type==="check"){
+      const lab=document.createElement("label");
+      const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=!!init;
+      cb.addEventListener("change",()=>{state[it.k]=cb.checked;render();});
+      lab.appendChild(cb); lab.appendChild(document.createTextNode(" "+it.l));
+      ctl.appendChild(lab);
+    }else if(it.type==="select"){
+      const lab=document.createElement("label"); lab.textContent=it.l; ctl.appendChild(lab);
+      const sel=document.createElement("select");
+      it.opts.forEach(o=>{
+        const val=Array.isArray(o)?o[0]:o, txt=Array.isArray(o)?o[1]:o;
+        const op=document.createElement("option"); op.value=String(val); op.textContent=txt;
+        if(String(val)===String(init))op.selected=true; sel.appendChild(op);
+      });
+      sel.addEventListener("change",()=>{
+        const v=sel.value; state[it.k]=isNaN(+v)?v:+v; render();
+      });
+      ctl.appendChild(sel);
+    }else{
+      const lab=document.createElement("label");
+      const name=document.createElement("span"); name.textContent=it.l;
+      const val=document.createElement("span"); val.className="val";
+      lab.appendChild(name); lab.appendChild(val); ctl.appendChild(lab);
+      const rng=document.createElement("input"); rng.type="range";
+      rng.min=it.min; rng.max=it.max; rng.step=it.step; rng.value=init;
+      const fmtv=v=>{
+        const n=+v; const dec=it.step<1?(it.step<0.02?3:2):0;
+        return n.toFixed(dec)+(it.u?" "+it.u:"");
+      };
+      val.textContent=fmtv(init);
+      rng.addEventListener("input",()=>{state[it.k]=+rng.value; val.textContent=fmtv(rng.value); render();});
+      ctl.appendChild(rng);
+    }
+    box.appendChild(ctl);
+  });
+  det.appendChild(box); form.appendChild(det);
+});
+
+$("#reset").addEventListener("click",()=>{try{localStorage.removeItem(LS);}catch(e){} location.reload();});
+
+/* ===================================================================
+   RENDER
+   =================================================================== */
+const f=(x,d=1)=>Number.isFinite(x)?x.toFixed(d):"&infin;";
+function cell(k,v,cls){return `<div class="cell ${cls||''}"><div class="k">${k}</div><div class="v">${v}</div></div>`;}
+function panel(title,verdict,cells,msg){
+  const p=verdict?`<span class="pill ${verdict.cls}">${verdict.txt}</span>`:"";
+  const m=msg?`<div class="msg ${msg.warn?'warn':''}">${msg.text}</div>`:"";
+  return `<div class="panel"><h2>${title}${p}</h2><div class="grid">${cells.join("")}</div>${m}</div>`;
+}
+function pv(ok){return ok?{cls:"pass",txt:"pass"}:{cls:"fail",txt:"fail"};}
+
+/* static: results of the 5 LTspice benches, cross-checked against this model */
+const XCHECK=[
+ ["Rail V<sub>min</sub>, 470 µF bulk","3.293 V","3.2931 V","&lt;1 mV"],
+ ["Rail droop, 470 µF bulk","7.0 mV","6.89 mV","0.1 mV"],
+ ["Buck drop-out V<sub>bat</sub>","~3.60 V","3.567 V","33 mV"],
+ ["LDO drop-out V<sub>bat</sub>","~3.50 V","3.467 V","33 mV"],
+ ["Mic supply-induced output","&minus;136.0 dBFS","&minus;135.7 dBFS","0.3 dB"],
+ ["Mic margin below floor","45.0 dB","44.7 dB","0.3 dB"],
+ ["Buzzer flyback clamp","4.2 V","4.04&ndash;4.23 V","~0"],
+ ["I²C t<sub>r</sub> @ 4.7 k / 150 pF","597 ns","598 ns","1 ns"],
+ ["I²C t<sub>r</sub> @ 2.2 k / 150 pF","280 ns","280 ns","0 ns"],
+];
+function validationPanel(){
+  const rows=XCHECK.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("");
+  return `<div class="panel validated"><h2>LTspice cross-check <span class="pill pass">5 benches run</span></h2>
+    <table class="xcheck"><thead><tr><th>quantity</th><th>this model</th><th>LTspice</th><th>Δ</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <div class="msg">Every shared quantity agrees within measurement precision. Confirmed at circuit level:
+    the buck-boost is the only topology holding 3.3&nbsp;V across the LiPo range; the 470&nbsp;µF bulk is
+    conservative (even 10&nbsp;µF held 3.273&nbsp;V with the ceramic bank); mic-supply noise sits ~45&nbsp;dB
+    below the mic floor even with a pessimistic PSRR stand-in; the flyback clamp holds at ~4.1&nbsp;V.
+    <b>Buzzer:</b> LTspice measured a 2N7002 on-state drop of ~0.95&nbsp;V into a 16&nbsp;Ω transducer
+    (~0.2&nbsp;V into 100&nbsp;Ω) &mdash; the logic-level-FET change is confirmed. Full write-up:
+    <span class="mono">PulmoScan_RevA_Verification_Report.docx</span>.</div></div>`;
+}
+
+function render(){
+  const p={...state,...HIDDEN};
+  const r=simulate(p);
+  const pw=r.power,rt=r.rail,mc=r.mic,au=r.audio,mm=r.memory,inf=r.inference,ic=r.i2c,bz=r.buzzer,cg=r.charging;
+
+  // verdict bar
+  const fails=[];
+  if(!rt.pass)fails.push("rail"); if(!mc.pass)fails.push("mic-noise"); if(!mc.headroom_ok)fails.push("mic-headroom");
+  if(!mm.internal_ok)fails.push("SRAM"); if(mm.psramUsed&&!mm.psram_ok)fails.push("PSRAM");
+  if(!inf.ok)fails.push("inference"); if(!ic.pass)fails.push("I2C");
+  if(!bz.clamp_ok)fails.push("flyback"); if(!bz.pd_ok)fails.push("buzzer-Pd");
+  if(cg.thermal)fails.push("charger-thermal");
+  const ov=$("#v-overall");
+  ov.textContent=fails.length?("FAIL — "+fails.join(", ")):"ALL MARGINS PASS";
+  ov.style.color=fails.length?"var(--fail)":"var(--pass)";
+  $("#v-runtime").textContent=f(pw.runtime,1)+" h";
+  $("#v-rail").textContent=f(rt.vmin,3)+" V";
+  $("#v-mic").textContent=f(mc.margin_db,0)+" dB";
+  $("#v-sram").textContent=f(mm.internalUsed,0)+"/"+K.SRAM_KB+" kB";
+  $("#v-infer").textContent=f(inf.t_ms,0)+" ms";
+
+  let html="";
+
+  html+=validationPanel();
+
+  html+=panel("Power &amp; run-time",null,[
+    cell("battery","<span class='v small'>"+f(pw.vbat,2)+" V @ "+f(state.batt_soc*100,0)+"%</span>"),
+    cell("duty cap/idle/sleep","<span class='v small'>"+f(state.frac_capture,2)+" / "+f(pw.fracIdle,2)+" / "+f(state.frac_sleep,2)+"</span>"),
+    cell("avg rail current",f(pw.railAvg,1)+" mA"),
+    cell("avg battery current",f(pw.battAvg,1)+" mA"),
+    cell("buck-boost η (capture)",f(pw.effCapture*100,1)+" %"),
+    cell("run-time, duty-cycled",f(pw.runtime,1)+" h"),
+    cell("run-time, 100% capture",f(pw.runtimeCapture,1)+" h"),
+  ]);
+
+  html+=panel("+3V3 rail transient",pv(rt.pass),[
+    cell("worst-case droop",f(rt.droop_mv,0)+" mV"),
+    cell("rail V<sub>min</sub>",f(rt.vmin,3)+" V",rt.pass?"good":"bad"),
+    cell("margin to 3.00 V",f(rt.margin_mv,0)+" mV",rt.pass?"good":"bad"),
+    cell("dominated by",state.esr_total_mohm*1e-3 > state.loop_response_us*1e-6/(state.c_bulk_uf*1e-6) ? "ESR" : "cap + loop"),
+  ],rt.pass?null:{warn:true,text:"Rail dips into the ESP32-S3 brown-out region. Raise C_bulk, lower ESR, or speed up the loop."});
+
+  html+=panel("Microphone supply",mc.pass&&mc.headroom_ok?pv(true):pv(false),[
+    cell("LDO headroom / dropout",f(mc.headroom_mv,0)+" / "+f(mc.dropout_mv,0)+" mV",mc.headroom_ok?"good":"bad"),
+    cell("LDO dissipation / T<sub>j</sub>",f(mc.pd_mw,1)+" mW / "+f(mc.tj,0)+" C",mc.tj_ok?"":"bad"),
+    cell("ripple at mic pin",f(mc.ripple_uvpp,1)+" uVpp"),
+    cell("supply-induced output",f(mc.outDbfs,1)+" dBFS"),
+    cell("mic noise floor",f(mc.floorDbfs,0)+" dBFS"),
+    cell("margin below floor",f(mc.margin_db,1)+" dB",mc.pass?"good":"bad"),
+  ],mc.headroom_ok?null:{warn:true,text:"LDO has less input headroom than its dropout at this load — raise the mic-rail voltage or lower the load."});
+
+  html+=panel("Audio / DSP pipeline",au.crackleOK?null:{cls:"note",txt:"note"},[
+    cell("frame period",f(au.frame_ms,2)+" ms"),
+    cell("analysis window",state.n_frames+" f = "+f(au.windowS,3)+" s"),
+    cell("cycle coverage",f(au.coverage_pct,1)+" %",au.coverage_pct>85?"good":(au.coverage_pct<60?"bad":"")),
+    cell("ref: 63f / 192f",f(au.cov63,0)+"% / "+f(au.cov192,0)+"%"),
+    cell("STFT window",f(au.stftWinMs,1)+" ms"),
+    cell("STFT bin",f(au.stftFreqHz,2)+" Hz"),
+  ],au.crackleOK?null:{warn:true,text:"STFT window ("+f(au.stftWinMs,0)+" ms) is longer than a crackle (5–100 ms) — poor time localization of transients. Consider a shorter n_fft as a second view (Brief §5.3)."});
+
+  html+=panel("Memory (ESP32-S3)",pv(mm.internal_ok&&(!mm.psramUsed||mm.psram_ok)),[
+    cell("audio ring buffer",f(mm.ringKb,0)+" kB"),
+    cell("mel feature buffer",f(mm.melKb,1)+" kB"),
+    cell("internal SRAM used",f(mm.internalUsed,0)+" / "+K.SRAM_KB+" kB",mm.internal_ok?"good":"bad"),
+    cell("PSRAM used",state.use_psram?(f(mm.psramUsed,0)+" / "+K.PSRAM_KB+" kB"):"—",state.use_psram&&mm.psram_ok?"good":""),
+    cell("same design w/o PSRAM",f(mm.withoutPsram,0)+" kB → 512",mm.fitsWithoutPsram?"good":"bad"),
+    cell("Brief §8 result",mm.fitsWithoutPsram?"fits":"overflow",mm.fitsWithoutPsram?"good":"bad"),
+  ],mm.fitsWithoutPsram?null:{text:"Without PSRAM the model + arena + buffers overflow the 512 kB internal SRAM — this is exactly the Brief §8 blocker the N16R8 resolves."});
+
+  html+=panel("Inference timing",pv(inf.ok),[
+    cell("time per classification",f(inf.t_ms,0)+" ms",inf.ok?"good":"bad"),
+    cell("real-time window",f(inf.windowPeriod,2)+" s"),
+    cell("duty of real-time budget",f(inf.duty*100,0)+" %",inf.ok?"good":"bad"),
+    cell("energy per classification",f(inf.energy_mj,0)+" mJ"),
+  ],inf.ok?null:{warn:true,text:"Inference does not finish within one window period — raise throughput, shrink the model, or reduce overlap."});
+
+  html+=panel("I2C bus",pv(ic.pass),[
+    cell("rise time (0.3→0.7 Vdd)",f(ic.tr,0)+" ns",ic.tr<=ic.trMax?"good":"bad"),
+    cell("spec limit ("+state.i2c_target_mode+")",f(ic.trMax,0)+" ns"),
+    cell("valid pull-up window",f(ic.rpMin,0)+" – "+f(ic.rpMax,0)+" Ω",ic.inWindow?"good":"bad"),
+    cell("driver sink current",f(ic.iSink,2)+" mA"),
+  ],ic.pass?null:{warn:true,text:"Outside the I2C rise-time / pull-up window for "+state.i2c_target_mode+" mode. Move R_pu inside "+f(ic.rpMin,0)+"–"+f(ic.rpMax,0)+" Ω or drop to a slower bus mode."});
+
+  html+=panel("Buzzer driver",pv(bz.clamp_ok&&bz.pd_ok),[
+    cell("coil current",f(bz.i_ma,0)+" mA"),
+    cell("FET on-state drop",f(bz.vOn,2)+" V ("+f(bz.vOn/state.buz_vsupply*100,0)+"%)",bz.vOn<0.1*state.buz_vsupply?"good":"bad"),
+    cell("FET dissipation",f(bz.pd_mw,0)+" mW",bz.pd_ok?"good":"bad"),
+    cell("flyback clamp",f(bz.flyback,1)+" V",bz.clamp_ok?"good":"bad"),
+  ],bz.recLogic?{warn:true,text:"At this coil the 2N7002 wastes too much — fit a logic-level FET (DMG2302U / AO3400, Rds(on) ~ 40 mΩ). Set the Rds(on) slider to ~0.05 to see the effect. LTspice confirmed this: ~0.95 V on-state drop into a 16 Ω transducer, ~0.2 V into 100 Ω; flyback clamp held at 4.0–4.2 V and FET dissipation stayed under 80 mW."}:null);
+
+  html+=panel("Charging (BQ24074)",pv(!cg.thermal&&cg.input_ok),[
+    cell("set charge current",f(cg.iSet,2)+" A"),
+    cell("input current limit",f(cg.iIlim,2)+" A"),
+    cell("effective charge current",f(cg.iEff,2)+" A"+(cg.shared?" (shared)":"")),
+    cell("charge time (approx)",f(cg.time_h,1)+" h"),
+    cell("charger dissipation",f(cg.pd,2)+" W"),
+    cell("charger T<sub>j</sub>",f(cg.tj,0)+" C",cg.thermal?"bad":"good"),
+  ],cg.thermal?{warn:true,text:"Charger junction over 125 C — it will thermally fold back charge current. Lower the set current or improve the copper pour."}:null);
+
+  // charts
+  html+=`<div class="charts">
+    <div class="chart"><h3>Run-time vs capture duty</h3><canvas id="c1"></canvas></div>
+    <div class="chart"><h3>Cycle coverage vs window frames</h3><canvas id="c2"></canvas></div>
+    <div class="chart"><h3>Memory: internal SRAM vs PSRAM</h3><canvas id="c3"></canvas></div>
+  </div>`;
+
+  results.innerHTML=html;
+  drawCharts(p);
+  save();
+}
+
+/* ===================================================================
+   CHARTS  (canvas 2d, theme-aware)
+   =================================================================== */
+function themeColor(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()||v;}
+function setup(cv){
+  const dpr=window.devicePixelRatio||1;
+  const w=cv.clientWidth||320, h=cv.clientHeight||170;
+  cv.width=w*dpr; cv.height=h*dpr;
+  const ctx=cv.getContext("2d"); ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,w,h);
+  return {ctx,w,h};
+}
+function axes(ctx,w,h,pad,xr,yr,xlab,ylab){
+  const col=themeColor("--muted"), rule=themeColor("--rule");
+  ctx.strokeStyle=rule; ctx.fillStyle=col; ctx.lineWidth=1;
+  ctx.font='10px "IBM Plex Mono", monospace';
+  ctx.beginPath(); ctx.moveTo(pad.l,pad.t); ctx.lineTo(pad.l,h-pad.b); ctx.lineTo(w-pad.r,h-pad.b); ctx.stroke();
+  ctx.textAlign="center"; ctx.fillText(xr[0].toFixed(xr[0]<1?1:0),pad.l,h-pad.b+12);
+  ctx.fillText(xr[1].toFixed(xr[1]<1?1:0),w-pad.r,h-pad.b+12);
+  ctx.fillText(xlab,(pad.l+w-pad.r)/2,h-2);
+  ctx.textAlign="right";
+  ctx.fillText(yr[1].toFixed(0),pad.l-4,pad.t+4);
+  ctx.fillText(yr[0].toFixed(0),pad.l-4,h-pad.b);
+  ctx.save(); ctx.translate(9,(pad.t+h-pad.b)/2); ctx.rotate(-Math.PI/2);
+  ctx.textAlign="center"; ctx.fillText(ylab,0,0); ctx.restore();
+}
+function plotLine(ctx,pts,xr,yr,pad,w,h,color,dash){
+  ctx.strokeStyle=color; ctx.lineWidth=1.8; ctx.setLineDash(dash||[]);
+  ctx.beginPath();
+  pts.forEach(([x,y],i)=>{
+    const px=pad.l+(x-xr[0])/(xr[1]-xr[0])*(w-pad.l-pad.r);
+    const py=(h-pad.b)-(y-yr[0])/(yr[1]-yr[0])*(h-pad.t-pad.b);
+    i?ctx.lineTo(px,py):ctx.moveTo(px,py);
+  });
+  ctx.stroke(); ctx.setLineDash([]);
+}
+function vline(ctx,x,xr,pad,w,h,color){
+  const px=pad.l+(x-xr[0])/(xr[1]-xr[0])*(w-pad.l-pad.r);
+  ctx.strokeStyle=color; ctx.setLineDash([4,3]); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(px,pad.t); ctx.lineTo(px,h-pad.b); ctx.stroke(); ctx.setLineDash([]);
+}
+
+function drawCharts(p){
+  const pad={l:38,r:10,t:10,b:22};
+  // 1. runtime vs capture duty
+  (()=>{
+    const cv=$("#c1"); if(!cv)return; const {ctx,w,h}=setup(cv);
+    const pts=[]; let ymax=0;
+    for(let d=0;d<=1.001;d+=0.02){
+      const q={...p,frac_capture:d,frac_sleep:0};
+      const rt=powerBudget(q).runtime; pts.push([d*100,rt]); ymax=Math.max(ymax,rt);
+    }
+    ymax=Math.ceil(ymax/5)*5||10;
+    axes(ctx,w,h,pad,[0,100],[0,ymax],"capture time [%]","run-time [h]");
+    plotLine(ctx,pts,[0,100],[0,ymax],pad,w,h,themeColor("--c1"));
+    vline(ctx,p.frac_capture*100,[0,100],pad,w,h,themeColor("--muted"));
+  })();
+  // 2. coverage vs frames
+  (()=>{
+    const cv=$("#c2"); if(!cv)return; const {ctx,w,h}=setup(cv);
+    const pts=[];
+    for(let fr=32;fr<=320;fr+=4){
+      pts.push([fr,Math.min(1,fr*p.hop/p.fs_hz/p.cycle_len_s)*100]);
+    }
+    axes(ctx,w,h,pad,[32,320],[0,100],"window [frames]","coverage [%]");
+    plotLine(ctx,pts,[32,320],[0,100],pad,w,h,themeColor("--c1"));
+    vline(ctx,63,[32,320],pad,w,h,themeColor("--fail"));
+    vline(ctx,192,[32,320],pad,w,h,themeColor("--pass"));
+    vline(ctx,p.n_frames,[32,320],pad,w,h,themeColor("--muted"));
+  })();
+  // 3. memory bars
+  (()=>{
+    const cv=$("#c3"); if(!cv)return; const {ctx,w,h}=setup(cv);
+    const mm=memoryBudget(p);
+    const bars=[["int SRAM",mm.internalUsed,K.SRAM_KB],["PSRAM",mm.psramUsed,K.PSRAM_KB],["no-PSRAM",mm.withoutPsram,K.SRAM_KB]];
+    const ymax=K.PSRAM_KB;
+    const logmax=Math.log10(ymax);
+    ctx.font='10px "IBM Plex Mono", monospace';
+    const bw=(w-pad.l-pad.r)/bars.length;
+    bars.forEach((b,i)=>{
+      const x=pad.l+i*bw;
+      const used=Math.max(b[1],1), cap=b[2];
+      const yh=v=>Math.log10(Math.max(v,1))/logmax*(h-pad.t-pad.b);
+      ctx.fillStyle=b[1]>b[2]?themeColor("--fail"):themeColor("--c1");
+      ctx.fillRect(x+bw*0.12,(h-pad.b)-yh(used),bw*0.34,yh(used));
+      ctx.fillStyle=themeColor("--muted");
+      ctx.fillRect(x+bw*0.52,(h-pad.b)-yh(cap),bw*0.34,yh(cap));
+      ctx.fillStyle=themeColor("--muted"); ctx.textAlign="center";
+      ctx.fillText(b[0],x+bw/2,h-6);
+      ctx.fillStyle=themeColor("--text");
+      ctx.fillText(Math.round(b[1])+"",x+bw*0.29,(h-pad.b)-yh(used)-3);
+    });
+    ctx.strokeStyle=themeColor("--rule"); ctx.beginPath();
+    ctx.moveTo(pad.l,h-pad.b); ctx.lineTo(w-pad.r,h-pad.b); ctx.stroke();
+    ctx.fillStyle=themeColor("--muted"); ctx.textAlign="left";
+    ctx.fillText("used",pad.l,pad.t+2); ctx.fillText("| capacity (log kB)",pad.l+26,pad.t+2);
+  })();
+}
+
+let raf=0;
+const rerender=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(render);};
+window.addEventListener("resize",rerender);
+render();
+</script>

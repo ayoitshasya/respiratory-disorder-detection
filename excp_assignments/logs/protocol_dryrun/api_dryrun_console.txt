@@ -1,0 +1,7 @@
+$ python t10_api_test.py --inprocess --repeats 5   (real respiratory-dashboard/backend/app.py, Flask test client, no weights file present)
+health: 200 {"diagnosis_classes": ["Healthy", "COPD", "URTI", "Bronchiectasis", "Pneumonia", "Bronchiolitis", "Other"], "model_path": "highres_best.keras", "model_ready": false, "sou
+valid wav: status [200, 200, 200, 200, 200]  p50=0.003 s  p95=0.149 s  keys: ['message', 'model_pending', 'success']
+no file        -> 200 {'message': "Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py.", 'model_pending': True, 'success': True}
+mp3 file       -> 200 {'message': "Model file 'highres_best.keras' not found. Place the .keras file in the same directory as app.py.", 'model_pending': True, 'success': True}
+visualize .txt -> 400 {'error': 'Invalid file — only .wav files accepted'}
+leftover files in uploads/: 0

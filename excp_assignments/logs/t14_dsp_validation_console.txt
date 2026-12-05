@@ -1,0 +1,26 @@
+Butterworth gain (filtfilt, 4th order, 100-2000 Hz):
+     50 Hz :  -50.74 dB
+    100 Hz :   -6.02 dB
+    300 Hz :   -0.00 dB
+   1000 Hz :   -0.01 dB
+   2000 Hz :   -6.02 dB
+   5000 Hz :  -92.38 dB
+Band energy change on the synthetic cycle:
+  band <100 Hz (heart/hum)   :  -47.20 dB
+  band 100-2000 Hz (lung)    :   -0.01 dB
+  band >2 kHz (equipment)    :  -32.42 dB
+mel shape (128, 170)  mean 0.000  std 1.000  (PC time 15 ms)
+frame period 16.0 ms; 63 frames = 1.008 s; 192 frames = 3.072 s
+true crackles: 8 (t = 1.50..2.50 s)
+  inside 63-frame window : truth 0, detected 0   (cycle coverage 37%)
+  inside 192-frame window: truth 8, detected 2   (cycle coverage 100%)
+short-window STFT (n_fft 512 = 32 ms): 5/8 true crackles matched (long 2048-pt window: 2/8)
+
+Saved val confusion matrix (n=799):
+[[264  54 156  32]
+ [ 75  42  78   9]
+ [ 13   3  39   5]
+ [  7   1   9  12]]
+macro one-vs-rest balanced accuracy : 62.26%
+official ICBHI  Sp=52.17%  Se(class-correct)=31.74%  score=41.96%   |  Se(any-abnormal)=67.58% score=59.88%
+all-Normal predictor: macro 50.0% official 50.0%

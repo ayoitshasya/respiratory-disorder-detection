@@ -1,0 +1,7 @@
+$ python import_sd.py --sd-dir E:\ --url http://localhost:5000
+S0001: imported as session 1 (3 windows, 3 predictions)
+S0002: imported as session 2 (3 windows, 3 predictions)
+S0003: imported as session 3 (3 windows, 3 predictions)
+S0004: imported as session 4 (3 windows, 0 predictions)
+S0005: imported as session 5 (3 windows, 0 predictions)
+5 imported, 0 left in sync.idx

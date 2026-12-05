@@ -1,0 +1,12 @@
+$ python device_sim.py --scenario noisy --subject SUBJ-022
+[button] CAP pressed (30 ms debounce) - session S0005, subject SUBJ-022
+[state]  CAPTURE  RGB cyan (recording)
+[sensor] MAX30102 -> SpO2 97 %  HR 72 bpm (rc 0);  LSM6DSO motion_ok=True;  battery 72 %
+[audio]  I2S capture started (16 kHz, 100 ms warm-up discarded)
+[state]  CAPTURE  - hint: press firmly, keep still (RGB blue blink)
+[state]  CAPTURE  - hint: press firmly, keep still (RGB blue blink)
+[state]  CAPTURE  - hint: press firmly, keep still (RGB blue blink)
+[audio]  I2S capture stopped after 6.144 s
+[sd]     wrote D:\pulmoscan_tools\tmp\t31_run\sd_card\S0005\rec.wav (196652 bytes) and meta.json (529 bytes); sync.idx updated
+[result] S0005  INVALID (conf 0.00)  RGB white + 2 short beeps
+[core]   pulmo_run_session returned 0 in 0.00 s: status INVALID, windows valid/failed/total 0/3/3

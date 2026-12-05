@@ -1,0 +1,5 @@
+true class \ predicted,Normal,Crackle,Wheeze,Both,support,recall [%]
+Normal,264,54,156,32,506,52.17
+Crackle,75,42,78,9,204,20.59
+Wheeze,13,3,39,5,60,65.00
+Both,7,1,9,12,29,41.38

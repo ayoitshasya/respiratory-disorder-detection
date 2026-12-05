@@ -1,0 +1,35 @@
+* PulmoScan Rev A  --  Test 02  --  Low-battery: buck-boost vs buck vs LDO
+* -----------------------------------------------------------------------------
+* Purpose : show why the 3V3 supply must be a BUCK-BOOST. Sweep the battery
+*           voltage across the full 1S LiPo range (4.2 V down to 3.0 V cut-off)
+*           and plot the 3V3 output that each topology would produce.
+*
+* Model   : behavioural. Each regulator is an ideal 3.3 V source that "drops
+*           out" once its input falls below the minimum it needs:
+*             buck-boost : works down to ~2.6 V
+*             buck       : needs Vin > Vout + ~0.30 V  -> 3.60 V
+*             LDO        : needs Vin > Vout + ~0.20 V  -> 3.50 V
+*
+* Tie-in  : review point 5 / the Rev A "buck-boost holds 3.3 V to the 3.0 V
+*           LiPo floor" claim on the diagram.
+* -----------------------------------------------------------------------------
+
+.param Iload = 0.15        ; representative average rail current [A]
+
+Vbat vbat 0 3.7
+
+Bbb  bb 0 V = (V(vbat) > 2.60) ? 3.3 : 0.90*V(vbat)
+Bbk  bk 0 V = (V(vbat) > 3.60) ? 3.3 : (V(vbat) - 0.30)
+Bldo ld 0 V = (V(vbat) > 3.50) ? 3.3 : (V(vbat) - 0.20)
+
+Rbb  bb 0 {3.3/Iload}
+Rbk  bk 0 {3.3/Iload}
+Rld  ld 0 {3.3/Iload}
+
+.dc Vbat 3.0 4.3 0.01
+
+* battery voltage at which each topology leaves +/-1% regulation
+.meas dc Vbat_buck_out  FIND V(vbat) WHEN V(bk)=3.267
+.meas dc Vbat_ldo_out   FIND V(vbat) WHEN V(ld)=3.267
+
+.end

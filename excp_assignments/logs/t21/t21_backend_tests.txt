@@ -1,0 +1,35 @@
+test_1_full_cycle (test_sessions.ApiTests.test_1_full_cycle) ... C:\Python313\Lib\unittest\case.py:606: ResourceWarning: unclosed file <_io.BufferedReader name='D:\\pulmoscan_tools\\tmp\\tmpo5g8af51\\sessions/S0001_b1c0149e.wav'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_2_error_responses (test_sessions.ApiTests.test_2_error_responses) ... ok
+test_3_meta_as_form_field (test_sessions.ApiTests.test_3_meta_as_form_field) ... ok
+test_meta_written_by_c_code_is_accepted (test_sessions.FirmwareContractTest.test_meta_written_by_c_code_is_accepted) ... ok
+test_duplicate_recording_rejected_and_nothing_added (test_sessions.StoreTests.test_duplicate_recording_rejected_and_nothing_added) ... ok
+test_failed_window_has_no_prediction_but_is_stored (test_sessions.StoreTests.test_failed_window_has_no_prediction_but_is_stored) ... ok
+test_ingest_valid_creates_all_rows (test_sessions.StoreTests.test_ingest_valid_creates_all_rows) ... ok
+test_invalid_session_without_window_predictions (test_sessions.StoreTests.test_invalid_session_without_window_predictions) ... ok
+test_label_validation_and_view (test_sessions.StoreTests.test_label_validation_and_view) ... ok
+test_list_filters_and_order (test_sessions.StoreTests.test_list_filters_and_order) ... ok
+test_meta_validation_messages_name_the_field (test_sessions.StoreTests.test_meta_validation_messages_name_the_field) ... ok
+test_model_registry (test_sessions.StoreTests.test_model_registry) ... ok
+test_prediction_without_quality_ok_is_inconsistent (test_sessions.StoreTests.test_prediction_without_quality_ok_is_inconsistent) ... ok
+test_threshold_weights_applied_like_device (test_sessions.StoreTests.test_threshold_weights_applied_like_device) ... ok
+test_truncated_wav_rejected (test_sessions.StoreTests.test_truncated_wav_rejected) ... ok
+test_wrong_sample_rate_and_stereo_rejected (test_sessions.StoreTests.test_wrong_sample_rate_and_stereo_rejected) ... ok
+test_bad_requests_are_400_on_both_endpoints (test_upload_validation.UploadValidation.test_bad_requests_are_400_on_both_endpoints) ... ok
+test_oversize_upload_is_413_json (test_upload_validation.UploadValidation.test_oversize_upload_is_413_json) ... ok
+test_same_file_name_in_parallel_does_not_collide (test_upload_validation.UploadValidation.test_same_file_name_in_parallel_does_not_collide) ... C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\yaml\scanner.py:35: ResourceWarning: unclosed file <_io.FileIO name='D:\\pulmoscan_tools\\tmp\\tmpjzkei1db' mode='rb+' closefd=True>
+  class SimpleKey:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\rawread.py:16: DeprecationWarning: aifc was removed in Python 3.13. Please be aware that you are currently NOT using standard 'aifc', but instead a separately installed 'standard-aifc'.
+  import aifc
+C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\rawread.py:19: DeprecationWarning: sunau was removed in Python 3.13. Please be aware that you are currently NOT using standard 'sunau', but instead a separately installed 'standard-sunau'.
+  import sunau
+ok
+test_valid_wav_is_not_rejected (test_upload_validation.UploadValidation.test_valid_wav_is_not_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 10.592s
+
+OK

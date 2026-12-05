@@ -1,0 +1,84 @@
+Circuit: * PulmoScan Rev A -- Test 04 -- Buzzer low-side driver (2N7002 + flyback)
+
+Direct Newton iteration for .op point succeeded.
+.step rcoil=8
+.step rcoil=16
+.step rcoil=32
+.step rcoil=100
+
+
+Measurement: icoil_avg
+  step	AVG(i(lc))	FROM	TO
+     1	0.0987867	0.001	0.003
+     2	0.0639406	0.001	0.003
+     3	0.0384708	0.001	0.003
+     4	0.0144998	0.001	0.003
+
+Measurement: icoil_pk
+  step	MAX(i(lc))	FROM	TO
+     1	0.207033	0	0.003
+     2	0.142194	0	0.003
+     3	0.0849559	0	0.003
+     4	0.0309098	0	0.003
+
+Measurement: vds_on
+  step	MIN(v(d))	FROM	TO
+     1	6.70585e-05	0.001	0.003
+     2	0.00019628	0.001	0.003
+     3	0.000113064	0.001	0.003
+     4	0.000129599	0.001	0.003
+
+Measurement: vds_spike
+  step	MAX(v(d))	FROM	TO
+     1	4.22579	0	0.003
+     2	4.17031	0	0.003
+     3	4.11328	0	0.003
+     4	4.03627	0	0.003
+
+Measurement: pfet
+  step	AVG(v(d)*id(m1))	FROM	TO
+     1	0.0790973	0.001	0.003
+     2	0.0435011	0.001	0.003
+     3	0.0182761	0.001	0.003
+     4	0.00283971	0.001	0.003
+
+Measurement: idiode_pk
+  step	MAX(i(d1))	FROM	TO
+     1	0.206999	0	0.003
+     2	0.142121	0	0.003
+     3	0.0849296	0	0.003
+     4	0.0308839	0	0.003
+
+Measurement: vds_on_end
+  step	v(d)	at
+     1	1.44095	0.0024072
+     2	0.977769	0.0024072
+     3	0.578857	0.0024072
+     4	0.20899	0.0024072
+
+Measurement: id_on_end
+  step	id(m1)	at
+     1	0.206976	0.0024072
+     2	0.142178	0.0024072
+     3	0.0849547	0.0024072
+     4	0.0309098	0.0024072
+
+
+Date: Fri Oct  9 22:31:00 2026
+Total elapsed time: 4.206 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 189966
+traniter = 189959
+tranpoints = 90636
+accept = 75535
+rejected = 15101
+matrix size = 10
+fillins = 0
+solver = Normal
+Avg thread counts: 1.0/1.0/1.0/1.0
+Matrix Compiler1: 462 bytes object code size  0.4/0.3/[0.2]
+Matrix Compiler2: 740 bytes object code size  0.3/0.5/[0.2]
+

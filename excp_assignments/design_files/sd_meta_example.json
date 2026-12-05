@@ -1,0 +1,42 @@
+{
+ "schema": 1,
+ "session": "S0001",
+ "ts": "2026-10-09T10:15:42Z",
+ "device_id": "PS-0001",
+ "hw_rev": "A.1",
+ "fw": "0.1.0",
+ "model": "L1-0.1",
+ "subject_code": "SUBJ-017",
+ "battery_pct": 81,
+ "spo2": 97,
+ "hr": 74,
+ "resp_rate": 16,
+ "motion_ok": true,
+ "windows": [
+  {
+   "idx": 0,
+   "t0_ms": 0,
+   "rms_dbfs": -38.2,
+   "clip_pct": 0.0,
+   "q_ok": true,
+   "p": [
+    0.62,
+    0.21,
+    0.12,
+    0.05
+   ],
+   "pd": [
+    0.1,
+    0.5,
+    0.1,
+    0.05,
+    0.1,
+    0.05,
+    0.1
+   ]
+  }
+ ],
+ "class": "Normal",
+ "conf": 0.58,
+ "label": null
+}

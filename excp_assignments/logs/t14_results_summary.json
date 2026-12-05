@@ -1,0 +1,62 @@
+{
+ "ltspice_files_rerun": [
+  "01_psu_rail_transient.cir",
+  "02_lowbatt_dc_sweep.cir",
+  "03_mic_ldo_psrr.cir",
+  "04_buzzer_driver.cir",
+  "04b_buzzer_driver_RevA1_logiclevel.cir",
+  "05_i2c_pullup_risetime.cir"
+ ],
+ "model": {
+  "A  63f  (Sem6 reference)": {
+   "tag": "A  63f  (Sem6 reference)",
+   "frames": 63,
+   "params": 522763,
+   "mmac": 107.443584,
+   "tflite_int8_kb": 534.4296875,
+   "arena_peak_kb": 314.0,
+   "arena_layer": "max_pooling2d",
+   "host_ms": 4.135499999392778
+  },
+  "B 192f  (Rev A, adopted)": {
+   "tag": "B 192f  (Rev A, adopted)",
+   "frames": 192,
+   "params": 522763,
+   "mmac": 346.948992,
+   "tflite_int8_kb": 534.5078125,
+   "arena_peak_kb": 960.0,
+   "arena_layer": "max_pooling2d_3",
+   "host_ms": 15.959399985149503
+  },
+  "L1 192f width x0.5": {
+   "tag": "L1 192f width x0.5",
+   "frames": 192,
+   "params": 131851,
+   "mmac": 88.507072,
+   "tflite_int8_kb": 144.3828125,
+   "arena_peak_kb": 480.0,
+   "arena_layer": "max_pooling2d_6",
+   "host_ms": 4.7688999911770225
+  },
+  "L2 192f width x0.5, separable conv": {
+   "tag": "L2 192f width x0.5, separable conv",
+   "frames": 192,
+   "params": 46843,
+   "mmac": 14.557888,
+   "tflite_int8_kb": 65.484375,
+   "arena_peak_kb": 480.0,
+   "arena_layer": "max_pooling2d_9",
+   "host_ms": 2.7500000142026693
+  },
+  "L3 192f width x0.25": {
+   "tag": "L3 192f width x0.25",
+   "frames": 192,
+   "params": 33547,
+   "mmac": 23.01168,
+   "tflite_int8_kb": 44.1953125,
+   "arena_peak_kb": 240.0,
+   "arena_layer": "max_pooling2d_12",
+   "host_ms": 2.0520999969448894
+  }
+ }
+}

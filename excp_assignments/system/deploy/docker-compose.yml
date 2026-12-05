@@ -1,0 +1,15 @@
+# docker compose -f excp_assignments/system/deploy/docker-compose.yml up -d --build      (run from the repository root)
+services:
+  pulmoscan:
+    build:
+      context: ../../..
+      dockerfile: excp_assignments/system/deploy/Dockerfile
+    image: pulmoscan:0.1
+    ports:
+      - "5000:5000"
+    volumes:
+      - pulmoscan-data:/data
+      # - ./highres_best.keras:/app/backend/highres_best.keras:ro      # enable server-side prediction once weights exist
+    restart: unless-stopped
+volumes:
+  pulmoscan-data:

@@ -1,0 +1,84 @@
+Circuit: * PulmoScan Rev A -- Test 04b -- Rev A.1 buzzer driver (logic-level AO3400-class FET + flyback)
+
+Direct Newton iteration for .op point succeeded.
+.step rcoil=8
+.step rcoil=16
+.step rcoil=32
+.step rcoil=100
+
+
+Measurement: icoil_avg
+  step	AVG(i(lc))	FROM	TO
+     1	0.147638	0.001	0.003
+     2	0.0838976	0.001	0.003
+     3	0.0453951	0.001	0.003
+     4	0.0154263	0.001	0.003
+
+Measurement: icoil_pk
+  step	MAX(i(lc))	FROM	TO
+     1	0.317663	0	0.003
+     2	0.195087	0	0.003
+     3	0.102689	0	0.003
+     4	0.0329832	0	0.003
+
+Measurement: vds_on
+  step	MIN(v(d))	FROM	TO
+     1	-1.45369e-05	0.001	0.003
+     2	2.05594e-06	0.001	0.003
+     3	5.72969e-06	0.001	0.003
+     4	3.72998e-06	0.001	0.003
+
+Measurement: vds_spike
+  step	MAX(v(d))	FROM	TO
+     1	4.31094	0	0.003
+     2	4.21593	0	0.003
+     3	4.13225	0	0.003
+     4	4.04034	0	0.003
+
+Measurement: pfet
+  step	AVG(v(d)*id(m1))	FROM	TO
+     1	0.00110104	0.001	0.003
+     2	0.000526294	0.001	0.003
+     3	0.000187504	0.001	0.003
+     4	2.4526e-05	0.001	0.003
+
+Measurement: idiode_pk
+  step	MAX(i(d1))	FROM	TO
+     1	0.317574	0	0.003
+     2	0.194992	0	0.003
+     3	0.102595	0	0.003
+     4	0.0328852	0	0.003
+
+Measurement: vds_on_end
+  step	v(d)	at
+     1	0.0158942	0.0024072
+     2	0.00975667	0.0024072
+     3	0.00513314	0.0024072
+     4	0.00164782	0.0024072
+
+Measurement: id_on_end
+  step	id(m1)	at
+     1	0.317381	0.0024072
+     2	0.195026	0.0024072
+     3	0.102686	0.0024072
+     4	0.0329832	0.0024072
+
+
+Date: Fri Oct  9 22:31:04 2026
+Total elapsed time: 3.262 seconds.
+
+tnom = 27
+temp = 27
+method = modified trap
+totiter = 125617
+traniter = 125610
+tranpoints = 62130
+accept = 61407
+rejected = 723
+matrix size = 10
+fillins = 0
+solver = Normal
+Avg thread counts: 1.0/1.1/1.1/1.0
+Matrix Compiler1: 462 bytes object code size  0.5/0.4/[0.3]
+Matrix Compiler2: 740 bytes object code size  0.3/0.6/[0.2]
+

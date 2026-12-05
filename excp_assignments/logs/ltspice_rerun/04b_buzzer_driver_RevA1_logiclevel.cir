@@ -1,0 +1,57 @@
+* PulmoScan Rev A  --  Test 04b -- Rev A.1 buzzer driver (logic-level AO3400-class FET + flyback)
+* -----------------------------------------------------------------------------
+* Purpose : verify the alert-buzzer stage:
+*             - gate drive from a 3.3 V GPIO through 100 ohm
+*             - coil current and the voltage lost across the FET (Vds_on)
+*             - turn-off inductive spike, clamped by the 1N4148 flyback diode
+*             - FET power dissipation vs the 2N7002 SOT-23 limit (~200 mW)
+*
+* Result you are looking for: with a hungry coil the 2N7002 drops too much
+* voltage and runs hot -> switch to a logic-level FET (DMG2302 / AO3400).
+*
+* Tie-in  : review point 11 (base pull-down / boot glitch -> MOSFET stage).
+* -----------------------------------------------------------------------------
+
+.param Vsup  = 3.3
+.param Rcoil = 16          ; SWEPT below - magnetic transducer coil resistance
+.param Lcoil = 1m          ; coil inductance
+.param Fpwm  = 2700        ; drive frequency = buzzer resonance [Hz]
+
+Vsup vs 0 {Vsup}
+Rc   vs nm  {Rcoil}
+Lc   nm d   {Lcoil}
+D1   d  vs  Dfly           ; flyback: anode=drain, cathode=+Vsup
+M1   d  g 0 0 MNLL
+Rg   g  pwm 100
+Cgs  g  0  630p        ; AO3400-class Ciss ~ 630 pF
+Rpd  g  0  100k            ; gate pull-down: FET stays OFF while GPIO is hi-Z
+Vpwm pwm 0 PULSE(0 {Vsup} 0 60n 60n {0.5/Fpwm} {1/Fpwm})
+
+* --- self-contained models (or replace MN7002 with the LTspice built-in 2N7002) ---
+.model MN7002 NMOS(level=1 Vto=1.6 Kp=0.35 Rd=5 Rs=0.05 Lambda=0.01 Cgso=1n Cgdo=0.35n Cbd=12p)
+* Rev A.1 logic-level FET: Vto~1.0 V, Kp chosen so Rds(on) ~ 40 mOhm at Vgs = 3.3 V (AO3400 class: 33 mOhm @4.5 V, 48 mOhm @2.5 V)
+.model MNLL NMOS(level=1 Vto=1.0 Kp=10.9 Rd=5m Rs=5m Lambda=0.01 Cgso=300p Cgdo=60p Cbd=90p)
+.model Dfly   D(Is=2.5n Rs=0.6 N=1.7 Cjo=4p Bv=100 Tt=6n)
+
+.tran 0 3m 0 50n
+
+.meas tran Icoil_avg AVG I(Lc)          FROM 1m TO 3m
+.meas tran Icoil_pk  MAX I(Lc)
+* on-state drop = the LOWEST drain voltage once the coil current has settled.
+* (AVG V(d) would report the period average - ~2 V - because the drain sits at
+*  +Vsup for the whole OFF half. Use MIN, not AVG, for the on-state drop.)
+.meas tran Vds_on    MIN V(d)            FROM 1m TO 3m
+.meas tran Vds_spike MAX V(d)
+.meas tran Pfet      AVG (V(d)*Id(M1))   FROM 1m TO 3m
+.meas tran Idiode_pk MAX I(D1)
+
+* 8 ohm = greedy transducer, 100 ohm = tiny buzzer
+.step param Rcoil list 8 16 32 100
+
+* ---- added in Task 14 re-run: true on-state drop = V(d) sampled at the END of an ON half-cycle ----
+* (MIN V(d) above is NOT the on-state drop: it returns ~0 V at the instant the FET turns on with the
+*  coil current near zero.)  Period = 370.37 us; cycle 7 starts 2.2222 ms; ON ends at 2.2222+0.1852 = 2.4074 ms.
+.meas tran Vds_on_end FIND V(d)   AT=2.4072m
+.meas tran Id_on_end  FIND Id(M1) AT=2.4072m
+
+.end

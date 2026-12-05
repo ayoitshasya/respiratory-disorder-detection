@@ -1,0 +1,115 @@
+openapi: 3.0.3
+info:
+  title: PulmoScan API
+  version: "1.1-draft"
+  description: >
+    /api/predict, /api/visualize and /api/health are IMPLEMENTED (respiratory-dashboard/backend/app.py).
+    Endpoints marked x-status: proposed belong to the session store of Task 13.
+servers:
+  - url: http://localhost:5000
+paths:
+  /api/health:
+    get:
+      summary: Model status and class lists
+      x-status: implemented
+      responses:
+        "200":
+          description: ok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {type: string, example: ok}
+                  model_ready: {type: boolean}
+                  model_path: {type: string}
+                  sound_classes: {type: array, items: {type: string}}
+                  diagnosis_classes: {type: array, items: {type: string}}
+  /api/predict:
+    post:
+      summary: Classify one .wav (sound class + diagnosis)
+      x-status: implemented
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: {type: string, format: binary, description: ".wav only"}
+      responses:
+        "200":
+          description: prediction, or model_pending when weights are missing
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: {type: boolean}
+                  model_pending: {type: boolean}
+                  message: {type: string}
+                  top_prediction: {$ref: "#/components/schemas/Pred"}
+                  predictions: {type: array, items: {$ref: "#/components/schemas/Pred"}}
+                  top_diagnosis: {$ref: "#/components/schemas/Pred"}
+                  diagnosis_predictions: {type: array, items: {$ref: "#/components/schemas/Pred"}}
+        "400": {description: no file / not .wav}
+        "500": {description: exception - body has error and trace}
+  /api/visualize:
+    post:
+      summary: Waveform, RMS, spectral centroid, ZCR, MFCC and mel images for a .wav
+      x-status: implemented
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: {type: string, format: binary}
+      responses:
+        "200": {description: JSON with series and base64 PNGs}
+        "400": {description: no file / not .wav}
+        "500": {description: exception}
+  /api/sessions:
+    get:
+      summary: List sessions (filter by subject_code, device_id, date)
+      x-status: proposed
+      responses:
+        "200": {description: array of session summaries from v_session_result}
+    post:
+      summary: Register a session uploaded from the device (meta.json + WAV)
+      x-status: proposed
+      responses:
+        "201": {description: created session_id}
+  /api/sessions/{id}:
+    get:
+      summary: Session detail incl. windows and predictions
+      x-status: proposed
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200": {description: session}
+        "404": {description: not found}
+  /api/sessions/{id}/label:
+    put:
+      summary: Attach clinician ground truth (sound_label, diagnosis_label)
+      x-status: proposed
+      parameters:
+        - {name: id, in: path, required: true, schema: {type: integer}}
+      responses:
+        "200": {description: label saved}
+  /api/models/active:
+    get:
+      summary: Active model metadata (for OTA)
+      x-status: proposed
+      responses:
+        "200": {description: model row}
+components:
+  schemas:
+    Pred:
+      type: object
+      properties:
+        disease: {type: string, example: Crackle}
+        probability: {type: number, format: float, example: 0.4123}

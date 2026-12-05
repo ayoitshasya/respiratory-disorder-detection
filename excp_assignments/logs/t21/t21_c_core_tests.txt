@@ -1,0 +1,57 @@
+[1] signal-quality gate
+  ok   : normal breath-level signal passes
+  ok   : digital silence fails (RMS too low)
+  ok   : silence level is floored (-120 dBFS) so meta.json stays inside the backend range
+  ok   : clipped signal fails (clip % above limit)
+[2] decision with threshold weights
+  ok   : weights [0.8,0.5,2,10] promote 'Both' (as backend app.py)
+  ok   : confidence = raw mean prob; top diagnosis COPD
+  ok   : clear Normal stays Normal (0.9*0.8 > 0.02*10)
+[3] device state machine (Fig. 12-3)
+  ok   : BOOT -> IDLE on self-test OK
+  ok   : IDLE -> CAPTURE on CAP with SoC 80 %
+  ok   : CAPTURE -> RESULT
+  ok   : RESULT -> IDLE after 5 s
+  ok   : CAP with SoC 7 % and no USB is blocked (low battery)
+  ok   : ... allowed when USB is present
+  ok   : SoC < 5 % -> SLEEP
+  ok   : SLEEP -> IDLE on wake
+  ok   : IDLE <-> SYNC
+  ok   : idle > 60 s -> SLEEP
+  ok   : two failed self-tests: still retrying
+  ok   : third failed self-test -> FAULT
+  ok   : FAULT -> BOOT on CAP held 3 s
+  ok   : inference fault -> FAULT
+  ok   : FAULT idle 10 s -> SLEEP
+[4] session: good signal -> 3 valid windows -> VALID
+  ok   : returns OK / VALID
+  ok   : exactly 3 windows analysed
+  ok   : captured 6.144 s (3.072 + 2 x 1.536)
+  ok   : window start times 0 / 1536 / 3072 ms
+  ok   : class chosen
+  ok   : audio started/stopped once, session stored
+  ok   : meta.json written
+  ok   : JSON writer reports truncation instead of overflowing
+[5] session: poor signal -> 3 failed windows -> INVALID
+  ok   : INVALID after 3 failures
+  ok   : 3 failed windows, inference never run
+  ok   : 'press firmly, keep still' hint shown for each failure
+  ok   : meta.json: INVALID and spo2 null
+[6] session: motion flag from IMU rejects windows
+  ok   : moving patient -> INVALID (good audio is not enough)
+[7] session: faults
+  ok   : inference error -> E-INF, FAULT, audio stopped
+  ok   : inference slower than 2 s -> E-INF
+  ok   : I2S stall -> E-MIC, FAULT
+  ok   : SD write failure: result still produced, flagged not logged (E-SD)
+[8] PPG vitals (synthetic 72 bpm, R = 0.5 -> SpO2 = 97.5 )
+  ok   : SpO2 within 1 % of 97.5
+  ok   : heart rate within 3 bpm of 72
+  ok   : no finger -> no reading
+  ok   : still device: motion_ok
+  ok   : shaking device: motion not ok
+[9] WAV header
+  ok   : RIFF header, 16 kHz
+  ok   : data chunk size
+
+46 checks, 0 failed

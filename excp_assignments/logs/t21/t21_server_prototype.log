@@ -1,0 +1,247 @@
+PulmoScan server on http://127.0.0.1:5071   data: D:\pulmoscan_tools\tmp\pulmoscan_t21_fw_6rxd7   dashboard: D:\respiratory-disorder-detection-main\respiratory-dashboard\frontend\dist
+D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py:287: UserWarning: PySoundFile failed. Trying audioread instead.
+  y, sr = librosa.load(filepath, sr=sr)
+C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py:184: FutureWarning: librosa.core.audio.__audioread_load
+	Deprecated as of librosa version 0.10.0.
+	It will be removed in librosa version 1.0.
+  y, sr_native = __audioread_load(path, offset, duration, dtype)
+Traceback (most recent call last):
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 176, in load
+    y, sr_native = __soundfile_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 209, in __soundfile_load
+    context = sf.SoundFile(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 690, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 1265, in _open
+    raise LibsndfileError(err, prefix="Error opening {0!r}: ".format(self.name))
+soundfile.LibsndfileError: Error opening 'uploads\\empty.wav': Format not recognised.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 433, in visualize
+    y, sr = load_audio(filepath)
+            ~~~~~~~~~~^^^^^^^^^^
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 287, in load_audio
+    y, sr = librosa.load(filepath, sr=sr)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 184, in load
+    y, sr_native = __audioread_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\decorator.py", line 235, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\util\decorators.py", line 63, in __wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 240, in __audioread_load
+    reader = audioread.audio_open(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\__init__.py", line 126, in audio_open
+    return BackendClass(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\rawread.py", line 62, in __init__
+    self._file = aifc.open(self._fh)
+                 ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 959, in open
+    return Aifc_read(f)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 369, in __init__
+    self.initfp(f)
+    ~~~~~~~~~~~^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 325, in initfp
+    chunk = Chunk(file)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\chunk\__init__.py", line 73, in __init__
+    raise EOFError
+EOFError
+Traceback (most recent call last):
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 176, in load
+    y, sr_native = __soundfile_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 209, in __soundfile_load
+    context = sf.SoundFile(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 690, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 1265, in _open
+    raise LibsndfileError(err, prefix="Error opening {0!r}: ".format(self.name))
+soundfile.LibsndfileError: Error opening 'uploads\\empty.wav': Format not recognised.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 433, in visualize
+    y, sr = load_audio(filepath)
+            ~~~~~~~~~~^^^^^^^^^^
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 287, in load_audio
+    y, sr = librosa.load(filepath, sr=sr)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 184, in load
+    y, sr_native = __audioread_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\decorator.py", line 235, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\util\decorators.py", line 63, in __wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 240, in __audioread_load
+    reader = audioread.audio_open(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\__init__.py", line 126, in audio_open
+    return BackendClass(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\rawread.py", line 62, in __init__
+    self._file = aifc.open(self._fh)
+                 ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 959, in open
+    return Aifc_read(f)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 369, in __init__
+    self.initfp(f)
+    ~~~~~~~~~~~^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 325, in initfp
+    chunk = Chunk(file)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\chunk\__init__.py", line 73, in __init__
+    raise EOFError
+EOFError
+Traceback (most recent call last):
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 176, in load
+    y, sr_native = __soundfile_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 209, in __soundfile_load
+    context = sf.SoundFile(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 690, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 1265, in _open
+    raise LibsndfileError(err, prefix="Error opening {0!r}: ".format(self.name))
+soundfile.LibsndfileError: Error opening 'uploads\\empty.wav': Format not recognised.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 433, in visualize
+    y, sr = load_audio(filepath)
+            ~~~~~~~~~~^^^^^^^^^^
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 287, in load_audio
+    y, sr = librosa.load(filepath, sr=sr)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 184, in load
+    y, sr_native = __audioread_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\decorator.py", line 235, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\util\decorators.py", line 63, in __wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 240, in __audioread_load
+    reader = audioread.audio_open(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\__init__.py", line 126, in audio_open
+    return BackendClass(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\rawread.py", line 62, in __init__
+    self._file = aifc.open(self._fh)
+                 ~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 959, in open
+    return Aifc_read(f)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 369, in __init__
+    self.initfp(f)
+    ~~~~~~~~~~~^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\aifc\__init__.py", line 325, in initfp
+    chunk = Chunk(file)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\chunk\__init__.py", line 73, in __init__
+    raise EOFError
+EOFError
+Traceback (most recent call last):
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 176, in load
+    y, sr_native = __soundfile_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 209, in __soundfile_load
+    context = sf.SoundFile(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 690, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 1265, in _open
+    raise LibsndfileError(err, prefix="Error opening {0!r}: ".format(self.name))
+soundfile.LibsndfileError: Error opening 'uploads\\corrupt.wav': Format not recognised.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 433, in visualize
+    y, sr = load_audio(filepath)
+            ~~~~~~~~~~^^^^^^^^^^
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 287, in load_audio
+    y, sr = librosa.load(filepath, sr=sr)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 184, in load
+    y, sr_native = __audioread_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\decorator.py", line 235, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\util\decorators.py", line 63, in __wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 240, in __audioread_load
+    reader = audioread.audio_open(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\__init__.py", line 131, in audio_open
+    raise NoBackendError()
+audioread.exceptions.NoBackendError
+Traceback (most recent call last):
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 176, in load
+    y, sr_native = __soundfile_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 209, in __soundfile_load
+    context = sf.SoundFile(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 690, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 1265, in _open
+    raise LibsndfileError(err, prefix="Error opening {0!r}: ".format(self.name))
+soundfile.LibsndfileError: Error opening 'uploads\\corrupt.wav': Format not recognised.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 433, in visualize
+    y, sr = load_audio(filepath)
+            ~~~~~~~~~~^^^^^^^^^^
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 287, in load_audio
+    y, sr = librosa.load(filepath, sr=sr)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 184, in load
+    y, sr_native = __audioread_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\decorator.py", line 235, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\util\decorators.py", line 63, in __wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 240, in __audioread_load
+    reader = audioread.audio_open(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\__init__.py", line 131, in audio_open
+    raise NoBackendError()
+audioread.exceptions.NoBackendError
+Traceback (most recent call last):
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 176, in load
+    y, sr_native = __soundfile_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 209, in __soundfile_load
+    context = sf.SoundFile(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 690, in __init__
+    self._file = self._open(file, mode_int, closefd)
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\soundfile.py", line 1265, in _open
+    raise LibsndfileError(err, prefix="Error opening {0!r}: ".format(self.name))
+soundfile.LibsndfileError: Error opening 'uploads\\corrupt.wav': Format not recognised.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 433, in visualize
+    y, sr = load_audio(filepath)
+            ~~~~~~~~~~^^^^^^^^^^
+  File "D:\respiratory-disorder-detection-main\respiratory-dashboard\backend\app.py", line 287, in load_audio
+    y, sr = librosa.load(filepath, sr=sr)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 184, in load
+    y, sr_native = __audioread_load(path, offset, duration, dtype)
+                   ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\decorator.py", line 235, in fun
+    return caller(func, *(extras + args), **kw)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\util\decorators.py", line 63, in __wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\librosa\core\audio.py", line 240, in __audioread_load
+    reader = audioread.audio_open(path)
+  File "C:\Users\somin\AppData\Roaming\Python\Python313\site-packages\audioread\__init__.py", line 131, in audio_open
+    raise NoBackendError()
+audioread.exceptions.NoBackendError

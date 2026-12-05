@@ -1,0 +1,105 @@
+{
+ "GET /api/health": {
+  "n": 50,
+  "median": 0.0026,
+  "p95": 0.019164999999999988,
+  "mean": 0.006464,
+  "max": 0.0216,
+  "min": 0.0019,
+  "non2xx": 0,
+  "total": 50
+ },
+ "GET /api/sessions (list)": {
+  "n": 30,
+  "median": 0.0049499999999999995,
+  "p95": 0.026975,
+  "mean": 0.01098,
+  "max": 0.0295,
+  "min": 0.0037,
+  "non2xx": 0,
+  "total": 30
+ },
+ "GET /api/sessions/<id>": {
+  "n": 30,
+  "median": 0.0052499999999999995,
+  "p95": 0.027259999999999996,
+  "mean": 0.010643333333333333,
+  "max": 0.0282,
+  "min": 0.0034,
+  "non2xx": 0,
+  "total": 30
+ },
+ "POST /api/predict": {
+  "n": 30,
+  "median": 0.0034,
+  "p95": 0.017754999999999996,
+  "mean": 0.0062699999999999995,
+  "max": 0.0265,
+  "min": 0.0025,
+  "non2xx": 0,
+  "total": 30
+ },
+ "POST /api/sessions": {
+  "n": 30,
+  "median": 0.0689,
+  "p95": 0.11461499999999993,
+  "mean": 0.07549333333333334,
+  "max": 0.1547,
+  "min": 0.055,
+  "non2xx": 0,
+  "total": 30
+ },
+ "POST /api/visualize": {
+  "n": 150,
+  "median": 0.46199999999999997,
+  "p95": 0.5798799999999998,
+  "mean": 0.4807586666666667,
+  "max": 2.4166,
+  "min": 0.3402,
+  "non2xx": 0,
+  "total": 150
+ },
+ "invalid": {
+  "total": 30,
+  "mismatch": 18,
+  "n500": 6,
+  "leaks": 6,
+  "leftover_files": [],
+  "mismatch_cases": [
+   [
+    "/api/predict",
+    "corrupt .wav (random bytes)",
+    "200"
+   ],
+   [
+    "/api/predict",
+    "empty .wav (0 bytes)",
+    "200"
+   ],
+   [
+    "/api/predict",
+    "file named .mp3",
+    "200"
+   ],
+   [
+    "/api/predict",
+    "no file field",
+    "200"
+   ],
+   [
+    "/api/visualize",
+    "corrupt .wav (random bytes)",
+    "500"
+   ],
+   [
+    "/api/visualize",
+    "empty .wav (0 bytes)",
+    "500"
+   ]
+  ]
+ },
+ "startup_s": 3.0232183933258057,
+ "tag": "prototype",
+ "repeats": 5,
+ "date": "2026-10-24 13:42:43"
+}

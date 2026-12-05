@@ -1,0 +1,1127 @@
+{
+ "A  63f  (Sem6 reference)": {
+  "tag": "A  63f  (Sem6 reference)",
+  "frames": 63,
+  "params": 522763,
+  "mmac": 107.443584,
+  "tflite_int8_kb": 534.4296875,
+  "arena_peak_kb": 314.0,
+  "arena_layer": "max_pooling2d",
+  "host_ms": 4.135499999392778,
+  "layers": [
+   {
+    "name": "input_layer",
+    "kind": "InputLayer",
+    "out": [
+     128,
+     63,
+     1
+    ],
+    "act_kb": 7.875,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d",
+    "kind": "Conv2D",
+    "out": [
+     128,
+     63,
+     32
+    ],
+    "act_kb": 252.0,
+    "mmac": 2.322432
+   },
+   {
+    "name": "batch_normalization",
+    "kind": "BatchNormalization",
+    "out": [
+     128,
+     63,
+     32
+    ],
+    "act_kb": 252.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d",
+    "kind": "MaxPooling2D",
+    "out": [
+     64,
+     31,
+     32
+    ],
+    "act_kb": 62.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_1",
+    "kind": "Conv2D",
+    "out": [
+     64,
+     31,
+     64
+    ],
+    "act_kb": 124.0,
+    "mmac": 36.569088
+   },
+   {
+    "name": "batch_normalization_1",
+    "kind": "BatchNormalization",
+    "out": [
+     64,
+     31,
+     64
+    ],
+    "act_kb": 124.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_1",
+    "kind": "MaxPooling2D",
+    "out": [
+     32,
+     15,
+     64
+    ],
+    "act_kb": 30.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_2",
+    "kind": "Conv2D",
+    "out": [
+     32,
+     15,
+     128
+    ],
+    "act_kb": 60.0,
+    "mmac": 35.38944
+   },
+   {
+    "name": "batch_normalization_2",
+    "kind": "BatchNormalization",
+    "out": [
+     32,
+     15,
+     128
+    ],
+    "act_kb": 60.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_2",
+    "kind": "MaxPooling2D",
+    "out": [
+     16,
+     7,
+     128
+    ],
+    "act_kb": 14.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_3",
+    "kind": "Conv2D",
+    "out": [
+     16,
+     7,
+     256
+    ],
+    "act_kb": 28.0,
+    "mmac": 33.030144
+   },
+   {
+    "name": "batch_normalization_3",
+    "kind": "BatchNormalization",
+    "out": [
+     16,
+     7,
+     256
+    ],
+    "act_kb": 28.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "global_average_pooling2d",
+    "kind": "GlobalAveragePooling2D",
+    "out": [
+     256
+    ],
+    "act_kb": 0.25,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense",
+    "kind": "Dense",
+    "out": [
+     256
+    ],
+    "act_kb": 0.25,
+    "mmac": 0.065536
+   },
+   {
+    "name": "dropout",
+    "kind": "Dropout",
+    "out": [
+     256
+    ],
+    "act_kb": 0.25,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_1",
+    "kind": "Dense",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.032768
+   },
+   {
+    "name": "dense_2",
+    "kind": "Dense",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.032768
+   },
+   {
+    "name": "dropout_1",
+    "kind": "Dropout",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.0
+   },
+   {
+    "name": "dropout_2",
+    "kind": "Dropout",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.0
+   },
+   {
+    "name": "sound",
+    "kind": "Dense",
+    "out": [
+     4
+    ],
+    "act_kb": 0.00390625,
+    "mmac": 0.000512
+   },
+   {
+    "name": "diagnosis",
+    "kind": "Dense",
+    "out": [
+     7
+    ],
+    "act_kb": 0.0068359375,
+    "mmac": 0.000896
+   }
+  ]
+ },
+ "B 192f  (Rev A, adopted)": {
+  "tag": "B 192f  (Rev A, adopted)",
+  "frames": 192,
+  "params": 522763,
+  "mmac": 346.948992,
+  "tflite_int8_kb": 534.5078125,
+  "arena_peak_kb": 960.0,
+  "arena_layer": "max_pooling2d_3",
+  "host_ms": 15.959399985149503,
+  "layers": [
+   {
+    "name": "input_layer_1",
+    "kind": "InputLayer",
+    "out": [
+     128,
+     192,
+     1
+    ],
+    "act_kb": 24.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_4",
+    "kind": "Conv2D",
+    "out": [
+     128,
+     192,
+     32
+    ],
+    "act_kb": 768.0,
+    "mmac": 7.077888
+   },
+   {
+    "name": "batch_normalization_4",
+    "kind": "BatchNormalization",
+    "out": [
+     128,
+     192,
+     32
+    ],
+    "act_kb": 768.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_3",
+    "kind": "MaxPooling2D",
+    "out": [
+     64,
+     96,
+     32
+    ],
+    "act_kb": 192.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_5",
+    "kind": "Conv2D",
+    "out": [
+     64,
+     96,
+     64
+    ],
+    "act_kb": 384.0,
+    "mmac": 113.246208
+   },
+   {
+    "name": "batch_normalization_5",
+    "kind": "BatchNormalization",
+    "out": [
+     64,
+     96,
+     64
+    ],
+    "act_kb": 384.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_4",
+    "kind": "MaxPooling2D",
+    "out": [
+     32,
+     48,
+     64
+    ],
+    "act_kb": 96.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_6",
+    "kind": "Conv2D",
+    "out": [
+     32,
+     48,
+     128
+    ],
+    "act_kb": 192.0,
+    "mmac": 113.246208
+   },
+   {
+    "name": "batch_normalization_6",
+    "kind": "BatchNormalization",
+    "out": [
+     32,
+     48,
+     128
+    ],
+    "act_kb": 192.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_5",
+    "kind": "MaxPooling2D",
+    "out": [
+     16,
+     24,
+     128
+    ],
+    "act_kb": 48.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_7",
+    "kind": "Conv2D",
+    "out": [
+     16,
+     24,
+     256
+    ],
+    "act_kb": 96.0,
+    "mmac": 113.246208
+   },
+   {
+    "name": "batch_normalization_7",
+    "kind": "BatchNormalization",
+    "out": [
+     16,
+     24,
+     256
+    ],
+    "act_kb": 96.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "global_average_pooling2d_1",
+    "kind": "GlobalAveragePooling2D",
+    "out": [
+     256
+    ],
+    "act_kb": 0.25,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_3",
+    "kind": "Dense",
+    "out": [
+     256
+    ],
+    "act_kb": 0.25,
+    "mmac": 0.065536
+   },
+   {
+    "name": "dropout_3",
+    "kind": "Dropout",
+    "out": [
+     256
+    ],
+    "act_kb": 0.25,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_4",
+    "kind": "Dense",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.032768
+   },
+   {
+    "name": "dense_5",
+    "kind": "Dense",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.032768
+   },
+   {
+    "name": "dropout_4",
+    "kind": "Dropout",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.0
+   },
+   {
+    "name": "dropout_5",
+    "kind": "Dropout",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.0
+   },
+   {
+    "name": "sound",
+    "kind": "Dense",
+    "out": [
+     4
+    ],
+    "act_kb": 0.00390625,
+    "mmac": 0.000512
+   },
+   {
+    "name": "diagnosis",
+    "kind": "Dense",
+    "out": [
+     7
+    ],
+    "act_kb": 0.0068359375,
+    "mmac": 0.000896
+   }
+  ]
+ },
+ "L1 192f width x0.5": {
+  "tag": "L1 192f width x0.5",
+  "frames": 192,
+  "params": 131851,
+  "mmac": 88.507072,
+  "tflite_int8_kb": 144.3828125,
+  "arena_peak_kb": 480.0,
+  "arena_layer": "max_pooling2d_6",
+  "host_ms": 4.7688999911770225,
+  "layers": [
+   {
+    "name": "input_layer_2",
+    "kind": "InputLayer",
+    "out": [
+     128,
+     192,
+     1
+    ],
+    "act_kb": 24.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_8",
+    "kind": "Conv2D",
+    "out": [
+     128,
+     192,
+     16
+    ],
+    "act_kb": 384.0,
+    "mmac": 3.538944
+   },
+   {
+    "name": "batch_normalization_8",
+    "kind": "BatchNormalization",
+    "out": [
+     128,
+     192,
+     16
+    ],
+    "act_kb": 384.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_6",
+    "kind": "MaxPooling2D",
+    "out": [
+     64,
+     96,
+     16
+    ],
+    "act_kb": 96.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_9",
+    "kind": "Conv2D",
+    "out": [
+     64,
+     96,
+     32
+    ],
+    "act_kb": 192.0,
+    "mmac": 28.311552
+   },
+   {
+    "name": "batch_normalization_9",
+    "kind": "BatchNormalization",
+    "out": [
+     64,
+     96,
+     32
+    ],
+    "act_kb": 192.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_7",
+    "kind": "MaxPooling2D",
+    "out": [
+     32,
+     48,
+     32
+    ],
+    "act_kb": 48.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_10",
+    "kind": "Conv2D",
+    "out": [
+     32,
+     48,
+     64
+    ],
+    "act_kb": 96.0,
+    "mmac": 28.311552
+   },
+   {
+    "name": "batch_normalization_10",
+    "kind": "BatchNormalization",
+    "out": [
+     32,
+     48,
+     64
+    ],
+    "act_kb": 96.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_8",
+    "kind": "MaxPooling2D",
+    "out": [
+     16,
+     24,
+     64
+    ],
+    "act_kb": 24.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_11",
+    "kind": "Conv2D",
+    "out": [
+     16,
+     24,
+     128
+    ],
+    "act_kb": 48.0,
+    "mmac": 28.311552
+   },
+   {
+    "name": "batch_normalization_11",
+    "kind": "BatchNormalization",
+    "out": [
+     16,
+     24,
+     128
+    ],
+    "act_kb": 48.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "global_average_pooling2d_2",
+    "kind": "GlobalAveragePooling2D",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_6",
+    "kind": "Dense",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.016384
+   },
+   {
+    "name": "dropout_6",
+    "kind": "Dropout",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_7",
+    "kind": "Dense",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.008192
+   },
+   {
+    "name": "dense_8",
+    "kind": "Dense",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.008192
+   },
+   {
+    "name": "dropout_7",
+    "kind": "Dropout",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.0
+   },
+   {
+    "name": "dropout_8",
+    "kind": "Dropout",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.0
+   },
+   {
+    "name": "sound",
+    "kind": "Dense",
+    "out": [
+     4
+    ],
+    "act_kb": 0.00390625,
+    "mmac": 0.000256
+   },
+   {
+    "name": "diagnosis",
+    "kind": "Dense",
+    "out": [
+     7
+    ],
+    "act_kb": 0.0068359375,
+    "mmac": 0.000448
+   }
+  ]
+ },
+ "L2 192f width x0.5, separable conv": {
+  "tag": "L2 192f width x0.5, separable conv",
+  "frames": 192,
+  "params": 46843,
+  "mmac": 14.557888,
+  "tflite_int8_kb": 65.484375,
+  "arena_peak_kb": 480.0,
+  "arena_layer": "max_pooling2d_9",
+  "host_ms": 2.7500000142026693,
+  "layers": [
+   {
+    "name": "input_layer_3",
+    "kind": "InputLayer",
+    "out": [
+     128,
+     192,
+     1
+    ],
+    "act_kb": 24.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_12",
+    "kind": "Conv2D",
+    "out": [
+     128,
+     192,
+     16
+    ],
+    "act_kb": 384.0,
+    "mmac": 3.538944
+   },
+   {
+    "name": "batch_normalization_12",
+    "kind": "BatchNormalization",
+    "out": [
+     128,
+     192,
+     16
+    ],
+    "act_kb": 384.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_9",
+    "kind": "MaxPooling2D",
+    "out": [
+     64,
+     96,
+     16
+    ],
+    "act_kb": 96.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "separable_conv2d",
+    "kind": "SeparableConv2D",
+    "out": [
+     64,
+     96,
+     32
+    ],
+    "act_kb": 192.0,
+    "mmac": 4.030464
+   },
+   {
+    "name": "batch_normalization_13",
+    "kind": "BatchNormalization",
+    "out": [
+     64,
+     96,
+     32
+    ],
+    "act_kb": 192.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_10",
+    "kind": "MaxPooling2D",
+    "out": [
+     32,
+     48,
+     32
+    ],
+    "act_kb": 48.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "separable_conv2d_1",
+    "kind": "SeparableConv2D",
+    "out": [
+     32,
+     48,
+     64
+    ],
+    "act_kb": 96.0,
+    "mmac": 3.588096
+   },
+   {
+    "name": "batch_normalization_14",
+    "kind": "BatchNormalization",
+    "out": [
+     32,
+     48,
+     64
+    ],
+    "act_kb": 96.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_11",
+    "kind": "MaxPooling2D",
+    "out": [
+     16,
+     24,
+     64
+    ],
+    "act_kb": 24.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "separable_conv2d_2",
+    "kind": "SeparableConv2D",
+    "out": [
+     16,
+     24,
+     128
+    ],
+    "act_kb": 48.0,
+    "mmac": 3.366912
+   },
+   {
+    "name": "batch_normalization_15",
+    "kind": "BatchNormalization",
+    "out": [
+     16,
+     24,
+     128
+    ],
+    "act_kb": 48.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "global_average_pooling2d_3",
+    "kind": "GlobalAveragePooling2D",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_9",
+    "kind": "Dense",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.016384
+   },
+   {
+    "name": "dropout_9",
+    "kind": "Dropout",
+    "out": [
+     128
+    ],
+    "act_kb": 0.125,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_10",
+    "kind": "Dense",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.008192
+   },
+   {
+    "name": "dense_11",
+    "kind": "Dense",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.008192
+   },
+   {
+    "name": "dropout_10",
+    "kind": "Dropout",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.0
+   },
+   {
+    "name": "dropout_11",
+    "kind": "Dropout",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.0
+   },
+   {
+    "name": "sound",
+    "kind": "Dense",
+    "out": [
+     4
+    ],
+    "act_kb": 0.00390625,
+    "mmac": 0.000256
+   },
+   {
+    "name": "diagnosis",
+    "kind": "Dense",
+    "out": [
+     7
+    ],
+    "act_kb": 0.0068359375,
+    "mmac": 0.000448
+   }
+  ]
+ },
+ "L3 192f width x0.25": {
+  "tag": "L3 192f width x0.25",
+  "frames": 192,
+  "params": 33547,
+  "mmac": 23.01168,
+  "tflite_int8_kb": 44.1953125,
+  "arena_peak_kb": 240.0,
+  "arena_layer": "max_pooling2d_12",
+  "host_ms": 2.0520999969448894,
+  "layers": [
+   {
+    "name": "input_layer_4",
+    "kind": "InputLayer",
+    "out": [
+     128,
+     192,
+     1
+    ],
+    "act_kb": 24.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_13",
+    "kind": "Conv2D",
+    "out": [
+     128,
+     192,
+     8
+    ],
+    "act_kb": 192.0,
+    "mmac": 1.769472
+   },
+   {
+    "name": "batch_normalization_16",
+    "kind": "BatchNormalization",
+    "out": [
+     128,
+     192,
+     8
+    ],
+    "act_kb": 192.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_12",
+    "kind": "MaxPooling2D",
+    "out": [
+     64,
+     96,
+     8
+    ],
+    "act_kb": 48.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_14",
+    "kind": "Conv2D",
+    "out": [
+     64,
+     96,
+     16
+    ],
+    "act_kb": 96.0,
+    "mmac": 7.077888
+   },
+   {
+    "name": "batch_normalization_17",
+    "kind": "BatchNormalization",
+    "out": [
+     64,
+     96,
+     16
+    ],
+    "act_kb": 96.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_13",
+    "kind": "MaxPooling2D",
+    "out": [
+     32,
+     48,
+     16
+    ],
+    "act_kb": 24.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_15",
+    "kind": "Conv2D",
+    "out": [
+     32,
+     48,
+     32
+    ],
+    "act_kb": 48.0,
+    "mmac": 7.077888
+   },
+   {
+    "name": "batch_normalization_18",
+    "kind": "BatchNormalization",
+    "out": [
+     32,
+     48,
+     32
+    ],
+    "act_kb": 48.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "max_pooling2d_14",
+    "kind": "MaxPooling2D",
+    "out": [
+     16,
+     24,
+     32
+    ],
+    "act_kb": 12.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "conv2d_16",
+    "kind": "Conv2D",
+    "out": [
+     16,
+     24,
+     64
+    ],
+    "act_kb": 24.0,
+    "mmac": 7.077888
+   },
+   {
+    "name": "batch_normalization_19",
+    "kind": "BatchNormalization",
+    "out": [
+     16,
+     24,
+     64
+    ],
+    "act_kb": 24.0,
+    "mmac": 0.0
+   },
+   {
+    "name": "global_average_pooling2d_4",
+    "kind": "GlobalAveragePooling2D",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_12",
+    "kind": "Dense",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.004096
+   },
+   {
+    "name": "dropout_12",
+    "kind": "Dropout",
+    "out": [
+     64
+    ],
+    "act_kb": 0.0625,
+    "mmac": 0.0
+   },
+   {
+    "name": "dense_13",
+    "kind": "Dense",
+    "out": [
+     32
+    ],
+    "act_kb": 0.03125,
+    "mmac": 0.002048
+   },
+   {
+    "name": "dense_14",
+    "kind": "Dense",
+    "out": [
+     32
+    ],
+    "act_kb": 0.03125,
+    "mmac": 0.002048
+   },
+   {
+    "name": "dropout_13",
+    "kind": "Dropout",
+    "out": [
+     32
+    ],
+    "act_kb": 0.03125,
+    "mmac": 0.0
+   },
+   {
+    "name": "dropout_14",
+    "kind": "Dropout",
+    "out": [
+     32
+    ],
+    "act_kb": 0.03125,
+    "mmac": 0.0
+   },
+   {
+    "name": "sound",
+    "kind": "Dense",
+    "out": [
+     4
+    ],
+    "act_kb": 0.00390625,
+    "mmac": 0.000128
+   },
+   {
+    "name": "diagnosis",
+    "kind": "Dense",
+    "out": [
+     7
+    ],
+    "act_kb": 0.0068359375,
+    "mmac": 0.000224
+   }
+  ]
+ }
+}

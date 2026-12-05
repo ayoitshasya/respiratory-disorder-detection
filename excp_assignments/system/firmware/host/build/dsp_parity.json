@@ -1,0 +1,52 @@
+[
+ {
+  "signal": "breath-like noise + crackle bursts",
+  "filt_vs_sosfiltfilt": 7.515944835731841e-06,
+  "filt_vs_filtfilt": 7.515919054517104e-06,
+  "feat_max_abs": 0.00046253204345703125,
+  "feat_mean_abs": 6.438736363634234e-06,
+  "int8_exact_pct": 99.99186197916666,
+  "int8_max_lsb": 1,
+  "host_ms": 4.452700028195977
+ },
+ {
+  "signal": "wheeze-like tone sweep",
+  "filt_vs_sosfiltfilt": 1.7640700741112123e-05,
+  "filt_vs_filtfilt": 1.763984076384551e-05,
+  "feat_max_abs": 0.027361392974853516,
+  "feat_mean_abs": 7.626305159647018e-05,
+  "int8_exact_pct": 99.88199869791666,
+  "int8_max_lsb": 1,
+  "host_ms": 4.526000004261732
+ },
+ {
+  "signal": "DC offset 0.2 + low noise",
+  "filt_vs_sosfiltfilt": 0.00038180711656615816,
+  "filt_vs_filtfilt": 0.0003818067710747021,
+  "feat_max_abs": 0.04764223098754883,
+  "feat_mean_abs": 0.00032282245228998363,
+  "int8_exact_pct": 99.4384765625,
+  "int8_max_lsb": 1,
+  "host_ms": 4.08630003221333
+ },
+ {
+  "signal": "Task 10 dry-run dev.wav (first 3.072 s)",
+  "filt_vs_sosfiltfilt": 5.77769633762274e-05,
+  "filt_vs_filtfilt": 5.7779086468468e-05,
+  "feat_max_abs": 0.012671679258346558,
+  "feat_mean_abs": 3.295232818345539e-05,
+  "int8_exact_pct": 99.91455078125,
+  "int8_max_lsb": 1,
+  "host_ms": 4.077899968251586
+ },
+ {
+  "signal": "Task 10 dry-run ref.wav (first 3.072 s)",
+  "filt_vs_sosfiltfilt": 5.2210923938324743e-05,
+  "filt_vs_filtfilt": 5.2213204976527244e-05,
+  "feat_max_abs": 0.01052209734916687,
+  "feat_mean_abs": 3.2861884392332286e-05,
+  "int8_exact_pct": 99.951171875,
+  "int8_max_lsb": 1,
+  "host_ms": 5.066599929705262
+ }
+]

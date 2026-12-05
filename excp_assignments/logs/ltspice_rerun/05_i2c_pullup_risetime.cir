@@ -1,0 +1,43 @@
+* PulmoScan Rev A  --  Test 05  --  I2C pull-up rise time
+* -----------------------------------------------------------------------------
+* Purpose : choose the single pull-up pair for the shared I2C bus
+*           (MAX30102 + MAX17048 + optional IMU + optional OLED).
+*           Sweep the pull-up value against the bus capacitance and check the
+*           0.3*Vdd -> 0.7*Vdd rise time against the I2C spec:
+*             Standard mode (100 kHz) : t_r <= 1000 ns
+*             Fast mode     (400 kHz) : t_r <=  300 ns
+*           Also check the low-side sink current stays <= 3 mA.
+*
+* Tie-in  : review point 9 (stacked pull-ups) - run this with your real
+*           measured bus capacitance to pick ONE value and unpopulate the
+*           breakout pull-ups.
+* -----------------------------------------------------------------------------
+
+.param Vdd = 3.3
+.param Rp  = 4.7k          ; SWEPT below
+.param Cb  = 150p          ; total bus capacitance (traces + all device pins)
+
+Vdd  vdd 0 {Vdd}
+Rpu  vdd sda {Rp}
+Cbus sda 0 {Cb}
+
+* open-drain driver = NMOS pulled by a clean gate pulse
+M1   sda g 0 0 MNOD
+Rg   g  ctl 100
+Vctl ctl 0 PULSE(0 {Vdd} 5u 5n 5n 5u 15u)
+.model MNOD NMOS(level=1 Vto=1.0 Kp=5 Rd=0.02 Rs=0.02)
+
+.tran 0 40u 0 1n
+
+* I2C measures t_r between 0.3*Vdd (=0.99) and 0.7*Vdd (=2.31)
+.meas tran Trise TRIG V(sda)=0.99 RISE=1 TARG V(sda)=2.31 RISE=1
+* STATIC low-side sink current during the low-hold phase (5us..10us).
+* NB: MAX Id(M1) would catch a one-timestep spike as the ideal 150 pF bus
+*     dumps its charge into the FET - a simulation artifact, not the DC load.
+*     The spec-relevant number is I_OL = (Vdd - Vol) / Rp, i.e. this AVG.
+.meas tran Iol   AVG Id(M1) FROM 6u TO 9.5u
+.meas tran Vol   MIN V(sda)
+
+.step param Rp list 1k 2.2k 4.7k 10k
+
+.end

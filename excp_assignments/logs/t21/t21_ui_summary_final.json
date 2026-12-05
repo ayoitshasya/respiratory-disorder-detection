@@ -1,0 +1,20 @@
+{
+ "page load (cold cache)": {
+  "n": 10,
+  "median_ms": 125.15,
+  "p95_ms": 200.43499999999992,
+  "max_ms": 228.2,
+  "min_ms": 117.5,
+  "load_event_median_ms": 125.35
+ },
+ "upload 6 s WAV -> spectrogram visible": {
+  "n": 10,
+  "median_ms": 847.3499999999999,
+  "p95_ms": 2000.184999999998,
+  "max_ms": 2936.5,
+  "min_ms": 831.9
+ },
+ "js_kb": 178.1,
+ "date": "2026-10-24 13:45:51",
+ "tag": "final"
+}

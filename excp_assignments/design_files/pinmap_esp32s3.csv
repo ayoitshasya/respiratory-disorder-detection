@@ -1,0 +1,29 @@
+function,net,gpio,module_pad,direction,note
+I2S bit clock,I2S_BCLK,IO4,4,out,to ICS-43434 SCK; 1.024 MHz
+I2S word select,I2S_WS,IO5,5,out,to ICS-43434 WS; 16 kHz
+I2S data in,I2S_DIN,IO6,6,in,from ICS-43434 SD (left slot)
+PPG interrupt,PPG_INT,IO7,7,in,"MAX30102 /INT, active low, 10 k pull-up to +3V3"
+IMU interrupt (opt),IMU_INT,IO15,8,in,LSM6DSO INT1
+I2C data,I2C_SDA,IO8,12,bidir,4.7 k to +3V3; 100 kHz
+I2C clock,I2C_SCL,IO9,17,bidir,4.7 k to +3V3
+SD chip select,SD_CS,IO10,18,out,SPI2 default pin; 10 k pull-up
+SD MOSI,SD_MOSI,IO11,19,out,SPI2 default pin
+SD SCK,SD_SCK,IO12,20,out,SPI2 default pin
+SD MISO,SD_MISO,IO13,21,in,SPI2 default pin; 10 k pull-up
+Buzzer gate,BUZ_PWM,IO14,22,out,LEDC 2.7 kHz; 100 ohm to gate of Q1; 100 k pull-down
+RGB status LED,RGB_DIN,IO48,25,out,WS2812B data via 100 ohm (see risk R-3)
+Capture button,BTN_CAP,IO1,39,in,to GND; 10 k pull-up + 100 nF
+Mode / BLE button,BTN_MODE,IO2,38,in,to GND; 10 k pull-up
+Charger status,CHG_STAT,IO38,31,in,BQ24074 /CHG open-drain; 100 k pull-up
+Charger power-good,CHG_PG,IO39,32,in,BQ24074 /PGOOD open-drain; 100 k pull-up
+Rail enable (opt),RAIL_EN,IO40,33,out,firmware power-down; 100 k pull-down
+USB D-,USB_DN,IO19,13,bidir,native USB (CDC + JTAG) via TPD4E05U06
+USB D+,USB_DP,IO20,14,bidir,native USB
+UART0 TX (debug),U0TXD,IO43,37,out,console header
+UART0 RX (debug),U0RXD,IO44,36,in,console header
+Enable / reset,EN,EN,3,in,"10 k to +3V3, 1 uF to GND, RESET button"
+Boot strap,BOOT,IO0,27,in,BOOT button to GND (flash mode); do not use otherwise
+Reserved (expansion),-,IO16/17/18,9/10/11,-,expansion header (3 spare GPIO)
+Reserved (expansion),-,IO21/41/42/47,23/34/35/24,-,expansion header
+Keep clear,-,"IO3, IO45, IO46",15/26/16,-,strapping pins
+Keep clear,-,IO26-IO37,internal,-,octal flash / PSRAM on N16R8

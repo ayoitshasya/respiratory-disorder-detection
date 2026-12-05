@@ -1,0 +1,44 @@
+* PulmoScan Rev A  --  Test 03  --  Microphone-rail LDO supply rejection
+* -----------------------------------------------------------------------------
+* Purpose : quantify how much of the switching / load-step ripple on +3V3
+*           reaches the ICS-43434 supply after the dedicated TPS7A2033 LDO,
+*           and confirm it stays below the microphone's own noise floor.
+*
+* IMPORTANT: the PSRR curve here is a STAND-IN - a shelving response of
+*           -70 dB at low frequency rising to -30 dB above ~3 kHz. Replace the
+*           two feed-through gains and the corner with TPS7A20 datasheet PSRR
+*           (or TI's PSpice model) before you rely on the numbers.
+*
+* Tie-in  : the Rev A decision to give the mic its own low-noise LDO
+*           (review point 2, "domain shift" / clean capture).
+* -----------------------------------------------------------------------------
+
+.param Vin_dc = 3.3
+.param Vout_n = 3.0
+.param Imic   = 0.02        ; ICS-43434 draws ~0.9 mA; 20 mA models 1-2 mics + margin
+
+* ---- AC test: 1 V of ripple on the input, swept in frequency ----
+Vin vin 0 {Vin_dc} AC 1
+* ---- (for a TIME-domain run instead, comment the line above and use:) ----
+*Vin vin 0 {Vin_dc} SINE({Vin_dc} 10m 2.4Meg)   ; 10 mVpp buck ripple at Fsw
+
+Bripl e 0 V = V(vin) - {Vin_dc}          ; supply ripple, referenced out
+
+* HF feed-through path: 3 kHz high-pass so rejection degrades with frequency
+Chp e hp 1n
+Rhp hp 0 53k
+
+* LDO output = nominal + (-70 dB LF path) + (-30 dB HF path)
+Bout out 0 V = {Vout_n} + 3.16e-4*V(e) + 3.16e-2*V(hp)
+Rload out 0 {Vout_n/Imic}
+
+.ac dec 200 1 10Meg
+
+* feed-through magnitude at key frequencies;  PSRR_dB(f) = -20*log10( ft )
+.meas ac ft_100Hz  FIND mag(V(out)) AT 100
+.meas ac ft_217Hz  FIND mag(V(out)) AT 217
+.meas ac ft_1kHz   FIND mag(V(out)) AT 1000
+.meas ac ft_300kHz FIND mag(V(out)) AT 300k
+.meas ac ft_2p4MHz FIND mag(V(out)) AT 2.4Meg
+
+.end

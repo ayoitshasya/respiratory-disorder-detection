@@ -1,0 +1,17 @@
+# systemd unit for a Linux host. Copy to /etc/systemd/system/pulmoscan.service, adjust paths, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now pulmoscan
+[Unit]
+Description=PulmoScan server (API + dashboard)
+After=network.target
+
+[Service]
+User=pulmoscan
+WorkingDirectory=/opt/pulmoscan/excp_assignments/system/deploy
+Environment=PULMOSCAN_DATA_DIR=/var/lib/pulmoscan
+ExecStart=/opt/pulmoscan/excp_assignments/system/deploy/.venv/bin/python run_server.py
+Restart=on-failure
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

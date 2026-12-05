@@ -1,0 +1,201 @@
+model,repeat,invoke latency [ms]
+L1 192f x0.5 (untrained),1,3.725
+L1 192f x0.5 (untrained),2,3.923
+L1 192f x0.5 (untrained),3,4.643
+L1 192f x0.5 (untrained),4,4.031
+L1 192f x0.5 (untrained),5,3.510
+L1 192f x0.5 (untrained),6,3.717
+L1 192f x0.5 (untrained),7,4.858
+L1 192f x0.5 (untrained),8,3.856
+L1 192f x0.5 (untrained),9,3.347
+L1 192f x0.5 (untrained),10,3.213
+L1 192f x0.5 (untrained),11,3.346
+L1 192f x0.5 (untrained),12,3.475
+L1 192f x0.5 (untrained),13,3.469
+L1 192f x0.5 (untrained),14,3.613
+L1 192f x0.5 (untrained),15,3.506
+L1 192f x0.5 (untrained),16,3.550
+L1 192f x0.5 (untrained),17,3.544
+L1 192f x0.5 (untrained),18,3.647
+L1 192f x0.5 (untrained),19,3.597
+L1 192f x0.5 (untrained),20,3.565
+L1 192f x0.5 (untrained),21,4.036
+L1 192f x0.5 (untrained),22,3.654
+L1 192f x0.5 (untrained),23,3.476
+L1 192f x0.5 (untrained),24,3.600
+L1 192f x0.5 (untrained),25,3.586
+L1 192f x0.5 (untrained),26,3.926
+L1 192f x0.5 (untrained),27,3.566
+L1 192f x0.5 (untrained),28,3.563
+L1 192f x0.5 (untrained),29,3.597
+L1 192f x0.5 (untrained),30,3.572
+L1 192f x0.5 (untrained),31,3.799
+L1 192f x0.5 (untrained),32,3.596
+L1 192f x0.5 (untrained),33,3.608
+L1 192f x0.5 (untrained),34,3.621
+L1 192f x0.5 (untrained),35,3.751
+L1 192f x0.5 (untrained),36,3.572
+L1 192f x0.5 (untrained),37,3.555
+L1 192f x0.5 (untrained),38,3.591
+L1 192f x0.5 (untrained),39,4.270
+L1 192f x0.5 (untrained),40,4.182
+L1 192f x0.5 (untrained),41,3.192
+L1 192f x0.5 (untrained),42,3.017
+L1 192f x0.5 (untrained),43,3.177
+L1 192f x0.5 (untrained),44,4.205
+L1 192f x0.5 (untrained),45,2.993
+L1 192f x0.5 (untrained),46,3.102
+L1 192f x0.5 (untrained),47,3.130
+L1 192f x0.5 (untrained),48,3.328
+L1 192f x0.5 (untrained),49,3.419
+L1 192f x0.5 (untrained),50,3.480
+L1 192f x0.5 (untrained),51,3.494
+L1 192f x0.5 (untrained),52,3.627
+L1 192f x0.5 (untrained),53,3.604
+L1 192f x0.5 (untrained),54,4.479
+L1 192f x0.5 (untrained),55,3.055
+L1 192f x0.5 (untrained),56,3.138
+L1 192f x0.5 (untrained),57,3.349
+L1 192f x0.5 (untrained),58,3.130
+L1 192f x0.5 (untrained),59,3.331
+L1 192f x0.5 (untrained),60,3.076
+L1 192f x0.5 (untrained),61,3.258
+L1 192f x0.5 (untrained),62,3.437
+L1 192f x0.5 (untrained),63,3.636
+L1 192f x0.5 (untrained),64,3.654
+L1 192f x0.5 (untrained),65,3.755
+L1 192f x0.5 (untrained),66,3.733
+L1 192f x0.5 (untrained),67,3.387
+L1 192f x0.5 (untrained),68,3.613
+L1 192f x0.5 (untrained),69,3.404
+L1 192f x0.5 (untrained),70,3.561
+L1 192f x0.5 (untrained),71,3.930
+L1 192f x0.5 (untrained),72,3.762
+L1 192f x0.5 (untrained),73,4.083
+L1 192f x0.5 (untrained),74,4.088
+L1 192f x0.5 (untrained),75,5.620
+L1 192f x0.5 (untrained),76,6.317
+L1 192f x0.5 (untrained),77,3.537
+L1 192f x0.5 (untrained),78,3.605
+L1 192f x0.5 (untrained),79,3.200
+L1 192f x0.5 (untrained),80,3.390
+L1 192f x0.5 (untrained),81,3.483
+L1 192f x0.5 (untrained),82,3.489
+L1 192f x0.5 (untrained),83,3.562
+L1 192f x0.5 (untrained),84,3.532
+L1 192f x0.5 (untrained),85,3.571
+L1 192f x0.5 (untrained),86,3.720
+L1 192f x0.5 (untrained),87,3.715
+L1 192f x0.5 (untrained),88,3.710
+L1 192f x0.5 (untrained),89,3.663
+L1 192f x0.5 (untrained),90,4.610
+L1 192f x0.5 (untrained),91,3.191
+L1 192f x0.5 (untrained),92,3.237
+L1 192f x0.5 (untrained),93,3.248
+L1 192f x0.5 (untrained),94,3.658
+L1 192f x0.5 (untrained),95,3.209
+L1 192f x0.5 (untrained),96,3.113
+L1 192f x0.5 (untrained),97,3.304
+L1 192f x0.5 (untrained),98,3.334
+L1 192f x0.5 (untrained),99,4.078
+L1 192f x0.5 (untrained),100,3.568
+B 192f full (random weights),1,10.665
+B 192f full (random weights),2,11.726
+B 192f full (random weights),3,9.905
+B 192f full (random weights),4,10.390
+B 192f full (random weights),5,10.409
+B 192f full (random weights),6,9.817
+B 192f full (random weights),7,9.398
+B 192f full (random weights),8,9.541
+B 192f full (random weights),9,10.252
+B 192f full (random weights),10,10.604
+B 192f full (random weights),11,10.963
+B 192f full (random weights),12,8.966
+B 192f full (random weights),13,10.027
+B 192f full (random weights),14,11.081
+B 192f full (random weights),15,10.949
+B 192f full (random weights),16,10.271
+B 192f full (random weights),17,10.748
+B 192f full (random weights),18,10.679
+B 192f full (random weights),19,11.770
+B 192f full (random weights),20,11.065
+B 192f full (random weights),21,10.684
+B 192f full (random weights),22,9.386
+B 192f full (random weights),23,9.726
+B 192f full (random weights),24,10.088
+B 192f full (random weights),25,9.667
+B 192f full (random weights),26,9.706
+B 192f full (random weights),27,11.405
+B 192f full (random weights),28,10.485
+B 192f full (random weights),29,10.363
+B 192f full (random weights),30,10.406
+B 192f full (random weights),31,9.778
+B 192f full (random weights),32,11.863
+B 192f full (random weights),33,12.708
+B 192f full (random weights),34,21.149
+B 192f full (random weights),35,17.927
+B 192f full (random weights),36,16.630
+B 192f full (random weights),37,13.689
+B 192f full (random weights),38,9.869
+B 192f full (random weights),39,9.898
+B 192f full (random weights),40,10.768
+B 192f full (random weights),41,10.755
+B 192f full (random weights),42,13.709
+B 192f full (random weights),43,11.334
+B 192f full (random weights),44,12.750
+B 192f full (random weights),45,10.699
+B 192f full (random weights),46,11.495
+B 192f full (random weights),47,12.463
+B 192f full (random weights),48,10.192
+B 192f full (random weights),49,9.448
+B 192f full (random weights),50,10.075
+B 192f full (random weights),51,11.127
+B 192f full (random weights),52,11.325
+B 192f full (random weights),53,11.877
+B 192f full (random weights),54,9.222
+B 192f full (random weights),55,11.040
+B 192f full (random weights),56,10.602
+B 192f full (random weights),57,11.930
+B 192f full (random weights),58,15.702
+B 192f full (random weights),59,10.948
+B 192f full (random weights),60,10.062
+B 192f full (random weights),61,10.291
+B 192f full (random weights),62,11.130
+B 192f full (random weights),63,10.647
+B 192f full (random weights),64,11.215
+B 192f full (random weights),65,10.915
+B 192f full (random weights),66,10.228
+B 192f full (random weights),67,10.524
+B 192f full (random weights),68,10.599
+B 192f full (random weights),69,10.750
+B 192f full (random weights),70,11.606
+B 192f full (random weights),71,11.665
+B 192f full (random weights),72,11.252
+B 192f full (random weights),73,11.621
+B 192f full (random weights),74,10.222
+B 192f full (random weights),75,10.821
+B 192f full (random weights),76,11.190
+B 192f full (random weights),77,11.633
+B 192f full (random weights),78,10.637
+B 192f full (random weights),79,10.549
+B 192f full (random weights),80,11.167
+B 192f full (random weights),81,9.993
+B 192f full (random weights),82,9.316
+B 192f full (random weights),83,9.857
+B 192f full (random weights),84,10.290
+B 192f full (random weights),85,11.866
+B 192f full (random weights),86,9.934
+B 192f full (random weights),87,10.178
+B 192f full (random weights),88,11.833
+B 192f full (random weights),89,10.137
+B 192f full (random weights),90,10.479
+B 192f full (random weights),91,10.777
+B 192f full (random weights),92,10.847
+B 192f full (random weights),93,11.114
+B 192f full (random weights),94,9.311
+B 192f full (random weights),95,9.120
+B 192f full (random weights),96,9.348
+B 192f full (random weights),97,10.091
+B 192f full (random weights),98,9.733
+B 192f full (random weights),99,10.693
+B 192f full (random weights),100,11.290

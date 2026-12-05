@@ -1,0 +1,8 @@
+$ python t10_noise_floor.py noise.wav   (known: white noise -80 dBFS rms, 217 Hz line -100 dBFS)
+fs=16000 Hz  duration=60.0 s  level=-81.23 dBFS(A)  strongest line=-97.0 dBFS at 217.0 Hz
+
+$ python t10_tone_check.py tone.wav   (known: +120 ppm, one 5 ms dropout)
+f_meas=1000.1200 Hz  error=120.0 ppm  discontinuities=1
+
+$ python t10_response.py dev.wav ref.wav   (known: 1st-order LP at 1200 Hz)
+max deviation 100-1000 Hz = 1.51 dB; -3 dB corners: low = 99 Hz, high = 1260 Hz

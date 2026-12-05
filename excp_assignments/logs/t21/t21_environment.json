@@ -1,0 +1,14 @@
+{
+ "date": "2026-10-24 13:27:47",
+ "os": "Windows-11-10.0.26200-SP0",
+ "python": "3.13.5",
+ "cpu": "Intel(R) Core(TM) i7-10750H CPU @ 2.60GHz",
+ "logical_cores": 12,
+ "ram_gb": 15.8,
+ "numpy": "2.2.6",
+ "scipy": "1.16.1",
+ "tensorflow": "2.20.0",
+ "c_compiler": "zig cc 0.16 (-O2 -std=c99), pulmo_core.dll",
+ "mains": "mains-powered laptop/desktop, power plan not fixed",
+ "note": "All timings are PC timings. ESP32-S3 timing (HM-12) is NOT measured."
+}

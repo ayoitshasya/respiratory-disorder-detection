@@ -1,0 +1,49 @@
+ref,part_mpn,value,package,qty,function,note
+U1,ESP32-S3-WROOM-1-N16R8,16 MB flash / 8 MB octal PSRAM,module 18 x 25.5 mm,1,"MCU, BLE 5, inference",
+U2,BQ24074RGTR,,VQFN-16 3x3,1,power-path Li-ion charger,"EN2 = 1, EN1 = 0 (ILIM mode)"
+U3,MAX17048G+T,,TDFN-8,1,ModelGauge fuel gauge,I2C 0x36
+U4,TPS63021DSJR,3.3 V fixed,VSON-14,1,2 A buck-boost,EN to VIN via 10 k; PS/SYNC to GND
+U5,TPS7A2030PDBVR,3.0 V,SOT-23-5,1,microphone LDO,Rev A.1: was TPS7A2033 (= 3.3 V option)
+U6,MIC5504-1.8YM5-TR,1.8 V,SOT-23-5,1,MAX30102 core LDO,
+U7,MAX30102EFD+T,,OLGA-14,1,SpO2 / HR / PPG,I2C 0x57
+U8,ICS-43434,,LGA-6 3.5x2.65,1,I2S MEMS microphone,L/R = GND
+U8b,ICS-43434,,LGA-6,0,reference mic (DNP footprint),L/R = +3V0_MIC
+U9,LSM6DSOTR,,LGA-14,1,IMU (optional),I2C 0x6A (SA0 = GND)
+U10,SSD1306 128x64 OLED module,,module,0,display (optional),I2C 0x3C
+Q1,AO3400A,30 V / 5.7 A,SOT-23,1,buzzer low-side switch,Rev A.1: replaces 2N7002
+D1,1N4148W,,SOD-123,1,buzzer flyback,
+MK1,Magnetic transducer 3 V,"16-42 ohm, 2.7 kHz",12 mm,1,alert buzzer,"if piezo: delete Q1, drive from GPIO"
+DS1,WS2812B-2020 (V6) or alternative,,2020,1,RGB status,R-3: check VDD range / alternative
+L1,XFL4020-152ME,"1.5 uH, 2.4 A",4 x 4 mm,1,buck-boost inductor,
+BT1,LiPo 1S + PCM,3.7 V 2000 mAh,JST-PH 2 pin,1,battery,
+J1,USB-C 16-pin receptacle,,SMD,1,charge + programming,CC1/CC2: 5.1 k to GND each
+D2,TPD4E05U06,,USON-10,1,USB D+/D- ESD,
+D3,SMAJ5.0A,5 V TVS,SMA,1,VBUS surge,
+J2,microSD push-push,,SMD,1,storage,
+SW1-SW4,Tact switch 3.5 x 6 mm,,SMD,4,"CAP, MODE, BOOT, RESET",
+FB1,BLM18PG121SN1,120 ohm @ 100 MHz,0603,1,mic supply ferrite,with 1 uF + 100 nF + 10 uF
+FB2,BLM18PG121SN1,120 ohm @ 100 MHz,0603,1,VLED / buzzer ferrite,
+C1,Polymer capacitor,470 uF / 6.3 V,7.3 x 4.3,1,+3V3 bulk at module,ESR ~10 mohm
+C2,Polymer capacitor,220 uF / 6.3 V,7.3 x 4.3,1,+3V3 bulk on rail,
+C3-C6,MLCC X5R,22 uF / 10 V,0805,4,buck-boost input (1) + output (2) + 22 uF rail (1),derate 50 % at 3.3 V DC bias
+C7-C14,MLCC X7R,100 nF / 16 V,0402,8,decoupling at every IC and module 3V3 pin,
+C15-C17,MLCC X5R,10 uF / 10 V,0603,3,"BQ24074 IN, OUT; mic supply",
+C18-C20,MLCC X5R,1 uF / 10 V,0402,3,"LDO in/out, EN pin cap",
+"R1, R2",Resistor 1 %,4.7 k,0402,2,I2C pull-ups (single pair on board),breakout pull-ups removed
+R3,Resistor 1 %,10 k,0402,1,ESP32 EN pull-up,
+R4,Resistor 1 %,10 k,0402,1,PPG_INT pull-up,
+R5,Resistor 1 %,100,0402,1,Q1 gate series,
+R6,Resistor 1 %,100 k,0402,1,Q1 gate pull-down,
+R7,Resistor 1 %,100,0402,1,RGB data series,
+R8,Resistor 1 % E96,1.13 k,0402,1,BQ24074 R_ISET (0.79 A),I_CHG = K_ISET / R_ISET
+R9,Resistor 1 % E96,1.13 k,0402,1,BQ24074 R_ILIM (1.42 A),I_IN = K_ILIM / R_ILIM
+R10,Resistor 1 % E96,49.9 k,0402,1,BQ24074 R_TMR,30 min precharge / 5 h fast-charge limit
+R11,Resistor 1 %,10 k,0402,1,BQ24074 TS (no NTC fitted),or 10 k NTC if the cell has one
+"R12, R13",Resistor 1 %,100 k,0402,2,CHG_STAT / CHG_PG pull-ups,
+R14,Resistor 1 %,100 k,0402,1,RAIL_EN pull-down,
+"R15, R16",Resistor 1 %,10 k,0402,2,BTN_CAP / BTN_MODE pull-ups,
+R17,Resistor 1 %,10 k,0402,1,TPS63021 EN to VIN,
+"R18, R19",Resistor 1 %,10 k,0402,2,SD_CS / SD_MISO pull-ups,
+"R20, R21",Resistor 1 %,5.1 k,0402,2,USB-C CC1 / CC2 to GND,
+C21,MLCC X7R,100 nF,0402,1,BTN_CAP debounce,
+TP1-TP10,Test point,,1 mm pad,10,"GND, +3V3, +3V0_MIC, +1V8, SYS, VBAT, I2S x3 ... (see table)",
